@@ -58,7 +58,7 @@ for ax, (key, title, color) in zip(axes, [
     ax.set_title(title, fontsize=15, loc="left")
     ax.set_xlabel("Average likes per post")
     ax.set_xlim(0, max(r["avg_likes"] for r in rows) * 1.45)
-fig.suptitle("What's trending — garments identified in posts, Nov 11–Dec 11, 2026",
+fig.suptitle("What's trending — garments identified in posts, Nov 12–Dec 12, 2026",
              fontsize=19, x=.04, ha="left")
 fig.text(.04, .02, f"Based on {len(entries)} tagged garments from collected posts. Bar = average likes; label shows post count.",
          fontsize=12, color="#8a755a")

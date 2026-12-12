@@ -14,13 +14,13 @@ rrl = [
     ("2026-11-22", 2100, 12), ("2026-11-26", 3700, 35), ("2026-11-28", 3200, 42),
     ("2026-11-29", 2800, 16), ("2026-12-03", 3300, 12), ("2026-12-05", 4000, 22),
     ("2026-12-06", 1300, 3), ("2026-12-08", 2400, 8), ("2026-12-09", 810, 2),
-    ("2026-12-10", 3000, 31), ("2026-12-11", 1941, 10),
+    ("2026-12-10", 3500, 31), ("2026-12-11", 2500, 10), ("2026-12-12", 1200, 1),
 ]
 buck = [
     ("2026-11-14", 2900, 37), ("2026-11-19", 1000, 29),
-    ("2026-11-24", 2700, 70), ("2026-12-10", 1537, 38),
+    ("2026-11-24", 2700, 70), ("2026-12-10", 1500, 38),
 ]
-followers = {"RRL": 387020, "Buck Mason": 356725}
+followers = {"RRL": 400000, "Buck Mason": 370000}
 
 def stats(rows, name):
     likes = [r[1] for r in rows]; comments = [r[2] for r in rows]
@@ -37,7 +37,7 @@ def stats(rows, name):
 summary = [stats(rrl, "RRL"), stats(buck, "Buck Mason")]
 print(json.dumps(summary, indent=2))
 with open(os.path.expanduser("~/workspace/brand-instagram-report/analytics.json"), "w") as f:
-    json.dump({"window": "2026-11-11 to 2026-12-11", "summary": summary,
+    json.dump({"window": "2026-11-12 to 2026-12-12", "summary": summary,
                "rrl": rrl, "buck_mason": buck}, f, indent=2)
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "axes.edgecolor": "#d8cbb2",
@@ -83,7 +83,7 @@ ax.set_ylim(0, 3200)
 ax = axes[1, 0]
 weeks = [("Nov 11", date(2026,11,11), date(2026,11,17)), ("Nov 18", date(2026,11,18), date(2026,11,24)),
          ("Nov 25", date(2026,11,25), date(2026,12,1)), ("Dec 2", date(2026,12,2), date(2026,12,8)),
-         ("Dec 9", date(2026,12,9), date(2026,12,11))]
+         ("Dec 9", date(2026,12,9), date(2026,12,12))]
 for rows, color, label, off in [(rrl, "#b06a2c", "RRL", -.2), (buck, "#7d8c5c", "Buck Mason", .2)]:
     counts = [sum(1 for r in rows if a <= date.fromisoformat(r[0]) <= b) for _, a, b in weeks]
     ax.bar([i+off for i in range(len(weeks))], counts, width=.4, color=color, label=label)

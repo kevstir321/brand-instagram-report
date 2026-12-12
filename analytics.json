@@ -1,29 +1,29 @@
 {
-  "window": "2026-11-11 to 2026-12-11",
+  "window": "2026-11-12 to 2026-12-12",
   "summary": [
     {
       "brand": "RRL",
-      "posts_collected": 17,
-      "total_likes": 42451,
-      "avg_likes": 2497,
+      "posts_collected": 18,
+      "total_likes": 44710,
+      "avg_likes": 2484,
       "median_likes": 2500,
       "top_likes": 4000,
-      "avg_comments": 15.5,
-      "total_comments": 264,
-      "avg_like_rate_pct": 0.65,
-      "followers": 387020
+      "avg_comments": 14.7,
+      "total_comments": 265,
+      "avg_like_rate_pct": 0.62,
+      "followers": 400000
     },
     {
       "brand": "Buck Mason",
       "posts_collected": 4,
-      "total_likes": 8137,
-      "avg_likes": 2034,
-      "median_likes": 2118,
+      "total_likes": 8100,
+      "avg_likes": 2025,
+      "median_likes": 2100,
       "top_likes": 2900,
       "avg_comments": 43.5,
       "total_comments": 174,
-      "avg_like_rate_pct": 0.57,
-      "followers": 356725
+      "avg_like_rate_pct": 0.55,
+      "followers": 370000
     }
   ],
   "rrl": [
@@ -104,13 +104,18 @@
     ],
     [
       "2026-12-10",
-      3000,
+      3500,
       31
     ],
     [
       "2026-12-11",
-      1941,
+      2500,
       10
+    ],
+    [
+      "2026-12-12",
+      1200,
+      1
     ]
   ],
   "buck_mason": [
@@ -131,7 +136,7 @@
     ],
     [
       "2026-12-10",
-      1537,
+      1500,
       38
     ]
   ]
