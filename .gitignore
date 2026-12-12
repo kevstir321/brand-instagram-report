@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+design-examples/
+make_design_examples.py
+make_blended_example.py
+index-dark-editorial-backup.html

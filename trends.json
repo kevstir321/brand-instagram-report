@@ -1,0 +1,297 @@
+{
+  "category": [
+    {
+      "name": "jacket",
+      "count": 5,
+      "avg_likes": 2340,
+      "total_likes": 11700,
+      "brands": [
+        "Buck Mason",
+        "RRL"
+      ],
+      "latest": "2026-12-05"
+    },
+    {
+      "name": "denim jeans",
+      "count": 3,
+      "avg_likes": 2947,
+      "total_likes": 8841,
+      "brands": [
+        "RRL"
+      ],
+      "latest": "2026-12-11"
+    },
+    {
+      "name": "shirt",
+      "count": 2,
+      "avg_likes": 3250,
+      "total_likes": 6500,
+      "brands": [
+        "RRL"
+      ],
+      "latest": "2026-11-29"
+    },
+    {
+      "name": "coat",
+      "count": 2,
+      "avg_likes": 2500,
+      "total_likes": 5000,
+      "brands": [
+        "Buck Mason",
+        "RRL"
+      ],
+      "latest": "2026-11-22"
+    },
+    {
+      "name": "suit",
+      "count": 2,
+      "avg_likes": 1850,
+      "total_likes": 3700,
+      "brands": [
+        "RRL"
+      ],
+      "latest": "2026-12-08"
+    },
+    {
+      "name": "boots",
+      "count": 1,
+      "avg_likes": 3300,
+      "total_likes": 3300,
+      "brands": [
+        "RRL"
+      ],
+      "latest": "2026-12-03"
+    },
+    {
+      "name": "accessory",
+      "count": 1,
+      "avg_likes": 3000,
+      "total_likes": 3000,
+      "brands": [
+        "RRL"
+      ],
+      "latest": "2026-12-10"
+    },
+    {
+      "name": "overshirt",
+      "count": 1,
+      "avg_likes": 2500,
+      "total_likes": 2500,
+      "brands": [
+        "RRL"
+      ],
+      "latest": "2026-11-13"
+    },
+    {
+      "name": "vest",
+      "count": 1,
+      "avg_likes": 2200,
+      "total_likes": 2200,
+      "brands": [
+        "RRL"
+      ],
+      "latest": "2026-11-21"
+    },
+    {
+      "name": "cardigan",
+      "count": 1,
+      "avg_likes": 1537,
+      "total_likes": 1537,
+      "brands": [
+        "Buck Mason"
+      ],
+      "latest": "2026-12-10"
+    },
+    {
+      "name": "sweater",
+      "count": 1,
+      "avg_likes": 1500,
+      "total_likes": 1500,
+      "brands": [
+        "RRL"
+      ],
+      "latest": "2026-11-19"
+    },
+    {
+      "name": "trousers",
+      "count": 1,
+      "avg_likes": 810,
+      "total_likes": 810,
+      "brands": [
+        "RRL"
+      ],
+      "latest": "2026-12-09"
+    }
+  ],
+  "color": [
+    {
+      "name": "brown",
+      "count": 5,
+      "avg_likes": 2900,
+      "total_likes": 14500,
+      "brands": [
+        "Buck Mason",
+        "RRL"
+      ],
+      "latest": "2026-12-10"
+    },
+    {
+      "name": "embroidered",
+      "count": 3,
+      "avg_likes": 2570,
+      "total_likes": 7710,
+      "brands": [
+        "RRL"
+      ],
+      "latest": "2026-12-09"
+    },
+    {
+      "name": "geometric",
+      "count": 3,
+      "avg_likes": 1746,
+      "total_likes": 5237,
+      "brands": [
+        "Buck Mason",
+        "RRL"
+      ],
+      "latest": "2026-12-10"
+    },
+    {
+      "name": "indigo",
+      "count": 2,
+      "avg_likes": 2820,
+      "total_likes": 5641,
+      "brands": [
+        "RRL"
+      ],
+      "latest": "2026-12-11"
+    },
+    {
+      "name": "black",
+      "count": 2,
+      "avg_likes": 2150,
+      "total_likes": 4300,
+      "brands": [
+        "Buck Mason",
+        "RRL"
+      ],
+      "latest": "2026-12-03"
+    },
+    {
+      "name": "tan",
+      "count": 2,
+      "avg_likes": 2100,
+      "total_likes": 4200,
+      "brands": [
+        "Buck Mason",
+        "RRL"
+      ],
+      "latest": "2026-11-24"
+    },
+    {
+      "name": "pinstripe",
+      "count": 2,
+      "avg_likes": 1850,
+      "total_likes": 3700,
+      "brands": [
+        "RRL"
+      ],
+      "latest": "2026-12-08"
+    },
+    {
+      "name": "red",
+      "count": 1,
+      "avg_likes": 2800,
+      "total_likes": 2800,
+      "brands": [
+        "RRL"
+      ],
+      "latest": "2026-11-29"
+    },
+    {
+      "name": "plaid",
+      "count": 1,
+      "avg_likes": 2500,
+      "total_likes": 2500,
+      "brands": [
+        "RRL"
+      ],
+      "latest": "2026-11-13"
+    }
+  ],
+  "material": [
+    {
+      "name": "wool",
+      "count": 6,
+      "avg_likes": 2167,
+      "total_likes": 13000,
+      "brands": [
+        "RRL"
+      ],
+      "latest": "2026-12-08"
+    },
+    {
+      "name": "denim",
+      "count": 4,
+      "avg_likes": 3135,
+      "total_likes": 12541,
+      "brands": [
+        "RRL"
+      ],
+      "latest": "2026-12-11"
+    },
+    {
+      "name": "leather",
+      "count": 4,
+      "avg_likes": 2825,
+      "total_likes": 11300,
+      "brands": [
+        "Buck Mason",
+        "RRL"
+      ],
+      "latest": "2026-12-10"
+    },
+    {
+      "name": "down",
+      "count": 2,
+      "avg_likes": 2100,
+      "total_likes": 4200,
+      "brands": [
+        "Buck Mason",
+        "RRL"
+      ],
+      "latest": "2026-11-24"
+    },
+    {
+      "name": "twill",
+      "count": 2,
+      "avg_likes": 1805,
+      "total_likes": 3610,
+      "brands": [
+        "RRL"
+      ],
+      "latest": "2026-12-09"
+    },
+    {
+      "name": "knit",
+      "count": 2,
+      "avg_likes": 1518,
+      "total_likes": 3037,
+      "brands": [
+        "Buck Mason",
+        "RRL"
+      ],
+      "latest": "2026-12-10"
+    },
+    {
+      "name": "tweed",
+      "count": 1,
+      "avg_likes": 2900,
+      "total_likes": 2900,
+      "brands": [
+        "Buck Mason"
+      ],
+      "latest": "2026-11-14"
+    }
+  ]
+}

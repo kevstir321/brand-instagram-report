@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Buck Mason vs RRL — Instagram Daily Report & Analytics</title>
+  <meta name="description" content="Daily Instagram analysis and data analytics for Buck Mason and Double RL (RRL), ranked by likes with post previews and charts by date.">
+  <style>
+    :root{
+      --bg:#f7f2e7; --panel:#fffdf7; --text:#3e2a18; --muted:#8a755a;
+      --line:#e0d3ba; --rust:#a0522d; --gold:#b06a2c; --olive:#7d8c5c;
+      --radius:18px; --gap:22px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--text);background:var(--bg);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+    a{color:var(--rust);text-decoration:none;font-weight:600}
+    a:hover{text-decoration:underline}
+
+    /* ===== Grid system =====
+       One 12-column grid drives the whole page. Sections span
+       columns differently per device:
+       - iPhone (<640px): everything full width, KPIs 2-up
+       - iPad (640–1180px): cards 6+6, KPIs 3 cols each (4-up landscape / 2x2 portrait)
+       - Desktop (1181–1999px): cards 6+6, KPIs 3 cols each
+       - Studio Display (>=2000px): wider canvas, analytics + leaders side by side
+    */
+    .wrap{
+      width:min(1440px,calc(100% - 40px));margin:0 auto;padding:56px 0 72px;
+      display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);
+    }
+    .span-12{grid-column:span 12}
+    .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--rust);font-weight:800;margin:0 0 14px}
+    h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.01em;
+      font-size:clamp(40px,6vw,76px);line-height:1;margin:0 0 18px}
+    h1 .vs{color:var(--rust);font-style:italic}
+    .lede{color:var(--muted);font-size:clamp(16px,2vw,21px);max-width:820px;margin:0}
+    .rule{border:0;border-top:3px double var(--gold);margin:10px 0 0}
+    .meta{display:flex;flex-wrap:wrap;gap:10px}
+    .pill{border:1px solid var(--line);background:var(--panel);padding:8px 14px;border-radius:999px;color:var(--muted);font-size:14px}
+    .pill strong{color:var(--text)}
+    h2.section-title{font-family:Georgia,serif;font-weight:500;font-size:clamp(28px,4vw,42px);margin:26px 0 6px}
+    .section-sub{color:var(--muted);margin:0;max-width:820px}
+
+    .card{grid-column:span 6;background:var(--panel);border:1px solid var(--line);
+      border-radius:var(--radius);overflow:hidden;box-shadow:0 14px 36px rgba(62,42,24,.08)}
+    .card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+    .card-body{padding:22px}
+    .rank{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+      color:#fff8ec;background:var(--rust);padding:6px 11px;border-radius:999px}
+    .rank.muted{background:transparent;color:var(--muted);border:1px solid var(--line)}
+    .card h3{font-family:Georgia,serif;font-weight:500;font-size:30px;margin:14px 0 4px}
+    .handle{color:var(--muted);margin:0 0 14px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0;padding:14px 0;
+      border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .stat b{display:block;font-size:26px;line-height:1.1}
+    .stat span{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.09em}
+    .desc{color:#5c4630;margin:0 0 14px}
+
+    .kpi{grid-column:span 3;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+    .kpi .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin:0 0 8px}
+    .kpi .value{font-family:Georgia,serif;font-size:38px;line-height:1;margin:0 0 6px}
+    .kpi .note{color:var(--muted);font-size:14px;margin:0}
+
+    .chart-wrap{grid-column:span 12}
+    .chart{width:100%;border-radius:14px;border:1px solid var(--line);display:block;background:var(--panel)}
+    .panel{grid-column:span 12;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+    .panel h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 14px}
+    .panel p{color:#5c4630;margin:0 0 12px}
+    .panel p:last-child{margin-bottom:0}
+    ol.leaders{margin:0;padding-left:22px;color:#5c4630}
+    ol.leaders li{margin:10px 0}
+    footer{color:var(--muted);font-size:14px}
+    .notice{grid-column:span 12;background:#f3e3c8;border:1px solid var(--gold);border-radius:12px;padding:14px 18px;color:var(--text)}
+    .account{grid-column:span 3;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+    .account .brand{font-family:Georgia,serif;font-size:24px;margin:0 0 4px}
+    .account .handle{margin:0 0 12px}
+    .account form{margin:0}
+    .remove{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}
+    .remove:hover{color:var(--rust);border-color:var(--rust)}
+    .add-account{grid-column:span 12;background:var(--panel);border:1px dashed var(--gold);border-radius:var(--radius);padding:22px}
+    .add-account h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 14px}
+    .add-form{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+    .add-form label{display:grid;gap:6px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+    .add-form .field-brand{grid-column:span 5}
+    .add-form .field-handle{grid-column:span 4}
+    .add-form .field-token{grid-column:span 3}
+    .add-form input{font:inherit;font-size:16px;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
+    .add-form button{grid-column:span 12;justify-self:start;background:var(--rust);color:#fff8ec;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer}
+    @media (max-width:1180px){.account{grid-column:span 6}}
+    .trend-card{cursor:pointer}
+    .trend-card:hover{border-color:var(--rust)}
+    .chip-row{grid-column:span 12;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .chip-row .chip-label{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-right:4px}
+    .chip{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;
+      padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+    .chip:hover{border-color:var(--rust);color:var(--rust)}
+    .chip.active{background:var(--rust);border-color:var(--rust);color:#fff8ec}
+    .garment{grid-column:span 4;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+      padding:18px;color:var(--text);display:block}
+    .garment:hover{border-color:var(--rust);text-decoration:none}
+    .garment .item{font-family:Georgia,serif;font-size:21px;line-height:1.25;margin:0 0 6px}
+    .garment .meta-line{color:var(--muted);font-size:14px;margin:0 0 12px}
+    .garment .tags{display:flex;flex-wrap:wrap;gap:6px}
+    .garment .tag{font-size:12px;background:#f3e9d7;color:#7a5a34;border-radius:999px;padding:4px 10px}
+    .garment .view{color:var(--rust);font-weight:700;font-size:14px;margin:12px 0 0}
+    @media (max-width:1180px){.garment{grid-column:span 6}}
+    @media (max-width:640px){
+      .garment{grid-column:span 12}
+      .account{grid-column:span 12}
+      .add-form .field-brand,.add-form .field-handle,.add-form .field-token{grid-column:span 12}
+    }
+
+    /* iPad portrait + small tablets */
+    @media (max-width:1180px){
+      .wrap{width:min(1024px,calc(100% - 36px));padding:44px 0 60px}
+      .kpi{grid-column:span 6}
+    }
+    /* iPad landscape keeps 4-up KPIs via the 12-col grid above 1024px */
+    @media (min-width:1025px) and (max-width:1180px){
+      .kpi{grid-column:span 3}
+    }
+    /* iPhone Duo, open (7.6" inner display, wider than tall, ~890x626 CSS px):
+       keep cards side by side but shorten them so the ranking fits the
+       short landscape height, and keep KPIs 4-up. */
+    @media (min-width:700px) and (max-width:1024px) and (min-aspect-ratio:6/5){
+      .wrap{width:calc(100% - 36px);padding:30px 0 44px;--gap:18px}
+      h1{font-size:52px}
+      .card img{aspect-ratio:16/10}
+      .kpi{grid-column:span 3;padding:14px}
+      .kpi .value{font-size:30px}
+      .card-body{padding:18px}
+    }
+    /* iPhone Duo, closed (5.4" outer display, ~466 CSS px wide) + iPhone */
+    @media (max-width:640px){
+      .wrap{width:calc(100% - 28px);padding:34px 0 48px;--gap:16px}
+      .card{grid-column:span 12}
+      .kpi{grid-column:span 6;padding:14px}
+      .kpi .value{font-size:30px}
+      .card-body{padding:18px}
+      .panel{padding:20px}
+    }
+    /* Apple Studio Display / large desktop (2560px logical and up, plus scaled 2000px+) */
+    @media (min-width:2000px){
+      .wrap{width:min(1840px,calc(100% - 96px));padding:72px 0 96px;--gap:28px}
+      body{font-size:19px}
+      .chart-wrap{grid-column:span 8}
+      .panel.side{grid-column:span 4}
+      .card img{aspect-ratio:16/11}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="span-12">
+      <p class="eyebrow">Instagram Daily Report · Data Analytics</p>
+      <h1>Buck Mason <span class="vs">vs.</span> RRL</h1>
+      <p class="lede">The last 24 hours ranked by likes, with previews — plus 30 days of data analytics by date, so you can see the trend, not just the day.</p>
+      <hr class="rule">
+    </header>
+
+    <div class="meta span-12">
+      <span class="pill"><strong>Window</strong> {{ window.get('label','Last 24 hours') }}</span>
+      <span class="pill"><strong>Analytics</strong> {{ analytics.get('window','Rolling 30 days') }}</span>
+      <span class="pill"><strong>Updated</strong> {{ window.get('updated','') }}</span>
+    </div>
+
+    <div class="span-12">
+      <h2 class="section-title">Last 24 hours</h2>
+      <p class="section-sub">Ranked by likes, with post previews.</p>
+    </div>
+
+    {% for post in posts %}
+    <article class="card">
+      <img src="{{ image_url(post.preview) }}" alt="{{ post.brand }} Instagram post preview: {{ post.title }}">
+      <div class="card-body">
+        {% if post.in_window %}
+          <span class="rank">#{{ post.rank }} · Last 24 hours</span>
+        {% else %}
+          <span class="rank muted">No post in last 24 hours · most recent</span>
+        {% endif %}
+        <h3>{{ post.title }}</h3>
+        <p class="handle">{{ post.brand }} · {{ post.handle }}</p>
+        <div class="stats">
+          <div class="stat"><b>{{ "{:,}".format(post.likes) }}</b><span>Likes</span></div>
+          <div class="stat"><b>{{ post.comments }}</b><span>Comments</span></div>
+          <div class="stat"><b>{{ post.posted_at[:10] }}</b><span>Posted</span></div>
+        </div>
+        <a href="{{ post.url }}" target="_blank" rel="noopener">View post on Instagram →</a>
+      </div>
+    </article>
+    {% endfor %}
+
+    <div class="span-12">
+      <h2 class="section-title">Data analytics</h2>
+      <p class="section-sub">Rolling 30 days of collected public posts, by post date. RRL n={{ rrl.get('posts_collected','–') }}, Buck Mason n={{ buck.get('posts_collected','–') }} — treat Buck Mason's averages as early signal until collection is fuller.</p>
+    </div>
+
+    <div class="kpi"><p class="label">Avg likes · RRL</p><p class="value">{{ "{:,}".format(rrl.get('avg_likes',0)) }}</p><p class="note">Median {{ "{:,}".format(rrl.get('median_likes',0)) }} · top ~{{ "{:,}".format(rrl.get('top_likes',0)) }}</p></div>
+    <div class="kpi"><p class="label">Avg likes · Buck Mason</p><p class="value">{{ "{:,}".format(buck.get('avg_likes',0)) }}</p><p class="note">Median {{ "{:,}".format(buck.get('median_likes',0)) }} · top ~{{ "{:,}".format(buck.get('top_likes',0)) }}</p></div>
+    <div class="kpi"><p class="label">Avg comments · RRL</p><p class="value">{{ rrl.get('avg_comments','–') }}</p><p class="note">{{ rrl.get('total_comments','–') }} total comments</p></div>
+    <div class="kpi"><p class="label">Avg comments · Buck</p><p class="value">{{ buck.get('avg_comments','–') }}</p><p class="note">{{ buck.get('total_comments','–') }} total · collabs drive talk</p></div>
+
+    <div class="chart-wrap">
+      <img class="chart" src="{{ image_url('analytics-dashboard-light.png') }}" alt="Analytics dashboard: likes by post date, average vs median likes, posts collected per week, and comments vs likes for RRL and Buck Mason">
+    </div>
+
+    <section class="panel side">
+      <h3>What the data says</h3>
+      <p><strong>RRL wins reach and consistency.</strong> Higher average and median likes, a ~{{ rrl.get('avg_like_rate_pct','–') }}% average like rate, and 3–5 collected posts a week. Their likes-by-date line holds the 2K–4K band with regular spikes from statement pieces.</p>
+      <p><strong>Buck Mason wins conversation.</strong> Nearly 3x the comments per post at a ~{{ buck.get('avg_like_rate_pct','–') }}% like rate. Collaborations are their comment engine — Sierra Designs pulled 70 comments, McGregor 38.</p>
+      <p><strong>The cover contrast:</strong> RRL leads with motion, music, and a world. Buck Mason leads with a clean lookbook shot. One stops the scroll; the other rewards it.</p>
+    </section>
+
+    <section class="panel">
+      <h3>Recent leaders · last 30 days</h3>
+      <ol class="leaders">
+        <li><b>RRL — ~4K likes</b> · Fringed leather trucker jacket (Dec 5)</li>
+        <li><b>RRL — ~3.7K likes</b> · Blanket-lined limited-edition denim (Nov 18)</li>
+        <li><b>RRL — ~3.7K likes</b> · “Southerners Quartet” music hall editorial (Nov 26)</li>
+        <li><b>Buck Mason — ~2.9K likes</b> · Fall/winter layered tailoring lookbook (Nov 14)</li>
+        <li><b>Buck Mason — ~2.7K likes</b> · Sierra Designs puffer collaboration, 70 comments (Nov 24)</li>
+      </ol>
+    </section>
+
+    <div class="span-12">
+      <h2 class="section-title">What's trending</h2>
+      <p class="section-sub">Garments identified in each post — category, color, and material — tracked over the rolling 30 days, so you can see whether it's blue jeans, red wool sweaters, or brown leather that's moving.</p>
+    </div>
+    {% for row in trends.category[:4] %}
+    <div class="kpi trend-card" data-filter-type="category" data-filter-value="{{ row.name }}" title="See the {{ row.name }} posts">
+      <p class="label">{{ row.name }} · {{ row.count }} post{{ 's' if row.count != 1 }}</p>
+      <p class="value">{{ "{:,}".format(row.avg_likes) }}</p>
+      <p class="note">avg likes · {{ row.brands | join(' + ') }} · latest {{ row.latest }}</p>
+    </div>
+    {% endfor %}
+    <div class="chart-wrap">
+      <img class="chart" src="{{ image_url('garment-trends.png') }}" alt="Trending garments, colors, and materials identified in collected Instagram posts, by average likes and post count">
+    </div>
+
+    <div class="chip-row" id="trend-explorer">
+      <span class="chip-label">Garments</span>
+      <button class="chip active" data-filter-type="all" data-filter-value="">All posts</button>
+      {% for row in trends.category[:7] %}
+      <button class="chip" data-filter-type="category" data-filter-value="{{ row.name }}">{{ row.name }} · {{ row.count }}</button>
+      {% endfor %}
+    </div>
+    <div class="chip-row">
+      <span class="chip-label">Colors</span>
+      {% for row in trends.color[:7] %}
+      <button class="chip" data-filter-type="color" data-filter-value="{{ row.name }}">{{ row.name }} · {{ row.count }}</button>
+      {% endfor %}
+    </div>
+    <div class="chip-row">
+      <span class="chip-label">Materials</span>
+      {% for row in trends.material[:7] %}
+      <button class="chip" data-filter-type="material" data-filter-value="{{ row.name }}">{{ row.name }} · {{ row.count }}</button>
+      {% endfor %}
+    </div>
+    {% for g in garments %}
+    <a class="garment" href="{{ g.url }}" target="_blank" rel="noopener"
+       data-category="{{ g.category }}" data-color="{{ g.color }}" data-material="{{ g.material }}">
+      <p class="item">{{ g.item }}</p>
+      <p class="meta-line">{{ g.brand }} · {{ g.date }} · {{ "{:,}".format(g.likes) }} likes</p>
+      <span class="tags">
+        <span class="tag">{{ g.category }}</span>
+        <span class="tag">{{ g.color }}</span>
+        <span class="tag">{{ g.material }}</span>
+      </span>
+      <p class="view">View post on Instagram →</p>
+    </a>
+    {% endfor %}
+
+    <div class="span-12">
+      <h2 class="section-title">Tracked accounts</h2>
+      <p class="section-sub">Add a brand and it joins the daily collection, ranking, and analytics from the next report.</p>
+    </div>
+    {% if notice %}<p class="notice">{{ notice }}</p>{% endif %}
+    {% for account in accounts %}
+    <div class="account">
+      <p class="brand">{{ account.brand }}</p>
+      <p class="handle">{{ account.handle }}</p>
+      {% if not admin_required %}
+      <form method="post" action="{{ url_for('delete_account', handle=account.handle.lstrip('@')) }}">
+        <button class="remove" type="submit">Remove</button>
+      </form>
+      {% endif %}
+    </div>
+    {% endfor %}
+    <section class="add-account">
+      <h3>Add an account</h3>
+      <form class="add-form" method="post" action="{{ url_for('add_account') }}">
+        <label class="field-brand">Brand name
+          <input name="brand" placeholder="e.g. Todd Snyder" maxlength="60" required>
+        </label>
+        <label class="field-handle">Instagram handle
+          <input name="handle" placeholder="@toddsnyder" maxlength="31" required>
+        </label>
+        {% if admin_required %}
+        <label class="field-token">Admin token
+          <input name="token" type="password" placeholder="Required" required>
+        </label>
+        {% endif %}
+        <button type="submit">Add account</button>
+      </form>
+    </section>
+
+    <footer class="span-12">
+      <p>Method: public Instagram posts collected for @buckmason and @doublerl, ranked by likes. Counts change over time; rounded counts are shown with “~”. Older posts have had more time to collect likes. Analysis only — nothing is posted on either brand's behalf. Built with Flask + a responsive CSS grid.</p>
+    </footer>
+  </main>
+  <script>
+    // Trend explorer: clicking a garment/color/material chip (or a
+    // trending KPI card) filters the linked post cards below it.
+    (function () {
+      var cards = Array.prototype.slice.call(document.querySelectorAll(".garment"));
+      var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+      function filter(type, value) {
+        cards.forEach(function (card) {
+          card.style.display =
+            type === "all" || card.dataset[type] === value ? "" : "none";
+        });
+        chips.forEach(function (chip) {
+          chip.classList.toggle("active",
+            chip.dataset.filterType === type && chip.dataset.filterValue === value);
+        });
+      }
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          filter(chip.dataset.filterType, chip.dataset.filterValue);
+        });
+      });
+      document.querySelectorAll(".trend-card").forEach(function (card) {
+        card.addEventListener("click", function () {
+          filter(card.dataset.filterType, card.dataset.filterValue);
+          document.getElementById("trend-explorer")
+            .scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
