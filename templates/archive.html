@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Archive — Buck Mason vs RRL Instagram Report</title>
+  <style>
+    :root{--bg:#f7f2e7;--panel:#fffdf7;--text:#3e2a18;--muted:#8a755a;--line:#e0d3ba;--rust:#a0522d;--gold:#b06a2c;--gap:20px}
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--text);background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+    a{color:var(--rust);text-decoration:none;font-weight:600}
+    a:hover{text-decoration:underline}
+    .wrap{width:min(1440px,calc(100% - 40px));margin:0 auto;padding:48px 0 72px;display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap)}
+    .span-12{grid-column:span 12}
+    .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--rust);font-weight:800;margin:0 0 12px}
+    h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(38px,6vw,68px);line-height:1;margin:0 0 14px}
+    .lede{color:var(--muted);font-size:18px;max-width:780px;margin:0}
+    .rule{border:0;border-top:3px double var(--gold);margin:8px 0 0}
+    .day{grid-column:span 12;margin-top:26px}
+    .day h2{font-family:Georgia,serif;font-weight:500;font-size:32px;margin:0}
+    .day .day-meta{color:var(--muted);margin:4px 0 0}
+    .post{grid-column:span 4;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:var(--text);display:block}
+    .post:hover{border-color:var(--rust);text-decoration:none}
+    .post img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+    .post-body{padding:18px}
+    .rank{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff8ec;background:var(--rust);padding:5px 10px;border-radius:999px}
+    .post h3{font-family:Georgia,serif;font-weight:500;font-size:23px;line-height:1.25;margin:12px 0 6px}
+    .meta-line{color:var(--muted);font-size:14px;margin:0 0 12px}
+    .tags{display:flex;flex-wrap:wrap;gap:6px}
+    .tag{font-size:12px;background:#f3e9d7;color:#7a5a34;border-radius:999px;padding:4px 10px}
+    .view{color:var(--rust);font-weight:700;font-size:14px;margin:12px 0 0}
+    footer{color:var(--muted);font-size:14px}
+    @media (max-width:1180px){.post{grid-column:span 6}}
+    @media (max-width:640px){.wrap{width:calc(100% - 28px);padding:32px 0 48px}.post{grid-column:span 12}}
+    @media (min-width:2000px){.wrap{width:min(1840px,calc(100% - 96px))}.post{grid-column:span 3}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="span-12">
+      <p class="eyebrow"><a href="/">← Daily report</a> · Archive</p>
+      <h1>Every day, saved.</h1>
+      <p class="lede">All collected posts grouped by day, ranked by likes — retroactively filled from the garment records, back to the first collection. Likes are as collected; older counts may be rounded as shown publicly.</p>
+      <hr class="rule">
+    </header>
+    {% for day in days %}
+    <div class="day">
+      <h2>{{ day.date }}</h2>
+      <p class="day-meta">{{ day.posts | length }} post{{ 's' if day.posts | length != 1 }} · {{ "{:,}".format(day.total_likes) }} total likes</p>
+    </div>
+    {% for post in day.posts %}
+    <a class="post" href="{{ post.url }}" target="_blank" rel="noopener">
+      {% if post.preview %}<img src="{{ image_url(post.preview) }}" alt="{{ post.brand }} post preview: {{ post.item }}">{% endif %}
+      <div class="post-body">
+        <span class="rank">#{{ post.rank }} that day</span>
+        <h3>{{ post.item }}</h3>
+        <p class="meta-line">{{ post.brand }} · {{ "{:,}".format(post.likes) }} likes</p>
+        <span class="tags">
+          <span class="tag">{{ post.category }}</span>
+          <span class="tag">{{ post.color }}</span>
+          <span class="tag">{{ post.material }}</span>
+        </span>
+        <p class="view">View post on Instagram →</p>
+      </div>
+    </a>
+    {% endfor %}
+    {% endfor %}
+    <footer class="span-12">
+      <p>Archive fills retroactively from tagged garment records and grows every morning at 9:34am ET. Analysis only.</p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -117,6 +117,18 @@ def delete_account(handle):
     return redirect(url_for("index", notice=f"Removed {handle}."))
 
 
+@app.route("/archive")
+def archive():
+    """Every collected day, retroactively filled from garments.json."""
+    data = load_json("archive.json", {"days": []})
+    return render_template("archive.html", days=data.get("days", []))
+
+
+@app.route("/api/archive")
+def api_archive():
+    return jsonify(load_json("archive.json", {"days": []}))
+
+
 @app.route("/images/<name>")
 def serve_image(name):
     """Serve an asset image: local file if present, else decode the

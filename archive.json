@@ -1,0 +1,360 @@
+{
+  "days": [
+    {
+      "date": "2026-12-12",
+      "posts": [
+        {
+          "brand": "RRL",
+          "item": "Holiday flagship display \u2014 indigo denim jeans with western layers",
+          "category": "denim jeans",
+          "color": "indigo",
+          "material": "denim",
+          "likes": 4300,
+          "url": "https://www.instagram.com/p/Dg2a2voEYIx/",
+          "preview": "rrl-holiday-flagship.jpg",
+          "rank": 1
+        }
+      ],
+      "total_likes": 4300
+    },
+    {
+      "date": "2026-12-11",
+      "posts": [
+        {
+          "brand": "RRL",
+          "item": "Studded slim-fit denim jeans",
+          "category": "denim jeans",
+          "color": "indigo",
+          "material": "denim",
+          "likes": 3000,
+          "url": "https://www.instagram.com/p/Dg0UNk5kY78/",
+          "preview": "rrl-studded-denim.jpg",
+          "rank": 1
+        }
+      ],
+      "total_likes": 3000
+    },
+    {
+      "date": "2026-12-10",
+      "posts": [
+        {
+          "brand": "RRL",
+          "item": "Studded leather guitar strap",
+          "category": "accessory",
+          "color": "brown",
+          "material": "leather",
+          "likes": 3800,
+          "url": "https://www.instagram.com/p/DgxpYBQkRkA/",
+          "preview": "",
+          "rank": 1
+        },
+        {
+          "brand": "Buck Mason",
+          "item": "Geometric knit zip cardigan",
+          "category": "cardigan",
+          "color": "geometric",
+          "material": "knit",
+          "likes": 1600,
+          "url": "https://www.instagram.com/p/Dgxo6f-mIFH/",
+          "preview": "buck-mason-knit-lookbook.jpg",
+          "rank": 2
+        }
+      ],
+      "total_likes": 5400
+    },
+    {
+      "date": "2026-12-09",
+      "posts": [
+        {
+          "brand": "RRL",
+          "item": "Embroidered halter top and trousers",
+          "category": "trousers",
+          "color": "embroidered",
+          "material": "twill",
+          "likes": 930,
+          "url": "https://www.instagram.com/p/Dgu_NKVkTlD/",
+          "preview": "",
+          "rank": 1
+        }
+      ],
+      "total_likes": 930
+    },
+    {
+      "date": "2026-12-08",
+      "posts": [
+        {
+          "brand": "RRL",
+          "item": "Pinstripe western suit",
+          "category": "suit",
+          "color": "pinstripe",
+          "material": "wool",
+          "likes": 2500,
+          "url": "https://www.instagram.com/p/DgsmfXPkSXt/",
+          "preview": "",
+          "rank": 1
+        }
+      ],
+      "total_likes": 2500
+    },
+    {
+      "date": "2026-12-06",
+      "posts": [
+        {
+          "brand": "RRL",
+          "item": "Pinstripe tuxedo suit",
+          "category": "suit",
+          "color": "pinstripe",
+          "material": "wool",
+          "likes": 1300,
+          "url": "https://www.instagram.com/p/DgnLF_5EZwP/",
+          "preview": "",
+          "rank": 1
+        }
+      ],
+      "total_likes": 1300
+    },
+    {
+      "date": "2026-12-05",
+      "posts": [
+        {
+          "brand": "RRL",
+          "item": "Fringed leather trucker jacket",
+          "category": "jacket",
+          "color": "brown",
+          "material": "leather",
+          "likes": 4000,
+          "url": "https://www.instagram.com/p/DgkpbFekbbM/",
+          "preview": "",
+          "rank": 1
+        }
+      ],
+      "total_likes": 4000
+    },
+    {
+      "date": "2026-12-03",
+      "posts": [
+        {
+          "brand": "RRL",
+          "item": "Tooled leather cowboy boots",
+          "category": "boots",
+          "color": "black",
+          "material": "leather",
+          "likes": 3300,
+          "url": "https://www.instagram.com/p/DgfniddkVRU/",
+          "preview": "",
+          "rank": 1
+        }
+      ],
+      "total_likes": 3300
+    },
+    {
+      "date": "2026-11-29",
+      "posts": [
+        {
+          "brand": "RRL",
+          "item": "Red embroidered western shirt",
+          "category": "shirt",
+          "color": "red",
+          "material": "twill",
+          "likes": 2800,
+          "url": "https://www.instagram.com/p/DgVVnFHka5U/",
+          "preview": "",
+          "rank": 1
+        }
+      ],
+      "total_likes": 2800
+    },
+    {
+      "date": "2026-11-28",
+      "posts": [
+        {
+          "brand": "RRL",
+          "item": "Music-embroidered western denim set",
+          "category": "denim jeans",
+          "color": "embroidered",
+          "material": "denim",
+          "likes": 3200,
+          "url": "https://www.instagram.com/p/DgSgIYNERiF/",
+          "preview": "",
+          "rank": 1
+        }
+      ],
+      "total_likes": 3200
+    },
+    {
+      "date": "2026-11-26",
+      "posts": [
+        {
+          "brand": "RRL",
+          "item": "Embroidered western shirts / band editorial",
+          "category": "shirt",
+          "color": "embroidered",
+          "material": "denim",
+          "likes": 3700,
+          "url": "https://www.instagram.com/p/DgNkLN7EfFJ/",
+          "preview": "",
+          "rank": 1
+        }
+      ],
+      "total_likes": 3700
+    },
+    {
+      "date": "2026-11-24",
+      "posts": [
+        {
+          "brand": "Buck Mason",
+          "item": "Sierra Designs puffer jacket",
+          "category": "jacket",
+          "color": "tan",
+          "material": "down",
+          "likes": 2700,
+          "url": "https://www.instagram.com/p/DgIc0JWGO4V/",
+          "preview": "",
+          "rank": 1
+        }
+      ],
+      "total_likes": 2700
+    },
+    {
+      "date": "2026-11-22",
+      "posts": [
+        {
+          "brand": "RRL",
+          "item": "All Weather parka with fur hood",
+          "category": "coat",
+          "color": "brown",
+          "material": "wool",
+          "likes": 2100,
+          "url": "https://www.instagram.com/p/DgDL503ERae/",
+          "preview": "",
+          "rank": 1
+        }
+      ],
+      "total_likes": 2100
+    },
+    {
+      "date": "2026-11-21",
+      "posts": [
+        {
+          "brand": "RRL",
+          "item": "Reversible jacquard vest",
+          "category": "vest",
+          "color": "geometric",
+          "material": "wool",
+          "likes": 2200,
+          "url": "https://www.instagram.com/p/DgAsMLVkXcZ/",
+          "preview": "",
+          "rank": 1
+        }
+      ],
+      "total_likes": 2200
+    },
+    {
+      "date": "2026-11-20",
+      "posts": [
+        {
+          "brand": "RRL",
+          "item": "Puffer jacket with sherpa collar",
+          "category": "jacket",
+          "color": "tan",
+          "material": "down",
+          "likes": 1500,
+          "url": "https://www.instagram.com/p/Df-GwmqESbt/",
+          "preview": "",
+          "rank": 1
+        }
+      ],
+      "total_likes": 1500
+    },
+    {
+      "date": "2026-11-19",
+      "posts": [
+        {
+          "brand": "RRL",
+          "item": "Western sweater jacket",
+          "category": "sweater",
+          "color": "geometric",
+          "material": "knit",
+          "likes": 1500,
+          "url": "https://www.instagram.com/p/Df7mlQWEQgi/",
+          "preview": "",
+          "rank": 1
+        },
+        {
+          "brand": "Buck Mason",
+          "item": "Leather shearling bomber jacket",
+          "category": "jacket",
+          "color": "black",
+          "material": "leather",
+          "likes": 1000,
+          "url": "https://www.instagram.com/p/Df7m3vFtW3q/",
+          "preview": "",
+          "rank": 2
+        }
+      ],
+      "total_likes": 2500
+    },
+    {
+      "date": "2026-11-18",
+      "posts": [
+        {
+          "brand": "RRL",
+          "item": "Blanket-lined denim jeans",
+          "category": "denim jeans",
+          "color": "indigo",
+          "material": "denim",
+          "likes": 3700,
+          "url": "https://www.instagram.com/p/Df4t2G2kQTI/",
+          "preview": "",
+          "rank": 1
+        }
+      ],
+      "total_likes": 3700
+    },
+    {
+      "date": "2026-11-14",
+      "posts": [
+        {
+          "brand": "Buck Mason",
+          "item": "Herringbone overcoat / layered tailoring",
+          "category": "coat",
+          "color": "brown",
+          "material": "tweed",
+          "likes": 2900,
+          "url": "https://www.instagram.com/p/Dfu9o2An8IS/",
+          "preview": "",
+          "rank": 1
+        },
+        {
+          "brand": "RRL",
+          "item": "Plaid-lined western ski jacket",
+          "category": "jacket",
+          "color": "brown",
+          "material": "wool",
+          "likes": 2500,
+          "url": "https://www.instagram.com/p/DfuiH2Qkepd/",
+          "preview": "",
+          "rank": 2
+        }
+      ],
+      "total_likes": 5400
+    },
+    {
+      "date": "2026-11-13",
+      "posts": [
+        {
+          "brand": "RRL",
+          "item": "Quilted wool plaid overshirt",
+          "category": "overshirt",
+          "color": "plaid",
+          "material": "wool",
+          "likes": 2500,
+          "url": "https://www.instagram.com/p/DfsHDepkTzI/",
+          "preview": "",
+          "rank": 1
+        }
+      ],
+      "total_likes": 2500
+    }
+  ]
+}
