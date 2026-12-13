@@ -33,10 +33,33 @@
     @media (max-width:1180px){.post{grid-column:span 6}}
     @media (max-width:640px){.wrap{width:calc(100% - 28px);padding:32px 0 48px}.post{grid-column:span 12}}
     @media (min-width:2000px){.wrap{width:min(1840px,calc(100% - 96px))}.post{grid-column:span 3}}
+  
+    .toolbar{grid-column:span 12;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .toolbar .tb-label{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+    .tb-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+    .tb-btn:hover{border-color:var(--rust);color:var(--rust)}
+    .tb-btn.active{background:var(--rust);border-color:var(--rust);color:#fff8ec}
+    h2.section-title,.day h2{cursor:pointer}
+    h2.section-title::after,.day h2::after{content:" ▾";color:var(--rust);font-size:.65em}
+    .collapsed-head::after{content:" ▸" !important}
+    body.size-s .card{grid-column:span 4}
+    body.size-s .card img{aspect-ratio:1/1}
+    body.size-s .garment,body.size-s .post{grid-column:span 3}
+    body.size-l .card{grid-column:span 12}
+    body.size-l .garment,body.size-l .post{grid-column:span 6}
+    @media (max-width:640px){body.size-s .card,body.size-s .garment,body.size-s .post{grid-column:span 6}}
   </style>
 </head>
 <body>
   <main class="wrap">
+    <div class="toolbar" role="group" aria-label="Post size">
+      <span class="tb-label">Post size</span>
+      <button class="tb-btn" data-size="s">Small</button>
+      <button class="tb-btn active" data-size="m">Medium</button>
+      <button class="tb-btn" data-size="l">Large</button>
+      <span class="tb-label">Tap a section title to collapse it</span>
+    </div>
+
     <header class="span-12">
       <p class="eyebrow"><a href="/">← Daily report</a> · Archive</p>
       <h1>Every day, saved.</h1>
@@ -75,5 +98,42 @@
       <p>Archive fills retroactively from tagged garment records and grows every morning at 9:34am ET. Analysis only.</p>
     </footer>
   </main>
+
+  <script>
+    (function(){
+      var saved = localStorage.getItem("post-size") || "s";
+      function setSize(s){
+        document.body.classList.remove("size-s","size-m","size-l");
+        document.body.classList.add("size-"+s);
+        localStorage.setItem("post-size", s);
+        document.querySelectorAll("[data-size]").forEach(function(b){
+          b.classList.toggle("active", b.dataset.size === s);
+        });
+      }
+      document.querySelectorAll("[data-size]").forEach(function(b){
+        b.addEventListener("click", function(){ setSize(b.dataset.size); });
+      });
+      setSize(saved);
+      // Collapsible sections: click a section/day title to fold
+      // everything under it until the next title.
+      function makeCollapsible(heads, stopSelector){
+        heads.forEach(function(head){
+          head.title = "Tap to collapse / expand";
+          head.addEventListener("click", function(){
+            var collapsed = head.classList.toggle("collapsed-head");
+            var el = head.closest(".span-12,.day") || head;
+            var next = el.nextElementSibling;
+            while(next && !next.matches(stopSelector)){
+              next.style.display = collapsed ? "none" : "";
+              next = next.nextElementSibling;
+            }
+          });
+        });
+      }
+      makeCollapsible(document.querySelectorAll("h2.section-title"),
+                      ".span-12:has(h2.section-title), footer");
+      makeCollapsible(document.querySelectorAll(".day h2"), ".day, footer");
+    })();
+  </script>
 </body>
 </html>
