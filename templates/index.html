@@ -164,6 +164,29 @@
     body.size-l .card{grid-column:span 12}
     body.size-l .garment,body.size-l .post{grid-column:span 6}
     @media (max-width:640px){body.size-s .card,body.size-s .garment,body.size-s .post{grid-column:span 6}}
+  
+    /* Compact rows (option A): small text, tap to expand in page */
+    h1{font-size:clamp(30px,4.5vw,48px)}
+    .lede{font-size:16px}
+    .card{grid-column:span 12;display:grid;grid-template-columns:150px 1fr;align-items:stretch}
+    .card img{width:150px;height:100%;min-height:150px;aspect-ratio:auto;object-fit:cover}
+    .card-body{padding:14px 18px}
+    .card h3{font-size:20px;line-height:1.25;margin:8px 0 4px}
+    .card .handle{font-size:14px;margin:0 0 8px}
+    .card .stats{gap:18px;margin:8px 0}
+    .card .stat b{font-size:18px}
+    .card .stat span{font-size:11px}
+    .expand-btn{border:0;background:none;color:var(--rust);font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:0;margin-right:16px}
+    .card.expanded{grid-template-columns:1fr}
+    .card.expanded img{width:100%;height:auto;aspect-ratio:4/3}
+    .card.expanded h3{font-size:26px}
+    body.size-s .card,body.size-l .card{grid-column:span 12}
+    body.size-l .card{grid-template-columns:220px 1fr}
+    body.size-l .card img{width:220px;min-height:200px}
+    body.size-s .card{grid-template-columns:104px 1fr}
+    body.size-s .card img{width:104px;min-height:104px}
+    body.size-s .card h3{font-size:17px}
+    @media (max-width:640px){.card{grid-template-columns:112px 1fr}.card img{width:112px;min-height:112px}.card h3{font-size:17px}}
   </style>
 </head>
 <body>
@@ -191,7 +214,7 @@
 
     <div class="span-12">
       <h2 class="section-title">Last 24 hours</h2>
-      <p class="section-sub">Ranked by likes, with post previews.</p>
+      <p class="section-sub">Tagged posts ranked by likes — tap Expand on any row for the full preview.</p>
     </div>
 
     {% for post in posts %}
@@ -210,7 +233,7 @@
           <div class="stat"><b>{{ post.comments }}</b><span>Comments</span></div>
           <div class="stat"><b>{{ post.posted_at[:10] }}</b><span>Posted</span></div>
         </div>
-        <a href="{{ post.url }}" target="_blank" rel="noopener">View post on Instagram →</a>
+        <button class="expand-btn" type="button">Expand +</button><a href="{{ post.url }}" target="_blank" rel="noopener">View on Instagram →</a>
       </div>
     </article>
     {% endfor %}
@@ -396,6 +419,13 @@
           });
         });
       }
+      document.querySelectorAll(".expand-btn").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var card = btn.closest(".card");
+          var open = card.classList.toggle("expanded");
+          btn.textContent = open ? "Collapse −" : "Expand +";
+        });
+      });
       makeCollapsible(document.querySelectorAll("h2.section-title"),
                       ".span-12:has(h2.section-title), footer");
       makeCollapsible(document.querySelectorAll(".day h2"), ".day, footer");

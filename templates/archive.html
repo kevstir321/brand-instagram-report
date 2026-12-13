@@ -48,6 +48,14 @@
     body.size-l .card{grid-column:span 12}
     body.size-l .garment,body.size-l .post{grid-column:span 6}
     @media (max-width:640px){body.size-s .card,body.size-s .garment,body.size-s .post{grid-column:span 6}}
+  
+    .post{grid-column:span 12;display:grid;grid-template-columns:120px 1fr}
+    .post img{width:120px;height:100%;min-height:120px;aspect-ratio:auto;object-fit:cover}
+    .post-body{padding:12px 16px}
+    .post h3{font-size:18px;margin:8px 0 4px}
+    body.size-s .post,body.size-l .post{grid-column:span 12}
+    body.size-l .post{grid-template-columns:180px 1fr}
+    body.size-l .post img{width:180px;min-height:160px}
   </style>
 </head>
 <body>
