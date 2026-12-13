@@ -22,7 +22,8 @@ for e in entries:
     by_date[e["date"]].append({
         "brand": e["brand"], "item": e["item"], "category": e["category"],
         "color": e["color"], "material": e["material"], "likes": e["likes"],
-        "url": e["url"], "preview": PREVIEWS.get(e["url"], ""),
+        "url": e["url"], "preview": e.get("preview") or PREVIEWS.get(e["url"], ""),
+        "poster": e.get("poster", ""),
     })
 
 days = []

@@ -18,6 +18,8 @@ entries = data["entries"]
 def aggregate(key):
     groups = defaultdict(list)
     for e in entries:
+        if e[key] in ("to tag", "tagged outfit"):
+            continue
         groups[e[key]].append(e)
     rows = []
     for name, items in groups.items():

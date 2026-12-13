@@ -1,35 +1,117 @@
 {
   "title": "Buck Mason vs RRL \u2014 Instagram Daily Report",
   "window": {
-    "label": "Dec 12, 9:34am \u2013 Dec 13, 9:34am ET",
+    "label": "Tagged posts \u00b7 Dec 11\u201312 winners (backfilled)",
     "updated": "2026-12-13"
   },
   "posts": [
     {
-      "brand": "Double RL / RRL",
-      "comments": 10,
-      "handle": "@doublerl",
-      "in_window": false,
-      "likes": 4300,
-      "likes_rounded": true,
-      "posted_at": "2026-12-12T08:32:58-05:00",
-      "preview": "assets/rrl-holiday-flagship.jpg",
-      "rank": null,
-      "title": "Holiday flagship display \u2014 NYC \u2014 outside window (most recent)",
-      "url": "https://www.instagram.com/p/Dg2a2voEYIx/"
+      "rank": 1,
+      "in_window": true,
+      "brand": "Fullcount",
+      "handle": "@outfitnarrative",
+      "title": "Tagged look by @outfitnarrative",
+      "likes": 633,
+      "comments": 2,
+      "posted_at": "2026-12-11",
+      "url": "https://www.instagram.com/p/DgzLRg9iHUE/",
+      "preview": "tagged-fullcountofficial-DgzLRg9iHUE.jpg"
     },
     {
+      "rank": 2,
+      "in_window": true,
+      "brand": "Iron Heart",
+      "handle": "@workwear.brian",
+      "title": "Tagged look by @workwear.brian",
+      "likes": 314,
+      "comments": 48,
+      "posted_at": "2026-12-11",
+      "url": "https://www.instagram.com/p/Dgy9iCtob1F/",
+      "preview": "tagged-ironheartdenim-Dgy9iCtob1F.jpg"
+    },
+    {
+      "rank": 3,
+      "in_window": true,
+      "brand": "Good Art HLYWD",
+      "handle": "@joeypyc",
+      "title": "Tagged look by @joeypyc",
+      "likes": 196,
+      "comments": 2,
+      "posted_at": "2026-12-11",
+      "url": "https://www.instagram.com/p/DgzDQePkucz/",
+      "preview": "tagged-goodarthlywd-DgzDQePkucz.jpg"
+    },
+    {
+      "rank": 4,
+      "in_window": true,
+      "brand": "Double RL / RRL",
+      "handle": "@yusuke_kuwata_",
+      "title": "Tagged look by @yusuke_kuwata_",
+      "likes": 66,
+      "comments": 0,
+      "posted_at": "2026-12-11",
+      "url": "https://www.instagram.com/p/DgzTa2NGKSP/",
+      "preview": "tagged-doublerl-DgzTa2NGKSP.jpg"
+    },
+    {
+      "rank": 5,
+      "in_window": true,
+      "brand": "Drake's",
+      "handle": "@modemanstore",
+      "title": "Tagged look by @modemanstore",
+      "likes": 22,
+      "comments": 0,
+      "posted_at": "2026-12-11",
+      "url": "https://www.instagram.com/p/Dgy-2UpkvZ6/",
+      "preview": "tagged-drakesdiary-Dgy-2UpkvZ6.jpg"
+    },
+    {
+      "rank": 6,
+      "in_window": true,
+      "brand": "Merz b. Schwanen",
+      "handle": "@housesshop",
+      "title": "Tagged look by @housesshop",
+      "likes": 17,
+      "comments": 0,
+      "posted_at": "2026-12-11",
+      "url": "https://www.instagram.com/p/DgzYgdmk3vV/",
+      "preview": "tagged-merzbschwanen-DgzYgdmk3vV.jpg"
+    },
+    {
+      "rank": 7,
+      "in_window": true,
       "brand": "Buck Mason",
-      "comments": 41,
-      "handle": "@buckmason",
-      "in_window": false,
-      "likes": 1600,
-      "likes_rounded": true,
-      "posted_at": "2026-12-10T11:59:36-05:00",
-      "preview": "assets/buck-mason-knit-lookbook.jpg",
-      "rank": null,
-      "title": "Knit lookbook (Buck Mason x McGregor) \u2014 outside window (most recent)",
-      "url": "https://www.instagram.com/p/Dgxo6f-mIFH/"
+      "handle": "@neewinalteration",
+      "title": "Tagged look by @neewinalteration",
+      "likes": 1,
+      "comments": 0,
+      "posted_at": "2026-12-12",
+      "url": "https://www.instagram.com/p/Dg1jV3RRFzR/",
+      "preview": "tagged-buckmason-Dg1jV3RRFzR.jpg"
+    },
+    {
+      "rank": 8,
+      "in_window": true,
+      "brand": "Buck Mason",
+      "handle": "@canimkendimmag",
+      "title": "Tagged look by @canimkendimmag",
+      "likes": 0,
+      "comments": 0,
+      "posted_at": "2026-12-11",
+      "url": "https://www.instagram.com/p/DgzCR-wpXTY/",
+      "preview": "tagged-buckmason-DgzCR-wpXTY.jpg"
+    },
+    {
+      "rank": 9,
+      "in_window": true,
+      "brand": "Wythe New York",
+      "handle": "@lewiscrutchley",
+      "title": "Tagged look by @lewiscrutchley",
+      "likes": 0,
+      "comments": 0,
+      "posted_at": "2026-12-11",
+      "url": "https://www.instagram.com/p/DgzUZHyCDQ8/",
+      "preview": "tagged-wythenewyork-DgzUZHyCDQ8.jpg"
     }
   ]
 }
