@@ -75,7 +75,8 @@
     .account{grid-column:span 3;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
     .account .brand{font-family:Georgia,serif;font-size:24px;margin:0 0 4px}
     .account .handle{margin:0 0 12px}
-    .account form{margin:0}
+    .account form{margin:0;display:flex;gap:8px;flex-wrap:wrap}
+    .account input{font:inherit;font-size:13px;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-width:0;flex:1}
     .remove{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}
     .remove:hover{color:var(--rust);border-color:var(--rust)}
     .add-account{grid-column:span 12;background:var(--panel);border:1px dashed var(--gold);border-radius:var(--radius);padding:22px}
@@ -208,16 +209,16 @@
     <section class="panel side">
       <h3>What the data says</h3>
       <p><strong>RRL wins reach and consistency.</strong> Higher average and median likes, a ~{{ rrl.get('avg_like_rate_pct','–') }}% average like rate, and 3–5 collected posts a week. Their likes-by-date line holds the 2K–4K band with regular spikes from statement pieces.</p>
-      <p><strong>Buck Mason wins conversation.</strong> Nearly 3x the comments per post at a ~{{ buck.get('avg_like_rate_pct','–') }}% like rate. Collaborations are their comment engine — Sierra Designs pulled 70 comments, McGregor 38.</p>
+      <p><strong>Buck Mason wins conversation.</strong> Nearly 3x the comments per post at a ~{{ buck.get('avg_like_rate_pct','–') }}% like rate. Collaborations are their comment engine — Sierra Designs pulled 70 comments, McGregor 41.</p>
       <p><strong>The cover contrast:</strong> RRL leads with motion, music, and a world. Buck Mason leads with a clean lookbook shot. One stops the scroll; the other rewards it.</p>
     </section>
 
     <section class="panel">
       <h3>Recent leaders · last 30 days</h3>
       <ol class="leaders">
+        <li><b>RRL — ~4.3K likes</b> · Holiday NYC flagship display (Dec 12)</li>
         <li><b>RRL — ~4K likes</b> · Fringed leather trucker jacket (Dec 5)</li>
-        <li><b>RRL — ~3.7K likes</b> · Blanket-lined limited-edition denim (Nov 18)</li>
-        <li><b>RRL — ~3.7K likes</b> · “Southerners Quartet” music hall editorial (Nov 26)</li>
+        <li><b>RRL — ~3.8K likes</b> · Studded leather guitar strap (Dec 10)</li>
         <li><b>Buck Mason — ~2.9K likes</b> · Fall/winter layered tailoring lookbook (Nov 14)</li>
         <li><b>Buck Mason — ~2.7K likes</b> · Sierra Designs puffer collaboration, 70 comments (Nov 24)</li>
       </ol>
@@ -280,11 +281,12 @@
     <div class="account">
       <p class="brand">{{ account.brand }}</p>
       <p class="handle">{{ account.handle }}</p>
-      {% if not admin_required %}
       <form method="post" action="{{ url_for('delete_account', handle=account.handle.lstrip('@')) }}">
+        {% if admin_required %}
+        <input name="token" type="password" placeholder="Admin token" aria-label="Admin token to remove {{ account.brand }}" required>
+        {% endif %}
         <button class="remove" type="submit">Remove</button>
       </form>
-      {% endif %}
     </div>
     {% endfor %}
     <section class="add-account">

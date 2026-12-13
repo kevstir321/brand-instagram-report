@@ -14,8 +14,8 @@
     {
       "name": "denim jeans",
       "count": 4,
-      "avg_likes": 2650,
-      "total_likes": 10600,
+      "avg_likes": 3550,
+      "total_likes": 14200,
       "brands": [
         "RRL"
       ],
@@ -45,12 +45,22 @@
     {
       "name": "suit",
       "count": 2,
-      "avg_likes": 1850,
-      "total_likes": 3700,
+      "avg_likes": 1900,
+      "total_likes": 3800,
       "brands": [
         "RRL"
       ],
       "latest": "2026-12-08"
+    },
+    {
+      "name": "accessory",
+      "count": 1,
+      "avg_likes": 3800,
+      "total_likes": 3800,
+      "brands": [
+        "RRL"
+      ],
+      "latest": "2026-12-10"
     },
     {
       "name": "boots",
@@ -61,16 +71,6 @@
         "RRL"
       ],
       "latest": "2026-12-03"
-    },
-    {
-      "name": "accessory",
-      "count": 1,
-      "avg_likes": 3000,
-      "total_likes": 3000,
-      "brands": [
-        "RRL"
-      ],
-      "latest": "2026-12-10"
     },
     {
       "name": "overshirt",
@@ -95,8 +95,8 @@
     {
       "name": "cardigan",
       "count": 1,
-      "avg_likes": 1500,
-      "total_likes": 1500,
+      "avg_likes": 1600,
+      "total_likes": 1600,
       "brands": [
         "Buck Mason"
       ],
@@ -115,8 +115,8 @@
     {
       "name": "trousers",
       "count": 1,
-      "avg_likes": 810,
-      "total_likes": 810,
+      "avg_likes": 930,
+      "total_likes": 930,
       "brands": [
         "RRL"
       ],
@@ -127,8 +127,8 @@
     {
       "name": "brown",
       "count": 5,
-      "avg_likes": 2900,
-      "total_likes": 14500,
+      "avg_likes": 3060,
+      "total_likes": 15300,
       "brands": [
         "Buck Mason",
         "RRL"
@@ -136,30 +136,30 @@
       "latest": "2026-12-10"
     },
     {
-      "name": "embroidered",
-      "count": 3,
-      "avg_likes": 2570,
-      "total_likes": 7710,
-      "brands": [
-        "RRL"
-      ],
-      "latest": "2026-12-09"
-    },
-    {
       "name": "indigo",
       "count": 3,
-      "avg_likes": 2467,
-      "total_likes": 7400,
+      "avg_likes": 3667,
+      "total_likes": 11000,
       "brands": [
         "RRL"
       ],
       "latest": "2026-12-12"
     },
     {
+      "name": "embroidered",
+      "count": 3,
+      "avg_likes": 2610,
+      "total_likes": 7830,
+      "brands": [
+        "RRL"
+      ],
+      "latest": "2026-12-09"
+    },
+    {
       "name": "geometric",
       "count": 3,
-      "avg_likes": 1733,
-      "total_likes": 5200,
+      "avg_likes": 1767,
+      "total_likes": 5300,
       "brands": [
         "Buck Mason",
         "RRL"
@@ -191,8 +191,8 @@
     {
       "name": "pinstripe",
       "count": 2,
-      "avg_likes": 1850,
-      "total_likes": 3700,
+      "avg_likes": 1900,
+      "total_likes": 3800,
       "brands": [
         "RRL"
       ],
@@ -223,8 +223,8 @@
     {
       "name": "wool",
       "count": 6,
-      "avg_likes": 2167,
-      "total_likes": 13000,
+      "avg_likes": 2183,
+      "total_likes": 13100,
       "brands": [
         "RRL"
       ],
@@ -233,8 +233,8 @@
     {
       "name": "denim",
       "count": 5,
-      "avg_likes": 2860,
-      "total_likes": 14300,
+      "avg_likes": 3580,
+      "total_likes": 17900,
       "brands": [
         "RRL"
       ],
@@ -243,8 +243,8 @@
     {
       "name": "leather",
       "count": 4,
-      "avg_likes": 2825,
-      "total_likes": 11300,
+      "avg_likes": 3025,
+      "total_likes": 12100,
       "brands": [
         "Buck Mason",
         "RRL"
@@ -265,8 +265,8 @@
     {
       "name": "twill",
       "count": 2,
-      "avg_likes": 1805,
-      "total_likes": 3610,
+      "avg_likes": 1865,
+      "total_likes": 3730,
       "brands": [
         "RRL"
       ],
@@ -275,8 +275,8 @@
     {
       "name": "knit",
       "count": 2,
-      "avg_likes": 1500,
-      "total_likes": 3000,
+      "avg_likes": 1550,
+      "total_likes": 3100,
       "brands": [
         "Buck Mason",
         "RRL"

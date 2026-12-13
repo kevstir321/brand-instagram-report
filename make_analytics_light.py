@@ -13,14 +13,14 @@ rrl = [
     ("2026-11-19", 1500, 12), ("2026-11-20", 1500, 3), ("2026-11-21", 2200, 11),
     ("2026-11-22", 2100, 12), ("2026-11-26", 3700, 35), ("2026-11-28", 3200, 42),
     ("2026-11-29", 2800, 16), ("2026-12-03", 3300, 12), ("2026-12-05", 4000, 22),
-    ("2026-12-06", 1300, 3), ("2026-12-08", 2400, 8), ("2026-12-09", 810, 2),
-    ("2026-12-10", 3500, 31), ("2026-12-11", 2500, 10), ("2026-12-12", 1200, 1),
+    ("2026-12-06", 1300, 3), ("2026-12-08", 2500, 8), ("2026-12-09", 930, 2),
+    ("2026-12-10", 3800, 31), ("2026-12-11", 3000, 11), ("2026-12-12", 4300, 10),
 ]
 buck = [
     ("2026-11-14", 2900, 37), ("2026-11-19", 1000, 29),
-    ("2026-11-24", 2700, 70), ("2026-12-10", 1500, 38),
+    ("2026-11-24", 2700, 70), ("2026-12-10", 1600, 41),
 ]
-followers = {"RRL": 400000, "Buck Mason": 370000}
+followers = {"RRL": 387401, "Buck Mason": 357052}
 
 def stats(rows, name):
     likes = [r[1] for r in rows]; comments = [r[2] for r in rows]
@@ -37,7 +37,7 @@ def stats(rows, name):
 summary = [stats(rrl, "RRL"), stats(buck, "Buck Mason")]
 print(json.dumps(summary, indent=2))
 with open(os.path.expanduser("~/workspace/brand-instagram-report/analytics.json"), "w") as f:
-    json.dump({"window": "2026-11-12 to 2026-12-12", "summary": summary,
+    json.dump({"window": "2026-11-13 to 2026-12-13", "summary": summary,
                "rrl": rrl, "buck_mason": buck}, f, indent=2)
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "axes.edgecolor": "#d8cbb2",
@@ -79,11 +79,11 @@ ax.set_title("Average vs median likes per post", fontsize=16, loc="left")
 ax.set_ylabel("Likes"); ax.legend(frameon=False, labelcolor="#3e2a18")
 ax.set_ylim(0, 3200)
 
-# 3 posts collected per week (weeks starting Nov 11)
+# 3 posts collected per week (weeks starting Nov 12)
 ax = axes[1, 0]
-weeks = [("Nov 11", date(2026,11,11), date(2026,11,17)), ("Nov 18", date(2026,11,18), date(2026,11,24)),
-         ("Nov 25", date(2026,11,25), date(2026,12,1)), ("Dec 2", date(2026,12,2), date(2026,12,8)),
-         ("Dec 9", date(2026,12,9), date(2026,12,12))]
+weeks = [("Nov 12", date(2026,11,12), date(2026,11,18)), ("Nov 19", date(2026,11,19), date(2026,11,25)),
+         ("Nov 26", date(2026,11,26), date(2026,12,2)), ("Dec 3", date(2026,12,3), date(2026,12,9)),
+         ("Dec 10", date(2026,12,10), date(2026,12,13))]
 for rows, color, label, off in [(rrl, "#b06a2c", "RRL", -.2), (buck, "#7d8c5c", "Buck Mason", .2)]:
     counts = [sum(1 for r in rows if a <= date.fromisoformat(r[0]) <= b) for _, a, b in weeks]
     ax.bar([i+off for i in range(len(weeks))], counts, width=.4, color=color, label=label)
@@ -103,9 +103,9 @@ ax.set_title("Comments vs likes (each dot = one post)", fontsize=16, loc="left")
 ax.set_xlabel("Likes"); ax.set_ylabel("Comments")
 ax.legend(frameon=False, labelcolor="#3e2a18")
 
-fig.suptitle("Buck Mason vs RRL — Instagram analytics · Nov 11–Dec 11, 2026",
+fig.suptitle("Buck Mason vs RRL — Instagram analytics · Nov 13–Dec 13, 2026",
              fontsize=22, color="#3e2a18", x=.06, ha="left")
-fig.text(.06, .02, "Collected public posts only (RRL n=17, Buck Mason n=4). Older posts have had more time to collect likes. Rounded counts shown as collected.",
+fig.text(.06, .02, "Collected public posts only (RRL n=18, Buck Mason n=4). Older posts have had more time to collect likes. Rounded counts shown as collected.",
          fontsize=12, color="#8a755a")
 plt.tight_layout(rect=[0, .04, 1, .94])
 fig.savefig(f"{OUT}/analytics-dashboard-light.png", dpi=130, facecolor=fig.get_facecolor())
