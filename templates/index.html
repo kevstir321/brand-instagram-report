@@ -250,23 +250,22 @@
 
     <div class="span-12">
       <h2 class="section-title">Data analytics</h2>
-      <p class="section-sub">Rolling 30 days of collected public posts, by post date. RRL n={{ rrl.get('posts_collected','–') }}, Buck Mason n={{ buck.get('posts_collected','–') }} — treat Buck Mason's averages as early signal until collection is fuller.</p>
+      <p class="section-sub">Tagged posts across all {{ analytics.summary | length }} tracked brands — {{ analytics.total_tagged_posts }} posts collected. Small samples (under ~5 posts) are early signal.</p>
     </div>
 
-    <div class="kpi"><p class="label">Avg likes · RRL</p><p class="value">{{ "{:,}".format(rrl.get('avg_likes',0)) }}</p><p class="note">Median {{ "{:,}".format(rrl.get('median_likes',0)) }} · top ~{{ "{:,}".format(rrl.get('top_likes',0)) }}</p></div>
-    <div class="kpi"><p class="label">Avg likes · Buck Mason</p><p class="value">{{ "{:,}".format(buck.get('avg_likes',0)) }}</p><p class="note">Median {{ "{:,}".format(buck.get('median_likes',0)) }} · top ~{{ "{:,}".format(buck.get('top_likes',0)) }}</p></div>
-    <div class="kpi"><p class="label">Avg comments · RRL</p><p class="value">{{ rrl.get('avg_comments','–') }}</p><p class="note">{{ rrl.get('total_comments','–') }} total comments</p></div>
-    <div class="kpi"><p class="label">Avg comments · Buck</p><p class="value">{{ buck.get('avg_comments','–') }}</p><p class="note">{{ buck.get('total_comments','–') }} total · collabs drive talk</p></div>
-
+    {% for row in analytics.summary[:4] %}
+    <div class="kpi"><p class="label">Avg likes · {{ row.brand }}</p><p class="value">{{ "{:,}".format(row.avg_likes) }}</p><p class="note">Median {{ "{:,}".format(row.median_likes) }} · {{ row.posts_collected }} tagged posts · top {{ "{:,}".format(row.top_likes) }}</p></div>
+    {% endfor %}
     <div class="chart-wrap">
-      <img class="chart" src="{{ image_url('analytics-dashboard-light.png') }}" alt="Analytics dashboard: likes by post date, average vs median likes, posts collected per week, and comments vs likes for RRL and Buck Mason">
+      <img class="chart" src="{{ image_url('analytics-dashboard-light.png') }}" alt="Tagged-post analytics: average likes and post count per tracked brand">
     </div>
 
     <section class="panel side">
       <h3>What the data says</h3>
-      <p><strong>RRL wins reach and consistency.</strong> Higher average and median likes, a ~{{ rrl.get('avg_like_rate_pct','–') }}% average like rate, and 3–5 collected posts a week. Their likes-by-date line holds the 2K–4K band with regular spikes from statement pieces.</p>
-      <p><strong>Buck Mason wins conversation.</strong> Nearly 3x the comments per post at a ~{{ buck.get('avg_like_rate_pct','–') }}% like rate. Collaborations are their comment engine — Sierra Designs pulled 70 comments, McGregor 41.</p>
-      <p><strong>The cover contrast:</strong> RRL leads with motion, music, and a world. Buck Mason leads with a clean lookbook shot. One stops the scroll; the other rewards it.</p>
+      {% for row in analytics.summary[:3] %}
+      <p><strong>{{ row.brand }}</strong> — {{ "{:,}".format(row.avg_likes) }} avg likes across {{ row.posts_collected }} tagged posts (median {{ "{:,}".format(row.median_likes) }}, top {{ "{:,}".format(row.top_likes) }}).</p>
+      {% endfor %}
+      <p>Tagged-post likes measure how the community wears it, not how the brand shoots it — smaller brands can punch above their follower count here.</p>
     </section>
 
     <section class="panel">

@@ -138,10 +138,19 @@ def archive_backfill():
                    check=False, capture_output=True)
     request_path = BASE / "backfill-request.json"
     with open(request_path, "w", encoding="utf-8") as f:
-        json.dump({"requested": True, "range_days": 30}, f)
+        import datetime
+        json.dump({"requested": True, "range_days": 30,
+                   "requested_at": datetime.datetime.now(datetime.timezone.utc).isoformat()}, f)
     return redirect(url_for("archive",
         notice="Last month filled from saved records. Any missing days "
                "will be hunted down in the next daily collection."))
+
+
+@app.route("/api/backfill-request")
+def api_backfill_request():
+    """Expose a queued Fill-last-month press so the daily job can poll it
+    (Render's filesystem is ephemeral; same pattern as /api/accounts)."""
+    return jsonify(load_json("backfill-request.json", {"requested": False}))
 
 
 @app.route("/api/archive")
