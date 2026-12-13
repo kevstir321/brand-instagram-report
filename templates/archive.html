@@ -42,6 +42,12 @@
       <h1>Every day, saved.</h1>
       <p class="lede">All collected posts grouped by day, ranked by likes — retroactively filled from the garment records, back to the first collection. Likes are as collected; older counts may be rounded as shown publicly.</p>
       <hr class="rule">
+      <form method="post" action="/archive/backfill" style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        {% if admin_required %}<input type="password" name="token" placeholder="Admin token" required style="font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:999px;background:#fff">{% endif %}
+        <button type="submit" style="background:var(--rust);color:#fff8ec;border:0;border-radius:999px;padding:13px 24px;font:inherit;font-weight:700;cursor:pointer">Fill last month</button>
+        <span style="color:var(--muted);font-size:14px">Rebuilds the archive from saved records and queues a hunt for missing days.</span>
+      </form>
+      {% if notice %}<p style="background:#f3e3c8;border:1px solid var(--gold);border-radius:12px;padding:14px 18px;margin:18px 0 0">{{ notice }}</p>{% endif %}
     </header>
     {% for day in days %}
     <div class="day">

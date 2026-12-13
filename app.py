@@ -121,7 +121,27 @@ def delete_account(handle):
 def archive():
     """Every collected day, retroactively filled from garments.json."""
     data = load_json("archive.json", {"days": []})
-    return render_template("archive.html", days=data.get("days", []))
+    return render_template("archive.html", days=data.get("days", []),
+                           notice=request.args.get("notice", ""),
+                           admin_required=bool(os.environ.get("ADMIN_TOKEN")))
+
+
+@app.route("/archive/backfill", methods=["POST"])
+def archive_backfill():
+    """Fill the archive for the last month: rebuild it retroactively
+    from every tagged garment record, and queue a collection backfill
+    request the daily job picks up to hunt for any missing days."""
+    if not admin_ok():
+        return redirect(url_for("archive", notice="Admin token required."))
+    import subprocess, sys
+    subprocess.run([sys.executable, str(BASE / "make_archive.py")],
+                   check=False, capture_output=True)
+    request_path = BASE / "backfill-request.json"
+    with open(request_path, "w", encoding="utf-8") as f:
+        json.dump({"requested": True, "range_days": 30}, f)
+    return redirect(url_for("archive",
+        notice="Last month filled from saved records. Any missing days "
+               "will be hunted down in the next daily collection."))
 
 
 @app.route("/api/archive")
