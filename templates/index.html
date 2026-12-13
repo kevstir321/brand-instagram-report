@@ -187,6 +187,16 @@
     body.size-s .card img{width:104px;min-height:104px}
     body.size-s .card h3{font-size:17px}
     @media (max-width:640px){.card{grid-template-columns:112px 1fr}.card img{width:112px;min-height:112px}.card h3{font-size:17px}}
+  
+    .lightbox{position:fixed;inset:0;background:rgba(30,22,14,.92);z-index:50;display:none;overflow:auto;padding:24px}
+    .lightbox.open{display:block}
+    .lightbox-inner{max-width:860px;margin:0 auto;background:var(--panel);border-radius:20px;overflow:hidden}
+    .lightbox img{width:100%;max-height:72vh;object-fit:contain;background:#1e160e;display:block}
+    .lightbox-body{padding:20px 24px 26px}
+    .lightbox h3{font-family:Georgia,serif;font-weight:500;font-size:28px;margin:0 0 6px}
+    .lightbox .handle{color:var(--muted);margin:0 0 12px}
+    .lightbox-close{position:fixed;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff8ec;color:#3e2a18;font-size:22px;cursor:pointer;z-index:51}
+    .card img{cursor:zoom-in}
   </style>
 </head>
 <body>
@@ -214,7 +224,7 @@
 
     <div class="span-12">
       <h2 class="section-title">Last 24 hours</h2>
-      <p class="section-sub">Tagged posts ranked by likes — tap Expand on any row for the full preview.</p>
+      <p class="section-sub">Tagged posts ranked by likes — tap Expand for a full-page preview.</p>
     </div>
 
     {% for post in posts %}
@@ -419,17 +429,52 @@
           });
         });
       }
+
+      // Expand = full-page pop-up (lightbox)
+      var lb = document.getElementById("lightbox");
+      function openLightbox(card){
+        var img = card.querySelector("img");
+        document.getElementById("lightbox-img").src = img.src;
+        document.getElementById("lightbox-img").alt = img.alt;
+        document.getElementById("lightbox-title").textContent = card.querySelector("h3").textContent;
+        document.getElementById("lightbox-meta").textContent = card.querySelector(".handle").textContent;
+        var stats = Array.from(card.querySelectorAll(".stat")).map(function(s){
+          return s.querySelector("b").textContent + " " + s.querySelector("span").textContent.toLowerCase();
+        }).join(" · ");
+        document.getElementById("lightbox-stats").textContent = stats;
+        var link = card.querySelector('a[href*="instagram.com"]');
+        if(link) document.getElementById("lightbox-link").href = link.href;
+        lb.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeLightbox(){ lb.classList.remove("open"); document.body.style.overflow = ""; }
       document.querySelectorAll(".expand-btn").forEach(function(btn){
-        btn.addEventListener("click", function(){
-          var card = btn.closest(".card");
-          var open = card.classList.toggle("expanded");
-          btn.textContent = open ? "Collapse −" : "Expand +";
-        });
+        btn.textContent = "Expand ⤢";
+        btn.addEventListener("click", function(){ openLightbox(btn.closest(".card")); });
       });
+      document.querySelectorAll(".card img").forEach(function(img){
+        img.addEventListener("click", function(){ openLightbox(img.closest(".card")); });
+      });
+      document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+      lb.addEventListener("click", function(e){ if(e.target === lb) closeLightbox(); });
+      document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeLightbox(); });
       makeCollapsible(document.querySelectorAll("h2.section-title"),
                       ".span-12:has(h2.section-title), footer");
       makeCollapsible(document.querySelectorAll(".day h2"), ".day, footer");
     })();
   </script>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Post preview">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="Expanded post preview">
+      <div class="lightbox-body">
+        <h3 id="lightbox-title"></h3>
+        <p class="handle" id="lightbox-meta"></p>
+        <p id="lightbox-stats" style="margin:0 0 14px"></p>
+        <a id="lightbox-link" href="#" target="_blank" rel="noopener">View post on Instagram →</a>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
