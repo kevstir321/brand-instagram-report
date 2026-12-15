@@ -224,12 +224,14 @@
   </main>
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Post preview">
     <button class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+    <button id="lb-prev" aria-label="Previous post" style="position:fixed;left:14px;top:50%;width:48px;height:48px;border-radius:50%;border:0;background:#fff8ec;color:#3e2a18;font-size:24px;cursor:pointer;z-index:51">‹</button>
+    <button id="lb-next" aria-label="Next post" style="position:fixed;right:14px;top:50%;width:48px;height:48px;border-radius:50%;border:0;background:#fff8ec;color:#3e2a18;font-size:24px;cursor:pointer;z-index:51">›</button>
     <div class="lightbox-inner">
       <div id="lightbox-embed"></div><img id="lightbox-img" src="" alt="Expanded post preview">
       <div class="lightbox-body">
         <h3 id="lightbox-title"></h3>
         <p class="handle" id="lightbox-meta"></p>
-        <p id="lightbox-stats" style="margin:0 0 14px"></p>
+        <p id="lightbox-stats" style="margin:0 0 14px"></p><p id="lightbox-count" style="color:var(--muted);margin:0 0 10px"></p>
         <a id="lightbox-link" href="#" target="_blank" rel="noopener">View post on Instagram →</a>
       </div>
     </div>
@@ -262,6 +264,110 @@
             .scrollIntoView({ behavior: "smooth", block: "start" });
         });
       });
+
+      // Tile grid with range + sort + slide-through expand
+      var dataEl = document.getElementById("posts-data");
+      if(dataEl){
+        var ALL = JSON.parse(dataEl.textContent).filter(function(p){ return p.preview; });
+        var latest = ALL.reduce(function(m,p){ return p.date > m ? p.date : m; }, "");
+        var range = 7, sortMode = "likes", current = [], idx = 0;
+        function inRange(p){
+          var d = (new Date(latest) - new Date(p.date)) / 86400000;
+          return d < range;
+        }
+        function compute(){
+          var list = ALL.filter(inRange);
+          if(sortMode === "brand"){
+            var seen = {}, tops = [];
+            list.slice().sort(function(a,b){ return b.likes - a.likes; }).forEach(function(p){
+              if(!seen[p.brand]){ seen[p.brand] = 1; tops.push(p); }
+            });
+            list = tops;
+          } else if(sortMode === "newest"){
+            list.sort(function(a,b){ return b.date.localeCompare(a.date) || b.likes - a.likes; });
+          } else {
+            list.sort(function(a,b){ return b.likes - a.likes; });
+          }
+          return list;
+        }
+        function render(){
+          current = compute();
+          var grid = document.getElementById("tile-grid");
+          grid.innerHTML = "";
+          document.getElementById("grid-meta").textContent =
+            current.length + " tagged posts · last " + range + (range === 1 ? " day" : " days") + " (through " + latest + ")";
+          current.forEach(function(p, i){
+            var tile = document.createElement("button");
+            tile.type = "button";
+            tile.style.cssText = "border:0;background:none;padding:0;text-align:left;cursor:pointer;font:inherit";
+            tile.innerHTML =
+              '<span style="position:relative;display:block">' +
+              '<img src="/images/' + p.preview + '" alt="" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;display:block">' +
+              '<span style="position:absolute;top:8px;left:8px;background:var(--rust);color:#fff8ec;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700">#' + (i+1) + '</span></span>' +
+              '<span style="display:block;font-weight:700;font-size:14px;margin-top:6px;color:var(--text)">' + p.brand + '</span>' +
+              '<span style="display:block;font-size:13px;color:var(--muted)">' + p.likes.toLocaleString() + ' likes · ' + p.date.slice(5) + '</span>';
+            tile.addEventListener("click", function(){ openAt(i); });
+            grid.appendChild(tile);
+          });
+        }
+        function openAt(i){
+          idx = (i + current.length) % current.length;
+          var p = current[idx];
+          var holder = document.getElementById("lightbox-embed");
+          holder.innerHTML = "";
+          var img = document.getElementById("lightbox-img");
+          img.src = "/images/" + p.preview; img.style.display = "";
+          document.getElementById("lightbox-title").textContent = p.item;
+          document.getElementById("lightbox-meta").textContent =
+            p.brand + " · " + p.poster + " · " + p.likes.toLocaleString() + " likes · " + p.date;
+          document.getElementById("lightbox-stats").textContent =
+            [p.category, p.color, p.material].filter(Boolean).join(" · ");
+          document.getElementById("lightbox-count").textContent = (idx+1) + " / " + current.length + " — arrows, swipe, or ← → keys";
+          document.getElementById("lightbox-link").href = p.url;
+          var code = (p.url.match(/\/p\/([A-Za-z0-9_-]+)/) || [])[1];
+          if(code){
+            var frame = document.createElement("iframe");
+            frame.src = "https://www.instagram.com/p/" + code + "/embed/";
+            frame.title = "Instagram post"; frame.loading = "lazy";
+            frame.setAttribute("scrolling","no");
+            frame.style.cssText = "width:100%;height:min(78vh,720px);border:0;display:block;background:#fff";
+            frame.onload = function(){ img.style.display = "none"; };
+            holder.appendChild(frame);
+          }
+          lb.classList.add("open");
+          document.body.style.overflow = "hidden";
+        }
+        document.querySelectorAll("[data-range]").forEach(function(b){
+          b.addEventListener("click", function(){
+            range = parseInt(b.dataset.range, 10);
+            document.querySelectorAll("[data-range]").forEach(function(x){ x.classList.toggle("active", x === b); });
+            render();
+          });
+        });
+        document.querySelectorAll("[data-sort]").forEach(function(b){
+          b.addEventListener("click", function(){
+            sortMode = b.dataset.sort;
+            document.querySelectorAll("[data-sort]").forEach(function(x){ x.classList.toggle("active", x === b); });
+            render();
+          });
+        });
+        document.getElementById("lb-prev").addEventListener("click", function(){ openAt(idx - 1); });
+        document.getElementById("lb-next").addEventListener("click", function(){ openAt(idx + 1); });
+        document.addEventListener("keydown", function(e){
+          if(!lb.classList.contains("open")) return;
+          if(e.key === "ArrowLeft") openAt(idx - 1);
+          if(e.key === "ArrowRight") openAt(idx + 1);
+        });
+        var touchX = null;
+        lb.addEventListener("touchstart", function(e){ touchX = e.touches[0].clientX; }, {passive:true});
+        lb.addEventListener("touchend", function(e){
+          if(touchX === null) return;
+          var dx = e.changedTouches[0].clientX - touchX;
+          if(Math.abs(dx) > 60) openAt(idx + (dx < 0 ? 1 : -1));
+          touchX = null;
+        }, {passive:true});
+        render();
+      }
     })();
   </script>
 </body>

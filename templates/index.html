@@ -24,42 +24,20 @@
 
     <div class="span-12">
       <h2 class="section-title">Daily winners</h2>
-      <p class="section-sub">Each date below is the day those posts were published. Top-per-brand shows each brand's best tagged post of the last 30 days, with its date.</p>
-      <div class="toolbar" role="group" aria-label="View">
-        <button class="tb-btn active" data-view="days">All brands · by day</button>
-        <button class="tb-btn" data-view="brands">Top post per brand</button>
+      <p class="section-sub">Tagged posts in a tile grid. Pick a range, sort, tap a tile to expand and slide through.</p>
+      <div class="toolbar" role="group" aria-label="Range">
+        <button class="tb-btn" data-range="1">1 day</button>
+        <button class="tb-btn active" data-range="7">7 days</button>
+        <button class="tb-btn" data-range="30">30 days</button>
+        <span style="margin-left:14px"></span>
+        <button class="tb-btn active" data-sort="likes">Most likes</button>
+        <button class="tb-btn" data-sort="newest">Newest</button>
+        <button class="tb-btn" data-sort="brand">Top per brand</button>
       </div>
+      <p class="section-sub" id="grid-meta"></p>
     </div>
-
-    <div class="span-12" id="view-days" style="display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap)">
-    {% for day in days %}
-    <div class="span-12"><h3 style="font-family:Georgia,serif;font-size:26px;margin:14px 0 0;background:var(--rust);color:#fff8ec;display:inline-block;padding:4px 16px;border-radius:999px">{{ day.date }}</h3>
-    <p class="section-sub" style="margin:2px 0 0">{{ day.posts | length }} posts · {{ "{:,}".format(day.total_likes) }} total likes</p></div>
-    {% for post in day.posts[:6] %}{% set label = "#" ~ post.rank ~ " that day" %}<article class="card">
-      {% if post.preview %}<img src="{{ image_url(post.preview) }}" alt="{{ post.brand }} tagged post preview">{% endif %}
-      <div class="card-body">
-        <span class="rank">{{ label }}</span>
-        <h3>{{ post.item }}</h3>
-        <p class="handle">{{ post.brand }} · {{ post.poster }} · {{ "{:,}".format(post.likes) }} likes · {{ post.category }} · {{ post.color }}</p>
-        <button class="expand-btn" type="button">Expand ⤢</button><a href="{{ post.url }}" target="_blank" rel="noopener">View on Instagram →</a>
-      </div>
-    </article>
-    {% endfor %}
-    {% endfor %}
-    </div>
-
-    <div class="span-12" id="view-brands" style="display:none;grid-template-columns:repeat(12,1fr);gap:var(--gap)">
-    {% for post in top_per_brand %}{% set label = "Top " ~ post.brand ~ " post · " ~ post.date %}<article class="card">
-      {% if post.preview %}<img src="{{ image_url(post.preview) }}" alt="{{ post.brand }} tagged post preview">{% endif %}
-      <div class="card-body">
-        <span class="rank">{{ label }}</span>
-        <h3>{{ post.item }}</h3>
-        <p class="handle">{{ post.brand }} · {{ post.poster }} · {{ "{:,}".format(post.likes) }} likes · {{ post.category }} · {{ post.color }}</p>
-        <button class="expand-btn" type="button">Expand ⤢</button><a href="{{ post.url }}" target="_blank" rel="noopener">View on Instagram →</a>
-      </div>
-    </article>
-    {% endfor %}
-    </div>
+    <div class="span-12"><div id="tile-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px"></div></div>
+    <script id="posts-data" type="application/json">{{ garments | selectattr('tagged') | list | tojson }}</script>
 
     <div class="span-12">
       <h2 class="section-title">Data analytics</h2>
