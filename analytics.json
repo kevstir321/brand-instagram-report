@@ -1,59 +1,41 @@
 {
-  "window": "2026-11-17 to 2026-12-12 \u00b7 tagged posts, all brands",
+  "window": "2026-11-17 to 2026-12-14 \u00b7 tagged posts, all brands",
   "summary": [
     {
       "brand": "Buck Mason",
-      "posts_collected": 23,
-      "total_likes": 21055,
-      "avg_likes": 915,
-      "median_likes": 171,
+      "posts_collected": 28,
+      "total_likes": 21888,
+      "avg_likes": 782,
+      "median_likes": 167,
       "top_likes": 10365,
-      "avg_comments": 14.5
+      "avg_comments": 12.4
     },
     {
       "brand": "Iron Heart",
-      "posts_collected": 7,
-      "total_likes": 3010,
-      "avg_likes": 430,
-      "median_likes": 314,
+      "posts_collected": 13,
+      "total_likes": 3654,
+      "avg_likes": 281,
+      "median_likes": 205,
       "top_likes": 1355,
-      "avg_comments": 34.9
+      "avg_comments": 24.2
     },
     {
       "brand": "Double RL / RRL",
-      "posts_collected": 23,
-      "total_likes": 7819,
-      "avg_likes": 340,
-      "median_likes": 125,
+      "posts_collected": 31,
+      "total_likes": 8022,
+      "avg_likes": 259,
+      "median_likes": 92,
       "top_likes": 2181,
-      "avg_comments": 9.3
+      "avg_comments": 7.1
     },
     {
       "brand": "Drake's",
-      "posts_collected": 8,
-      "total_likes": 2384,
-      "avg_likes": 298,
-      "median_likes": 158,
+      "posts_collected": 16,
+      "total_likes": 3557,
+      "avg_likes": 222,
+      "median_likes": 132,
       "top_likes": 1112,
-      "avg_comments": 3.6
-    },
-    {
-      "brand": "Fullcount",
-      "posts_collected": 5,
-      "total_likes": 1392,
-      "avg_likes": 278,
-      "median_likes": 223,
-      "top_likes": 633,
-      "avg_comments": 30.4
-    },
-    {
-      "brand": "Merz b. Schwanen",
-      "posts_collected": 6,
-      "total_likes": 1294,
-      "avg_likes": 216,
-      "median_likes": 70,
-      "top_likes": 859,
-      "avg_comments": 7.2
+      "avg_comments": 2.5
     },
     {
       "brand": "3sixteen",
@@ -63,6 +45,24 @@
       "median_likes": 33,
       "top_likes": 1568,
       "avg_comments": 10.3
+    },
+    {
+      "brand": "Fullcount",
+      "posts_collected": 11,
+      "total_likes": 1732,
+      "avg_likes": 157,
+      "median_likes": 98,
+      "top_likes": 633,
+      "avg_comments": 14.5
+    },
+    {
+      "brand": "Merz b. Schwanen",
+      "posts_collected": 10,
+      "total_likes": 1384,
+      "avg_likes": 138,
+      "median_likes": 30,
+      "top_likes": 859,
+      "avg_comments": 5.5
     },
     {
       "brand": "Good Art HLYWD",
@@ -75,12 +75,12 @@
     },
     {
       "brand": "Wythe New York",
-      "posts_collected": 2,
+      "posts_collected": 3,
       "total_likes": 35,
-      "avg_likes": 18,
-      "median_likes": 18,
+      "avg_likes": 12,
+      "median_likes": 0,
       "top_likes": 35,
-      "avg_comments": 5
+      "avg_comments": 3.3
     }
   ],
   "by_date": {
@@ -176,6 +176,14 @@
       [
         "2026-12-12",
         1
+      ],
+      [
+        "2026-12-13",
+        0
+      ],
+      [
+        "2026-12-14",
+        833
       ]
     ],
     "3sixteen": [
@@ -324,6 +332,14 @@
       [
         "2026-12-11",
         66
+      ],
+      [
+        "2026-12-13",
+        59
+      ],
+      [
+        "2026-12-14",
+        144
       ]
     ],
     "Merz b. Schwanen": [
@@ -350,6 +366,14 @@
       [
         "2026-12-11",
         17
+      ],
+      [
+        "2026-12-13",
+        56
+      ],
+      [
+        "2026-12-14",
+        34
       ]
     ],
     "Drake's": [
@@ -384,6 +408,14 @@
       [
         "2026-12-11",
         22
+      ],
+      [
+        "2026-12-13",
+        662
+      ],
+      [
+        "2026-12-14",
+        511
       ]
     ],
     "Iron Heart": [
@@ -414,6 +446,14 @@
       [
         "2026-12-11",
         314
+      ],
+      [
+        "2026-12-13",
+        210
+      ],
+      [
+        "2026-12-14",
+        434
       ]
     ],
     "Good Art HLYWD": [
@@ -454,6 +494,14 @@
       [
         "2026-12-11",
         633
+      ],
+      [
+        "2026-12-13",
+        91
+      ],
+      [
+        "2026-12-14",
+        249
       ]
     ],
     "Wythe New York": [
@@ -464,8 +512,12 @@
       [
         "2026-12-11",
         0
+      ],
+      [
+        "2026-12-14",
+        0
       ]
     ]
   },
-  "total_tagged_posts": 91
+  "total_tagged_posts": 129
 }
