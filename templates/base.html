@@ -234,7 +234,7 @@
         <h3 id="lightbox-title"></h3>
         <p class="handle" id="lightbox-meta"></p>
         <p id="lightbox-stats" style="margin:0 0 14px"></p><p id="lightbox-count" style="color:var(--muted);margin:0 0 10px"></p>
-        <div id="lightbox-comments"></div>
+        <div id="lightbox-analytics"></div><div id="lightbox-comments"></div>
         <a id="lightbox-link" href="#" target="_blank" rel="noopener">View post on Instagram →</a>
       </div>
     </div>
@@ -340,6 +340,24 @@
             [p.category, p.color, p.material].filter(Boolean).join(" · ");
           document.getElementById("lightbox-count").textContent = (idx+1) + " / " + current.length + " — arrows, swipe, or ← → keys";
           document.getElementById("lightbox-link").href = p.url;
+          // Analytics for this post vs all tagged posts
+          var brandPosts = ALL.filter(function(x){ return x.brand === p.brand; });
+          var brandAvg = brandPosts.reduce(function(a,x){ return a + x.likes; }, 0) / brandPosts.length;
+          var sorted = ALL.slice().sort(function(a,b){ return b.likes - a.likes; });
+          var rankAll = sorted.indexOf(p) + 1;
+          var pct = Math.round(100 * (1 - rankAll / ALL.length));
+          var catPosts = ALL.filter(function(x){ return x.category === p.category; });
+          var catAvg = catPosts.length ? Math.round(catPosts.reduce(function(a,x){ return a + x.likes; }, 0) / catPosts.length) : 0;
+          var vs = brandAvg ? Math.round(100 * (p.likes - brandAvg) / brandAvg) : 0;
+          document.getElementById("lightbox-analytics").innerHTML =
+            "<h4 style='margin:14px 0 8px'>Analytics</h4>" +
+            "<div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px'>" +
+            "<div><b>#" + rankAll + "</b> of " + ALL.length + " tagged posts</div>" +
+            "<div>Top <b>" + Math.max(1, 100 - pct) + "%</b> by likes</div>" +
+            "<div>Brand avg <b>" + Math.round(brandAvg).toLocaleString() + "</b> likes</div>" +
+            "<div><b>" + (vs >= 0 ? "+" : "") + vs + "%</b> vs brand avg</div>" +
+            "<div>" + p.category + " avg <b>" + catAvg.toLocaleString() + "</b></div>" +
+            "<div><b>" + (p.top_comments ? p.top_comments.length : 0) + "</b> comments shown</div></div>";
           var cbox = document.getElementById("lightbox-comments");
           if(p.top_comments && p.top_comments.length){
             cbox.innerHTML = "<h4 style='margin:14px 0 8px'>Comments (" + p.top_comments.length + " shown)</h4><div style='max-height:320px;overflow-y:auto;padding-right:8px'>" + p.top_comments.map(function(c){
@@ -361,7 +379,7 @@
             frame.src = "https://www.instagram.com/p/" + code + "/embed/";
             frame.title = "Instagram post"; frame.loading = "lazy";
             frame.setAttribute("scrolling","no");
-            frame.style.cssText = "width:100%;height:640px;border:0;display:block;background:#fff";
+            frame.style.cssText = "width:100%;height:780px;border:0;display:block;background:#fff";
             img.style.display = "none";
             holder.appendChild(frame);
           }
