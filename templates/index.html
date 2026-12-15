@@ -41,7 +41,14 @@
     <div class="kpi brand-kpi" data-brand="{{ row.brand }}" title="Show {{ row.brand }} posts in grid" style="cursor:pointer"><p class="label">Avg likes · {{ row.brand }} ↗</p><p class="value">{{ "{:,}".format(row.avg_likes) }}</p><p class="note">Median {{ "{:,}".format(row.median_likes) }} · {{ row.posts_collected }} tagged posts · top {{ "{:,}".format(row.top_likes) }}</p></div>
     {% endfor %}
     <div class="chart-wrap" style="background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px">
-      <p style="margin:0 0 12px;font-weight:700">Avg likes per tagged post <span style="color:var(--muted);font-weight:400">— click a brand to filter the grid</span></p>
+      <p style="margin:0 0 8px;font-weight:700">Avg likes per tagged post <span style="color:var(--muted);font-weight:400">— click a brand to filter the grid</span></p>
+      <p style="margin:0 0 12px">
+        <button class="chip analytics-range" data-days="1">1 day</button>
+        <button class="chip analytics-range" data-days="7">7 days</button>
+        <button class="chip analytics-range active" data-days="30">30 days</button>
+        <button class="chip analytics-range" data-days="365">1 year</button>
+      </p>
+      <div id="analytics-bars">
       {% set maxavg = analytics.summary | map(attribute='avg_likes') | max %}
       {% for row in analytics.summary %}
       <button class="brand-kpi" data-brand="{{ row.brand }}" style="display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;width:100%;border:0;background:none;cursor:pointer;font:inherit;padding:5px 0;text-align:left">
@@ -50,6 +57,7 @@
         <span><b>{{ row.avg_likes }}</b> · {{ row.posts_collected }} posts</span>
       </button>
       {% endfor %}
+      </div>
     </div>
 
     <section class="panel side">

@@ -452,6 +452,39 @@
             document.getElementById("tile-grid").scrollIntoView({behavior:"smooth"});
           });
         });
+        document.querySelectorAll(".analytics-range").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            document.querySelectorAll(".analytics-range").forEach(function(x){ x.classList.remove("active"); });
+            btn.classList.add("active");
+            var days = +btn.dataset.days;
+            var latest = ALL.reduce(function(m,p){ return p.date > m ? p.date : m; }, "");
+            var cut = new Date(latest + "T12:00:00"); cut.setDate(cut.getDate() - (days - 1));
+            var cutStr = cut.toISOString().slice(0,10);
+            var by = {};
+            ALL.filter(function(p){ return p.date >= cutStr; }).forEach(function(p){
+              (by[p.brand] = by[p.brand] || []).push(p.likes);
+            });
+            var rows = Object.keys(by).map(function(b){
+              var likes = by[b];
+              return {brand:b, avg:Math.round(likes.reduce(function(a,x){return a+x;},0)/likes.length), n:likes.length};
+            }).sort(function(a,b){ return b.avg - a.avg; });
+            var max = rows.length ? rows[0].avg : 1;
+            var box = document.getElementById("analytics-bars");
+            box.innerHTML = rows.length ? "" : "<p style='color:var(--muted)'>No posts in this range yet.</p>";
+            rows.forEach(function(r){
+              var b = document.createElement("button");
+              b.className = "brand-kpi"; b.dataset.brand = r.brand;
+              b.style.cssText = "display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;width:100%;border:0;background:none;cursor:pointer;font:inherit;padding:5px 0;text-align:left";
+              b.innerHTML = "<span>" + r.brand + "</span>" +
+                '<span style="background:#f3e9d7;border-radius:999px;height:20px;overflow:hidden"><span style="display:block;height:100%;width:' + (100*r.avg/max) + '%;background:var(--rust);border-radius:999px"></span></span>' +
+                "<span><b>" + r.avg + "</b> · " + r.n + " posts</span>";
+              b.addEventListener("click", function(){
+                document.querySelector('.kpi.brand-kpi[data-brand="' + r.brand + '"]')?.click();
+              });
+              box.appendChild(b);
+            });
+          });
+        });
         render();
       }
     })();
