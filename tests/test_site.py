@@ -33,3 +33,23 @@ def test_page_js_runs():
     out = subprocess.run(["node", "test_page_js.js"], capture_output=True, text=True,
                          cwd=pathlib.Path(__file__).parent.parent)
     assert "SCRIPT RAN OK" in out.stdout, out.stdout + out.stderr
+
+def test_no_duplicate_toolbars():
+    page = client.get("/").data.decode()
+    assert page.count('aria-label="Post size"') == 1
+    assert page.count('id="lightbox"') == 1
+    assert page.count('id="tile-grid"') == 1
+
+def test_api_endpoints():
+    for route in ["/api/report", "/api/trends", "/api/backfill-request"]:
+        assert client.get(route).status_code == 200, route
+    accounts = client.get("/api/accounts").get_json()
+    assert len(accounts.get("accounts", accounts)) >= 9
+
+def test_image_serving():
+    page = client.get("/").data.decode()
+    import re as _re
+    m = _re.search(r'"preview":\s*"([^"]+)"', page)
+    assert m and client.get("/images/" + m.group(1)).status_code == 200
+    assert client.get("/images/nope-missing.jpg").status_code == 404
+    assert client.get("/images/favicon.png").status_code == 200
