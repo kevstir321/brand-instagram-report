@@ -234,7 +234,7 @@
         <h3 id="lightbox-title"></h3>
         <p class="handle" id="lightbox-meta"></p>
         <p id="lightbox-stats" style="margin:0 0 14px"></p><p id="lightbox-count" style="color:var(--muted);margin:0 0 10px"></p>
-        <p style="color:var(--muted);font-size:14px">💬 Comments live inside the Instagram panel — scroll it to read/reply. Arrows or swipe for next post.</p>
+        <div id="lightbox-comments"></div>
         <a id="lightbox-link" href="#" target="_blank" rel="noopener">View post on Instagram →</a>
       </div>
     </div>
@@ -340,6 +340,18 @@
             [p.category, p.color, p.material].filter(Boolean).join(" · ");
           document.getElementById("lightbox-count").textContent = (idx+1) + " / " + current.length + " — arrows, swipe, or ← → keys";
           document.getElementById("lightbox-link").href = p.url;
+          var cbox = document.getElementById("lightbox-comments");
+          if(p.top_comments && p.top_comments.length){
+            cbox.innerHTML = "<h4 style='margin:14px 0 8px'>Top comments</h4>" + p.top_comments.map(function(c){
+              var d = document.createElement("div");
+              d.style.cssText = "margin:0 0 10px;font-size:14px";
+              var b = document.createElement("b"); b.textContent = c.user + " ";
+              var t = document.createElement("span"); t.textContent = c.text;
+              d.appendChild(b); d.appendChild(t); return d.outerHTML;
+            }).join("");
+          } else {
+            cbox.innerHTML = "<p style='color:var(--muted);font-size:14px'>💬 Comments inside the Instagram panel — scroll it.</p>";
+          }
           var code = (p.url.match(/\/p\/([A-Za-z0-9_-]+)/) || [])[1];
           if(code){
             var frame = document.createElement("iframe");

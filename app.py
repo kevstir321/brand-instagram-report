@@ -34,6 +34,13 @@ from storage import image_url
 BASE = Path(__file__).resolve().parent
 app = Flask(__name__)
 app.jinja_env.globals["image_url"] = image_url
+
+
+@app.after_request
+def cache_headers(resp):
+    if resp.mimetype == "text/html":
+        resp.headers["Cache-Control"] = "no-cache"
+    return resp
 HANDLE_RE = re.compile(r"^@?[A-Za-z0-9._]{1,30}$")
 DEFAULT_ACCOUNTS = [
     {"brand": "Buck Mason", "handle": "@buckmason"},
@@ -41,10 +48,23 @@ DEFAULT_ACCOUNTS = [
 ]
 
 
+_json_cache = {}
+
+
 def load_json(name, default):
+    path = BASE / name
     try:
-        with open(BASE / name, encoding="utf-8") as f:
-            return json.load(f)
+        mtime = path.stat().st_mtime
+    except OSError:
+        return default
+    hit = _json_cache.get(name)
+    if hit and hit[0] == mtime:
+        return hit[1]
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        _json_cache[name] = (mtime, data)
+        return data
     except (FileNotFoundError, json.JSONDecodeError):
         return default
 
@@ -178,13 +198,15 @@ def serve_image(name):
         abort(404)
     local = BASE / "static" / "assets" / name
     if local.exists():
-        return send_from_directory(local.parent, name)
+        resp = send_from_directory(local.parent, name)
+        resp.headers["Cache-Control"] = "public, max-age=2592000, immutable"
+        return resp
     encoded = BASE / "assets_b64" / (name + ".b64")
     if not encoded.exists():
         abort(404)
     mime = "image/png" if name.endswith(".png") else "image/jpeg"
     return Response(base64.b64decode(encoded.read_text()), mimetype=mime,
-                    headers={"Cache-Control": "public, max-age=86400"})
+                    headers={"Cache-Control": "public, max-age=2592000, immutable"})
 
 
 @app.route("/api/report")
