@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Buck Mason vs RRL — Instagram Daily Report & Analytics</title>
+  <title>Tagged Daily Winners — Brand Instagram Report</title>
   <meta name="description" content="Daily Instagram analysis and data analytics for Buck Mason and Double RL (RRL), ranked by likes with post previews and charts by date.">
   <style>
     :root{
@@ -211,8 +211,8 @@
 
     <header class="span-12">
       <p class="eyebrow">Instagram Daily Report · Data Analytics · <a href="/archive">Archive →</a></p>
-      <h1>Buck Mason <span class="vs">vs.</span> RRL</h1>
-      <p class="lede">The last 24 hours ranked by likes, with previews — plus 30 days of data analytics by date, so you can see the trend, not just the day.</p>
+      <h1>Tagged Daily Winners</h1>
+      <p class="lede">People wearing the brands, ranked by likes — by day, or top post per brand.</p>
       <hr class="rule">
     </header>
 
@@ -223,30 +223,53 @@
     </div>
 
     <div class="span-12">
-      <h2 class="section-title">Last 24 hours</h2>
-      <p class="section-sub">Tagged posts ranked by likes — tap Expand for a full-page preview.</p>
+      <h2 class="section-title">Daily winners</h2>
+      <p class="section-sub">Tagged posts ranked by likes. Switch views:</p>
+      <div class="toolbar" role="group" aria-label="View">
+        <button class="tb-btn active" data-view="days">All brands · by day</button>
+        <button class="tb-btn" data-view="brands">Top post per brand</button>
+      </div>
     </div>
 
-    {% for post in posts %}
-    <article class="card">
-      <img src="{{ image_url(post.preview) }}" alt="{{ post.brand }} Instagram post preview: {{ post.title }}">
+    <div class="span-12" id="view-days" style="display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap)">
+    {% for day in days %}
+    <div class="span-12"><h3 style="font-family:Georgia,serif;font-size:26px;margin:10px 0 0">{{ day.date }}</h3>
+    <p class="section-sub" style="margin:2px 0 0">{{ day.posts | length }} posts · {{ "{:,}".format(day.total_likes) }} total likes</p></div>
+    {% for post in day.posts[:6] %}{% set label = "#" ~ post.rank ~ " that day" %}<article class="card">
+      {% if post.preview %}<img src="{{ image_url(post.preview) }}" alt="{{ post.brand }} tagged post preview">{% endif %}
       <div class="card-body">
-        {% if post.in_window %}
-          <span class="rank">#{{ post.rank }} · Last 24 hours</span>
-        {% else %}
-          <span class="rank muted">No post in last 24 hours · most recent</span>
-        {% endif %}
-        <h3>{{ post.title }}</h3>
-        <p class="handle">{{ post.brand }} · {{ post.handle }}</p>
+        <span class="rank">{{ label }}</span>
+        <h3>{{ post.item }}</h3>
+        <p class="handle">{{ post.brand }} · {{ post.poster }} · {{ "{:,}".format(post.likes) }} likes</p>
         <div class="stats">
           <div class="stat"><b>{{ "{:,}".format(post.likes) }}</b><span>Likes</span></div>
-          <div class="stat"><b>{{ post.comments }}</b><span>Comments</span></div>
-          <div class="stat"><b>{{ post.posted_at[:10] }}</b><span>Posted</span></div>
+          <div class="stat"><b>{{ post.category }}</b><span>Garment</span></div>
+          <div class="stat"><b>{{ post.color }}</b><span>Color</span></div>
         </div>
-        <button class="expand-btn" type="button">Expand +</button><a href="{{ post.url }}" target="_blank" rel="noopener">View on Instagram →</a>
+        <button class="expand-btn" type="button">Expand ⤢</button><a href="{{ post.url }}" target="_blank" rel="noopener">View on Instagram →</a>
       </div>
     </article>
     {% endfor %}
+    {% endfor %}
+    </div>
+
+    <div class="span-12" id="view-brands" style="display:none;grid-template-columns:repeat(12,1fr);gap:var(--gap)">
+    {% for post in top_per_brand %}{% set label = "Top · " ~ post.brand ~ " · " ~ post.date %}<article class="card">
+      {% if post.preview %}<img src="{{ image_url(post.preview) }}" alt="{{ post.brand }} tagged post preview">{% endif %}
+      <div class="card-body">
+        <span class="rank">{{ label }}</span>
+        <h3>{{ post.item }}</h3>
+        <p class="handle">{{ post.brand }} · {{ post.poster }} · {{ "{:,}".format(post.likes) }} likes</p>
+        <div class="stats">
+          <div class="stat"><b>{{ "{:,}".format(post.likes) }}</b><span>Likes</span></div>
+          <div class="stat"><b>{{ post.category }}</b><span>Garment</span></div>
+          <div class="stat"><b>{{ post.color }}</b><span>Color</span></div>
+        </div>
+        <button class="expand-btn" type="button">Expand ⤢</button><a href="{{ post.url }}" target="_blank" rel="noopener">View on Instagram →</a>
+      </div>
+    </article>
+    {% endfor %}
+    </div>
 
     <div class="span-12">
       <h2 class="section-title">Data analytics</h2>
@@ -404,7 +427,14 @@
         document.body.classList.remove("size-s","size-m","size-l");
         document.body.classList.add("size-"+s);
         localStorage.setItem("post-size", s);
-        document.querySelectorAll("[data-size]").forEach(function(b){
+        document.querySelectorAll("[data-view]").forEach(function(b){
+        b.addEventListener("click", function(){
+          document.querySelectorAll("[data-view]").forEach(function(x){x.classList.toggle("active",x===b);});
+          document.getElementById("view-days").style.display = b.dataset.view==="days" ? "grid" : "none";
+          document.getElementById("view-brands").style.display = b.dataset.view==="brands" ? "grid" : "none";
+        });
+      });
+      document.querySelectorAll("[data-size]").forEach(function(b){
           b.classList.toggle("active", b.dataset.size === s);
         });
       }

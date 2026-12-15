@@ -72,6 +72,15 @@ def index():
     report = load_json("data.json", {"posts": [], "window": {}})
     analytics = load_json("analytics.json", {"summary": []})
     summary = {row["brand"]: row for row in analytics.get("summary", [])}
+    archive = load_json("archive.json", {"days": []})
+    days = archive.get("days", [])[:7]
+    seen, top_per_brand = set(), []
+    for day in archive.get("days", []):
+        for post in day.get("posts", []):
+            if post["brand"] not in seen:
+                seen.add(post["brand"])
+                top_per_brand.append({**post, "date": day["date"]})
+    top_per_brand.sort(key=lambda x: x["likes"], reverse=True)
     return render_template(
         "index.html",
         report=report,
@@ -86,6 +95,8 @@ def index():
         notice=request.args.get("notice", ""),
         rrl=summary.get("RRL", {}),
         buck=summary.get("Buck Mason", {}),
+        days=days,
+        top_per_brand=top_per_brand,
     )
 
 
