@@ -32,11 +32,12 @@ for i,poster in enumerate(posters):
         for grp in c.get("post_groups") or []: comments += grp.get("comments") or []
         if isinstance(comments,dict): comments=comments.get("comments") or []
         top=[]
-        for cm in comments[:5]:
+        comments.sort(key=lambda c:-(c.get('like_count') or 0))
+        for cm in comments[:20]:
             if not isinstance(cm,dict): continue
             user=cm.get("author_name") or cm.get("username") or cm.get("author_username") or cm.get("user") or (cm.get("author") or {}).get("username") or ""
             text=cm.get("text") or cm.get("comment_text") or cm.get("body") or ""
-            if text: top.append({"user":str(user),"text":str(text)[:200]})
+            if text: top.append({"user":str(user),"text":str(text)[:200],"likes":cm.get("like_count") or 0})
         e["top_comments"]=top
         if top:
             stored+=1
