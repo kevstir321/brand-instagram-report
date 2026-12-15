@@ -6,10 +6,10 @@ def run(args):
     try: return json.loads(r.stdout)
     except Exception: return {"_error":r.stdout[:300]+r.stderr[:300]}
 def code(url):
-    m=re.search(r"/p/([A-Za-z0-9_-]+)",url or ""); return m.group(1) if m else None
+    m=re.search(r"/(?:p|reel)/([A-Za-z0-9_-]+)",url or ""); return m.group(1) if m else None
 
 data=json.load(open(BASE/"garments.json")); entries=data["entries"]
-sel=[e for e in entries if e.get("tagged") and e.get("date","")>="2026-12-08"]
+sel=[e for e in entries if e.get("tagged")]
 posters=sorted(set(e["poster"] for e in sel))
 matched=stored=failures=0; sample=None
 for i,poster in enumerate(posters):
