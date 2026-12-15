@@ -392,6 +392,19 @@
       <p>Method: public Instagram posts collected for @buckmason and @doublerl, ranked by likes. Counts change over time; rounded counts are shown with “~”. Older posts have had more time to collect likes. Analysis only — nothing is posted on either brand's behalf. Built with Flask + a responsive CSS grid.</p>
     </footer>
   </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Post preview">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+    <div class="lightbox-inner">
+      <div id="lightbox-embed"></div><img id="lightbox-img" src="" alt="Expanded post preview">
+      <div class="lightbox-body">
+        <h3 id="lightbox-title"></h3>
+        <p class="handle" id="lightbox-meta"></p>
+        <p id="lightbox-stats" style="margin:0 0 14px"></p>
+        <a id="lightbox-link" href="#" target="_blank" rel="noopener">View post on Instagram →</a>
+      </div>
+    </div>
+  </div>
   <script>
     // Trend explorer: clicking a garment/color/material chip (or a
     // trending KPI card) filters the linked post cards below it.
@@ -475,11 +488,34 @@
         }).join(" · ");
         document.getElementById("lightbox-stats").textContent = stats;
         var link = card.querySelector('a[href*="instagram.com"]');
-        if(link) document.getElementById("lightbox-link").href = link.href;
+        var holder = document.getElementById("lightbox-embed");
+        holder.innerHTML = "";
+        document.getElementById("lightbox-img").style.display = "";
+        if(link){
+          document.getElementById("lightbox-link").href = link.href;
+          var code = (link.href.match(/\/p\/([A-Za-z0-9_-]+)/) || [])[1];
+          if(code){
+            var frame = document.createElement("iframe");
+            frame.src = "https://www.instagram.com/p/" + code + "/embed/";
+            frame.title = "Instagram post";
+            frame.loading = "lazy";
+            frame.setAttribute("scrolling","no");
+            frame.style.cssText = "width:100%;height:min(78vh,720px);border:0;display:block;background:#fff";
+            frame.onload = function(){ document.getElementById("lightbox-img").style.display = "none"; };
+            holder.appendChild(frame);
+          }
+        }
         lb.classList.add("open");
         document.body.style.overflow = "hidden";
       }
-      function closeLightbox(){ lb.classList.remove("open"); document.body.style.overflow = ""; }
+      function closeLightbox(){
+        lb.classList.remove("open"); document.body.style.overflow = "";
+        // Free memory: destroy the Instagram iframe and clear the image
+        var holder = document.getElementById("lightbox-embed");
+        holder.querySelectorAll("iframe").forEach(function(f){ f.src = "about:blank"; f.remove(); });
+        holder.innerHTML = "";
+        var im = document.getElementById("lightbox-img"); im.removeAttribute("src"); im.style.display = "";
+      }
       document.querySelectorAll(".expand-btn").forEach(function(btn){
         btn.textContent = "Expand ⤢";
         btn.addEventListener("click", function(){ openLightbox(btn.closest(".card")); });
@@ -496,17 +532,5 @@
     })();
   </script>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Post preview">
-    <button class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
-    <div class="lightbox-inner">
-      <img id="lightbox-img" src="" alt="Expanded post preview">
-      <div class="lightbox-body">
-        <h3 id="lightbox-title"></h3>
-        <p class="handle" id="lightbox-meta"></p>
-        <p id="lightbox-stats" style="margin:0 0 14px"></p>
-        <a id="lightbox-link" href="#" target="_blank" rel="noopener">View post on Instagram →</a>
-      </div>
-    </div>
-  </div>
 </body>
 </html>
