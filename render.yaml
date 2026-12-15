@@ -23,3 +23,15 @@ services:
         sync: false
       - key: R2_SECRET_ACCESS_KEY
         sync: false
+  - type: web
+    name: brand-instagram-report-preview
+    runtime: python
+    plan: free
+    branch: preview
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12"
