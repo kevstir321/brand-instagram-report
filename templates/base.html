@@ -229,13 +229,19 @@
     <button id="lb-prev" aria-label="Previous post" style="position:fixed;left:14px;top:50%;width:48px;height:48px;border-radius:50%;border:0;background:#fff8ec;color:#3e2a18;font-size:24px;cursor:pointer;z-index:51">‹</button>
     <button id="lb-next" aria-label="Next post" style="position:fixed;right:14px;top:50%;width:48px;height:48px;border-radius:50%;border:0;background:#fff8ec;color:#3e2a18;font-size:24px;cursor:pointer;z-index:51">›</button>
     <div class="lightbox-inner">
-      <div><div id="lightbox-embed"></div><img id="lightbox-img" src="" alt="Expanded post preview"></div>
+      <div style="padding:14px">
+        <div id="lightbox-embed"></div><img id="lightbox-img" src="" alt="Expanded post preview">
+        <div id="lightbox-analytics" style="background:#f7f2e7;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px"></div>
+      </div>
       <div class="lightbox-body">
         <h3 id="lightbox-title"></h3>
         <p class="handle" id="lightbox-meta"></p>
         <p id="lightbox-stats" style="margin:0 0 14px"></p><p id="lightbox-count" style="color:var(--muted);margin:0 0 10px"></p>
-        <div id="lightbox-analytics"></div><div id="lightbox-comments"></div>
-        <a id="lightbox-link" href="#" target="_blank" rel="noopener">View post on Instagram →</a>
+        <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+        <div id="lightbox-comments"></div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+        <div id="lightbox-trend"></div>
+        <p style="margin-top:14px"><a id="lightbox-link" href="#" target="_blank" rel="noopener">View post on Instagram →</a></p>
       </div>
     </div>
   </div>
@@ -350,7 +356,7 @@
           var catAvg = catPosts.length ? Math.round(catPosts.reduce(function(a,x){ return a + x.likes; }, 0) / catPosts.length) : 0;
           var vs = brandAvg ? Math.round(100 * (p.likes - brandAvg) / brandAvg) : 0;
           document.getElementById("lightbox-analytics").innerHTML =
-            "<h4 style='margin:14px 0 8px'>Analytics</h4>" +
+            "<h4 style='margin:0 0 8px;letter-spacing:.1em;font-size:13px;color:var(--rust)'>ANALYTICS</h4>" +
             "<div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px'>" +
             "<div><b>#" + rankAll + "</b> of " + ALL.length + " tagged posts</div>" +
             "<div>Top <b>" + Math.max(1, 100 - pct) + "%</b> by likes</div>" +
@@ -358,9 +364,18 @@
             "<div><b>" + (vs >= 0 ? "+" : "") + vs + "%</b> vs brand avg</div>" +
             "<div>" + p.category + " avg <b>" + catAvg.toLocaleString() + "</b></div>" +
             "<div><b>" + (p.top_comments ? p.top_comments.length : 0) + "</b> comments shown</div></div>";
+          var share = function(n){ return Math.round(100 * n / ALL.length); };
+          var combo = ALL.filter(function(x){ return x.category === p.category && x.color === p.color; }).length;
+          document.getElementById("lightbox-trend").innerHTML =
+            "<h4 style='margin:0 0 8px;letter-spacing:.1em;font-size:13px;color:var(--rust)'>WHERE THIS LANDS</h4>" +
+            "<div style='font-size:14px;display:grid;gap:6px'>" +
+            "<div><b>" + share(catPosts.length) + "%</b> of tagged posts are " + p.category + "s</div>" +
+            "<div><b>" + share(ALL.filter(function(x){ return x.color === p.color; }).length) + "%</b> are " + p.color + "</div>" +
+            "<div><b>" + share(combo) + "%</b> are " + p.color + " " + p.category + "s (" + combo + " posts)</div>" +
+            "<div><b>" + share(brandPosts.length) + "%</b> are " + p.brand + "</div></div>";
           var cbox = document.getElementById("lightbox-comments");
           if(p.top_comments && p.top_comments.length){
-            cbox.innerHTML = "<h4 style='margin:14px 0 8px'>Comments (" + p.top_comments.length + " shown)</h4><div style='max-height:320px;overflow-y:auto;padding-right:8px'>" + p.top_comments.map(function(c){
+            cbox.innerHTML = "<h4 style='margin:0 0 8px;letter-spacing:.1em;font-size:13px;color:var(--rust)'>COMMENTS (" + p.top_comments.length + ")</h4><div style='max-height:320px;overflow-y:auto;padding-right:8px'>" + p.top_comments.map(function(c){
               var d = document.createElement("div");
               d.style.cssText = "margin:0 0 10px;font-size:14px";
               var b = document.createElement("b"); b.textContent = c.user;
