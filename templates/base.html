@@ -190,7 +190,7 @@
   
     .lightbox{position:fixed;inset:0;background:rgba(30,22,14,.92);z-index:50;display:none;overflow:auto;padding:24px}
     .lightbox.open{display:block}
-    .lightbox-inner{max-width:860px;margin:0 auto;background:var(--panel);border-radius:20px;overflow:hidden}
+    .lightbox-inner{max-width:1100px;margin:0 auto;background:var(--panel);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr)}@media(max-width:760px){.lightbox-inner{grid-template-columns:1fr}}
     .lightbox img{width:100%;max-height:72vh;object-fit:contain;background:#1e160e;display:block}
     .lightbox-body{padding:20px 24px 26px}
     .lightbox h3{font-family:Georgia,serif;font-weight:500;font-size:28px;margin:0 0 6px}
@@ -227,11 +227,12 @@
     <button id="lb-prev" aria-label="Previous post" style="position:fixed;left:14px;top:50%;width:48px;height:48px;border-radius:50%;border:0;background:#fff8ec;color:#3e2a18;font-size:24px;cursor:pointer;z-index:51">‹</button>
     <button id="lb-next" aria-label="Next post" style="position:fixed;right:14px;top:50%;width:48px;height:48px;border-radius:50%;border:0;background:#fff8ec;color:#3e2a18;font-size:24px;cursor:pointer;z-index:51">›</button>
     <div class="lightbox-inner">
-      <div id="lightbox-embed"></div><img id="lightbox-img" src="" alt="Expanded post preview">
+      <div><div id="lightbox-embed"></div><img id="lightbox-img" src="" alt="Expanded post preview"></div>
       <div class="lightbox-body">
         <h3 id="lightbox-title"></h3>
         <p class="handle" id="lightbox-meta"></p>
         <p id="lightbox-stats" style="margin:0 0 14px"></p><p id="lightbox-count" style="color:var(--muted);margin:0 0 10px"></p>
+        <p style="color:var(--muted);font-size:14px">💬 Comments live inside the Instagram panel — scroll it to read/reply. Arrows or swipe for next post.</p>
         <a id="lightbox-link" href="#" target="_blank" rel="noopener">View post on Instagram →</a>
       </div>
     </div>
