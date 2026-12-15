@@ -198,6 +198,18 @@
     .lightbox .handle{color:var(--muted);margin:0 0 12px}
     .lightbox-close{position:fixed;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff8ec;color:#3e2a18;font-size:22px;cursor:pointer;z-index:51}
     .card img{cursor:zoom-in}
+  
+    /* Tighten whitespace */
+    :root{--gap:12px}
+    .wrap{padding:24px 0 40px;width:min(1500px,calc(100% - 32px))}
+    h2.section-title{margin:12px 0 4px;font-size:30px}
+    .kpi,.account{padding:12px}
+    .kpi .value{font-size:28px}
+    .panel{padding:16px}
+    .card-body{padding:10px 14px}
+    @media (min-width:900px){
+      #view-days .card,#view-brands .card{grid-column:span 6}
+    }
   </style>
 </head>
 <body>
