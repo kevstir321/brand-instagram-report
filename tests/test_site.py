@@ -1,0 +1,35 @@
+"""Smoke tests: pages render, grid data present, page JS runs without errors.
+Run: .venv/bin/python -m pytest tests/ -q   (needs node on PATH)
+"""
+import json, pathlib, re, subprocess, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
+from app import app
+
+client = app.test_client()
+
+def test_pages_render():
+    for route in ["/", "/archive", "/healthz", "/api/archive", "/api/accounts"]:
+        assert client.get(route).status_code == 200, route
+
+def test_grid_and_expand_markup():
+    page = client.get("/").data.decode()
+    for marker in ["tile-grid", "posts-data", "lb-prev", "lb-next",
+                   "lightbox-embed", "data-range", "data-sort"]:
+        assert marker in page, marker
+
+def test_posts_data_is_valid_json():
+    page = client.get("/").data.decode()
+    data = re.search(r'id="posts-data"[^>]*>(.*?)</script>', page, re.S).group(1)
+    posts = json.loads(data)
+    assert len(posts) > 50
+    assert all(p.get("tagged") for p in posts)
+
+def test_page_js_runs():
+    page = client.get("/").data.decode()
+    js = re.findall(r"<script>(.*?)</script>", page, re.S)[-1]
+    data = re.search(r'id="posts-data"[^>]*>(.*?)</script>', page, re.S).group(1)
+    pathlib.Path("/tmp/page.js").write_text(js)
+    pathlib.Path("/tmp/posts.json").write_text(data)
+    out = subprocess.run(["node", "test_page_js.js"], capture_output=True, text=True,
+                         cwd=pathlib.Path(__file__).parent.parent)
+    assert "SCRIPT RAN OK" in out.stdout, out.stdout + out.stderr
