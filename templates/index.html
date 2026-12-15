@@ -38,7 +38,7 @@
     </div>
 
     {% for row in analytics.summary[:4] %}
-    <div class="kpi"><p class="label">Avg likes · {{ row.brand }}</p><p class="value">{{ "{:,}".format(row.avg_likes) }}</p><p class="note">Median {{ "{:,}".format(row.median_likes) }} · {{ row.posts_collected }} tagged posts · top {{ "{:,}".format(row.top_likes) }}</p></div>
+    <div class="kpi brand-kpi" data-brand="{{ row.brand }}" title="Show {{ row.brand }} posts in grid" style="cursor:pointer"><p class="label">Avg likes · {{ row.brand }} ↗</p><p class="value">{{ "{:,}".format(row.avg_likes) }}</p><p class="note">Median {{ "{:,}".format(row.median_likes) }} · {{ row.posts_collected }} tagged posts · top {{ "{:,}".format(row.top_likes) }}</p></div>
     {% endfor %}
     <div class="chart-wrap">
       <img class="chart" src="{{ image_url('analytics-dashboard-light.png') }}" alt="Tagged-post analytics: average likes and post count per tracked brand">
@@ -100,7 +100,8 @@
     {% for g in garments %}
     <a class="garment" href="{{ g.url }}" target="_blank" rel="noopener"
        data-category="{{ g.category }}" data-color="{{ g.color }}" data-material="{{ g.material }}">
-      <p class="item">{{ g.item }}</p>
+      {% if g.preview %}<img src="{{ image_url(g.preview) }}" alt="" loading="lazy" style="width:84px;height:84px;object-fit:cover;border-radius:12px;float:left;margin:0 12px 8px 0">{% endif %}
+      <p class="item" style="font-size:17px">{{ g.item }}</p>
       <p class="meta-line">{{ g.brand }} · {{ g.date }} · {{ "{:,}".format(g.likes) }} likes</p>
       <span class="tags">
         <span class="tag">{{ g.category }}</span>
