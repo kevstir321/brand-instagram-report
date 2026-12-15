@@ -40,8 +40,16 @@
     {% for row in analytics.summary[:4] %}
     <div class="kpi brand-kpi" data-brand="{{ row.brand }}" title="Show {{ row.brand }} posts in grid" style="cursor:pointer"><p class="label">Avg likes · {{ row.brand }} ↗</p><p class="value">{{ "{:,}".format(row.avg_likes) }}</p><p class="note">Median {{ "{:,}".format(row.median_likes) }} · {{ row.posts_collected }} tagged posts · top {{ "{:,}".format(row.top_likes) }}</p></div>
     {% endfor %}
-    <div class="chart-wrap">
-      <img class="chart" src="{{ image_url('analytics-dashboard-light.png') }}" alt="Tagged-post analytics: average likes and post count per tracked brand">
+    <div class="chart-wrap" style="background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px">
+      <p style="margin:0 0 12px;font-weight:700">Avg likes per tagged post <span style="color:var(--muted);font-weight:400">— click a brand to filter the grid</span></p>
+      {% set maxavg = analytics.summary | map(attribute='avg_likes') | max %}
+      {% for row in analytics.summary %}
+      <button class="brand-kpi" data-brand="{{ row.brand }}" style="display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;width:100%;border:0;background:none;cursor:pointer;font:inherit;padding:5px 0;text-align:left">
+        <span>{{ row.brand }}</span>
+        <span style="background:#f3e9d7;border-radius:999px;height:20px;overflow:hidden"><span style="display:block;height:100%;width:{{ (100 * row.avg_likes / maxavg) | round(1) }}%;background:var(--rust);border-radius:999px"></span></span>
+        <span><b>{{ row.avg_likes }}</b> · {{ row.posts_collected }} posts</span>
+      </button>
+      {% endfor %}
     </div>
 
     <section class="panel side">
