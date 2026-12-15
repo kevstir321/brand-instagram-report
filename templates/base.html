@@ -342,13 +342,13 @@
           document.getElementById("lightbox-link").href = p.url;
           var cbox = document.getElementById("lightbox-comments");
           if(p.top_comments && p.top_comments.length){
-            cbox.innerHTML = "<h4 style='margin:14px 0 8px'>Top comments</h4>" + p.top_comments.map(function(c){
+            cbox.innerHTML = "<h4 style='margin:14px 0 8px'>Comments (" + p.top_comments.length + " shown)</h4><div style='max-height:320px;overflow-y:auto;padding-right:8px'>" + p.top_comments.map(function(c){
               var d = document.createElement("div");
               d.style.cssText = "margin:0 0 10px;font-size:14px";
               var b = document.createElement("b"); b.textContent = c.user + " ";
               var t = document.createElement("span"); t.textContent = c.text;
               d.appendChild(b); d.appendChild(t); return d.outerHTML;
-            }).join("");
+            }).join("") + "</div>";
           } else {
             cbox.innerHTML = "<p style='color:var(--muted);font-size:14px'>💬 Comments inside the Instagram panel — scroll it.</p>";
           }
