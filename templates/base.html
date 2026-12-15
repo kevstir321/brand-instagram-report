@@ -209,7 +209,9 @@
     @media (min-width:900px){
       #view-days .card,#view-brands .card{grid-column:span 6}
     }
-    </style>
+        body.drawer-open .wrap{width:min(1100px,calc(100% - min(760px,92vw) - 32px));margin-left:16px;margin-right:auto;transition:width .25s ease}
+    .wrap{transition:width .25s ease}
+  </style>
 </head>
 <body>
   <div class="toolbar" role="group" aria-label="Post size">
@@ -269,7 +271,7 @@
       // Lightbox shell (shared)
       var lb = document.getElementById("lightbox");
       function closeLightbox(){
-        lb.classList.remove("open"); document.body.style.overflow = "";
+        lb.classList.remove("open"); document.body.style.overflow = ""; document.body.classList.remove("drawer-open");
         var holder = document.getElementById("lightbox-embed");
         holder.querySelectorAll("iframe").forEach(function(f){ f.src = "about:blank"; f.remove(); });
         holder.innerHTML = "";
@@ -349,7 +351,7 @@
             holder.appendChild(frame);
           }
           lb.classList.add("open");
-          /* grid stays browsable */
+          document.body.classList.add('drawer-open');
         }
         document.querySelectorAll("[data-range]").forEach(function(b){
           b.addEventListener("click", function(){
