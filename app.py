@@ -77,7 +77,7 @@ def index():
     seen, top_per_brand = set(), []
     for day in archive.get("days", []):
         for post in day.get("posts", []):
-            if post["brand"] not in seen:
+            if post.get("tagged") and post["brand"] not in seen:
                 seen.add(post["brand"])
                 top_per_brand.append({**post, "date": day["date"]})
     top_per_brand.sort(key=lambda x: x["likes"], reverse=True)
