@@ -345,9 +345,12 @@
             cbox.innerHTML = "<h4 style='margin:14px 0 8px'>Comments (" + p.top_comments.length + " shown)</h4><div style='max-height:320px;overflow-y:auto;padding-right:8px'>" + p.top_comments.map(function(c){
               var d = document.createElement("div");
               d.style.cssText = "margin:0 0 10px;font-size:14px";
-              var b = document.createElement("b"); b.textContent = c.user + " ♥ " + (c.likes || 0) + " ";
-              var t = document.createElement("span"); t.textContent = c.text;
-              d.appendChild(b); d.appendChild(t); return d.outerHTML;
+              var b = document.createElement("b"); b.textContent = c.user;
+              var t = document.createElement("div"); t.textContent = c.text;
+              var h = document.createElement("div");
+              h.style.cssText = "color:var(--muted);font-size:13px;margin-top:2px";
+              h.textContent = c.likes ? "♥ " + c.likes : "♥";
+              d.appendChild(b); d.appendChild(t); d.appendChild(h); return d.outerHTML;
             }).join("") + "</div>";
           } else {
             cbox.innerHTML = "<p style='color:var(--muted);font-size:14px'>💬 Comments inside the Instagram panel — scroll it.</p>";
