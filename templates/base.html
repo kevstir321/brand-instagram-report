@@ -293,10 +293,10 @@
       if(dataEl){
         var ALL = JSON.parse(dataEl.textContent).filter(function(p){ return p.preview; });
         var latest = ALL.reduce(function(m,p){ return p.date > m ? p.date : m; }, "");
-        var range = 7, sortMode = "likes", current = [], idx = 0;
+        var range = 7, sortMode = "likes", current = [], idx = 0, periodOffset = 0;
         function inRange(p){
           var d = (new Date(latest) - new Date(p.date)) / 86400000;
-          return d < range;
+          return d >= periodOffset * range && d < (periodOffset + 1) * range;
         }
         function compute(){
           var list = ALL.filter(inRange);
@@ -317,8 +317,13 @@
           current = compute();
           var grid = document.getElementById("tile-grid");
           grid.innerHTML = "";
+          var endD = new Date(latest); endD.setDate(endD.getDate() - periodOffset * range);
+          var startD = new Date(endD); startD.setDate(startD.getDate() - (range - 1));
+          var fmt = function(d){ return d.toISOString().slice(0,10); };
           document.getElementById("grid-meta").textContent =
-            current.length + " tagged posts · last " + range + (range === 1 ? " day" : " days") + " (through " + latest + ")";
+            current.length + " tagged posts · " + fmt(startD) + " to " + fmt(endD) +
+            (periodOffset ? " (" + periodOffset + " period" + (periodOffset>1?"s":"") + " back)" : " (latest)");
+          document.getElementById("period-next").disabled = periodOffset === 0;
           current.forEach(function(p, i){
             var tile = document.createElement("button");
             tile.type = "button";
@@ -485,6 +490,8 @@
             });
           });
         });
+        document.getElementById("period-prev").addEventListener("click", function(){ periodOffset++; render(); });
+        document.getElementById("period-next").addEventListener("click", function(){ if(periodOffset>0) periodOffset--; render(); });
         render();
       }
     })();
