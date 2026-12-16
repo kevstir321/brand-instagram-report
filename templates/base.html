@@ -563,6 +563,21 @@
         if(gp) gp.addEventListener("click", function(){ if(gPage>0){ gPage--; paginateGarments(); } });
         if(gn) gn.addEventListener("click", function(){ gPage++; paginateGarments(); });
         paginateGarments();
+        document.querySelectorAll(".trend-sort").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            document.querySelectorAll(".trend-sort").forEach(function(x){ x.classList.remove("active"); });
+            btn.classList.add("active");
+            document.querySelectorAll(".trend-group").forEach(function(group){
+              var rows = Array.prototype.slice.call(group.querySelectorAll("button.trend-card"));
+              rows.sort(function(a,b){
+                if(btn.dataset.sortby === "count") return (b._n ?? parseInt(b.children[2].textContent.split("·")[1])) - (a._n ?? parseInt(a.children[2].textContent.split("·")[1]));
+                if(btn.dataset.sortby === "name") return a.dataset.filterValue.localeCompare(b.dataset.filterValue);
+                return (b._avg ?? parseInt(b.children[2].textContent)) - (a._avg ?? parseInt(a.children[2].textContent));
+              });
+              rows.forEach(function(r){ group.appendChild(r); });
+            });
+          });
+        });
         render();
       }
     })();
