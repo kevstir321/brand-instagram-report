@@ -212,6 +212,10 @@
         body.drawer-open .wrap{width:min(1100px,calc(100% - min(760px,92vw) - 32px));margin-left:16px;margin-right:auto;transition:width .25s ease}
     .wrap{transition:width .25s ease}
       .garment{padding:12px}.garment .view{margin:6px 0 0}.garment .meta-line{margin:0 0 6px}
+      body.size-s #tile-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr)) !important}
+    body.size-l #tile-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr)) !important}
+    body.size-s .garment{grid-column:span 3}
+    body.size-l .garment{grid-column:span 6}
   </style>
 </head>
 <body>
@@ -578,6 +582,19 @@
             });
           });
         });
+        document.querySelectorAll("[data-size]").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            document.querySelectorAll("[data-size]").forEach(function(x){ x.classList.remove("active"); });
+            btn.classList.add("active");
+            document.body.classList.remove("size-s","size-m","size-l");
+            document.body.classList.add("size-" + btn.dataset.size);
+            try{ localStorage.setItem("post-size", btn.dataset.size); }catch(e){}
+          });
+        });
+        try{
+          var saved = localStorage.getItem("post-size");
+          if(saved) document.querySelector('[data-size="' + saved + '"]')?.click();
+        }catch(e){}
         render();
       }
     })();
