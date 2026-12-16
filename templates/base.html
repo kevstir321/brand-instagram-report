@@ -520,6 +520,34 @@
             });
           });
         });
+        document.querySelectorAll(".trend-range").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            document.querySelectorAll(".trend-range").forEach(function(x){ x.classList.remove("active"); });
+            btn.classList.add("active");
+            var days = +btn.dataset.days;
+            var latestD = ALL.reduce(function(m,p){ return p.date > m ? p.date : m; }, "");
+            var cut = new Date(latestD + "T12:00:00"); cut.setDate(cut.getDate() - (days - 1));
+            var cutStr = cut.toISOString().slice(0,10);
+            var inR = ALL.filter(function(p){ return p.date >= cutStr && p.category !== "scene"; });
+            ["category","color","material"].forEach(function(key){
+              var by = {};
+              inR.forEach(function(p){ (by[p[key]] = by[p[key]] || []).push(p.likes); });
+              var rows = document.querySelectorAll('[data-trend-group="' + key + '"]');
+              var max = 1;
+              rows.forEach(function(r){
+                var likes = by[r.dataset.filterValue] || [];
+                r._avg = likes.length ? Math.round(likes.reduce(function(a,x){return a+x;},0)/likes.length) : 0;
+                r._n = likes.length; if(r._avg > max) max = r._avg;
+              });
+              rows.forEach(function(r){
+                r.style.display = r._n ? "grid" : "none";
+                var fill = r.children[1].firstElementChild;
+                fill.style.width = (100 * r._avg / max) + "%"; fill.dataset.w = fill.style.width;
+                r.children[2].innerHTML = "<b>" + r._avg + "</b> · " + r._n + "x";
+              });
+            });
+          });
+        });
         render();
       }
     })();

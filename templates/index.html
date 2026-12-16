@@ -75,14 +75,19 @@
       <p class="note">avg likes · {{ row.brands | join(' + ') }} · latest {{ row.latest }}</p>
     </div>
     {% endfor %}
-    <div class="span-12" style="margin:6px 0"><button class="chip chart-type active" data-chart="bars">Side bars</button>
+    <div class="span-12" style="margin:6px 0"><button class="chip trend-range" data-days="1">1 day</button>
+      <button class="chip trend-range" data-days="7">7 days</button>
+      <button class="chip trend-range active" data-days="30">30 days</button>
+      <button class="chip trend-range" data-days="365">1 year</button>
+      <span style="margin-left:12px"></span>
+      <button class="chip chart-type active" data-chart="bars">Side bars</button>
       <button class="chip chart-type" data-chart="columns">Columns</button>
       <button class="chip chart-type" data-chart="list">Ranked list</button></div>
     <div class="chart-wrap" id="trend-charts" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px">
       <div><p style="margin:0 0 10px;font-weight:700">Trending garments</p>
       {% set mx = trends.category | map(attribute='avg_likes') | max %}
       {% for row in trends.category[:7] %}
-      <button class="trend-card" data-filter-type="category" data-filter-value="{{ row.name }}" style="display:grid;grid-template-columns:90px 1fr 95px;gap:8px;align-items:center;width:100%;border:0;background:none;cursor:pointer;font:inherit;padding:4px 0;text-align:left">
+      <button class="trend-card" data-filter-type="category" data-filter-value="{{ row.name }}" data-trend-group="category" style="display:grid;grid-template-columns:90px 1fr 95px;gap:8px;align-items:center;width:100%;border:0;background:none;cursor:pointer;font:inherit;padding:4px 0;text-align:left">
         <span>{{ row.name }}</span>
         <span style="background:#f3e9d7;border-radius:999px;height:18px;overflow:hidden"><span style="display:block;height:100%;width:{{ (100 * row.avg_likes / mx) | round(1) }}%;background:var(--rust);border-radius:999px"></span></span>
         <span><b>{{ row.avg_likes }}</b> · {{ row.count }}x</span>
@@ -91,7 +96,7 @@
       <div><p style="margin:0 0 10px;font-weight:700">Trending colors</p>
       {% set mx = trends.color | map(attribute='avg_likes') | max %}
       {% for row in trends.color[:7] %}
-      <button class="trend-card" data-filter-type="color" data-filter-value="{{ row.name }}" style="display:grid;grid-template-columns:90px 1fr 95px;gap:8px;align-items:center;width:100%;border:0;background:none;cursor:pointer;font:inherit;padding:4px 0;text-align:left">
+      <button class="trend-card" data-filter-type="color" data-filter-value="{{ row.name }}" data-trend-group="color" style="display:grid;grid-template-columns:90px 1fr 95px;gap:8px;align-items:center;width:100%;border:0;background:none;cursor:pointer;font:inherit;padding:4px 0;text-align:left">
         <span>{{ row.name }}</span>
         <span style="background:#f3e9d7;border-radius:999px;height:18px;overflow:hidden"><span style="display:block;height:100%;width:{{ (100 * row.avg_likes / mx) | round(1) }}%;background:var(--rust);border-radius:999px"></span></span>
         <span><b>{{ row.avg_likes }}</b> · {{ row.count }}x</span>
@@ -100,7 +105,7 @@
       <div><p style="margin:0 0 10px;font-weight:700">Trending materials</p>
       {% set mx = trends.material | map(attribute='avg_likes') | max %}
       {% for row in trends.material[:7] %}
-      <button class="trend-card" data-filter-type="material" data-filter-value="{{ row.name }}" style="display:grid;grid-template-columns:90px 1fr 95px;gap:8px;align-items:center;width:100%;border:0;background:none;cursor:pointer;font:inherit;padding:4px 0;text-align:left">
+      <button class="trend-card" data-filter-type="material" data-filter-value="{{ row.name }}" data-trend-group="material" style="display:grid;grid-template-columns:90px 1fr 95px;gap:8px;align-items:center;width:100%;border:0;background:none;cursor:pointer;font:inherit;padding:4px 0;text-align:left">
         <span>{{ row.name }}</span>
         <span style="background:#f3e9d7;border-radius:999px;height:18px;overflow:hidden"><span style="display:block;height:100%;width:{{ (100 * row.avg_likes / mx) | round(1) }}%;background:var(--rust);border-radius:999px"></span></span>
         <span><b>{{ row.avg_likes }}</b> · {{ row.count }}x</span>
