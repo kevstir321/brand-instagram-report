@@ -60,24 +60,6 @@
       </div>
     </div>
 
-    <section class="panel side">
-      <h3>What the data says</h3>
-      {% for row in analytics.summary[:3] %}
-      <p><strong>{{ row.brand }}</strong> — {{ "{:,}".format(row.avg_likes) }} avg likes across {{ row.posts_collected }} tagged posts (median {{ "{:,}".format(row.median_likes) }}, top {{ "{:,}".format(row.top_likes) }}).</p>
-      {% endfor %}
-      <p>Tagged-post likes measure how the community wears it, not how the brand shoots it — smaller brands can punch above their follower count here.</p>
-    </section>
-
-    <section class="panel">
-      <h3>Recent leaders · last 30 days</h3>
-      <ol class="leaders">
-        <li><b>RRL — ~4.3K likes</b> · Holiday NYC flagship display (Dec 12)</li>
-        <li><b>RRL — ~4K likes</b> · Fringed leather trucker jacket (Dec 5)</li>
-        <li><b>RRL — ~3.8K likes</b> · Studded leather guitar strap (Dec 10)</li>
-        <li><b>Buck Mason — ~2.9K likes</b> · Fall/winter layered tailoring lookbook (Nov 14)</li>
-        <li><b>Buck Mason — ~2.7K likes</b> · Sierra Designs puffer collaboration, 70 comments (Nov 24)</li>
-      </ol>
-    </section>
 
     <div class="span-12">
       <h2 class="section-title">What's trending</h2>
