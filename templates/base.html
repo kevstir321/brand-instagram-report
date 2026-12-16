@@ -548,6 +548,21 @@
             });
           });
         });
+        var gPage = 0, gPer = 12;
+        function paginateGarments(){
+          var cards = Array.prototype.slice.call(document.querySelectorAll(".garment"))
+            .filter(function(c){ return c.dataset.filtered !== "0"; });
+          var pages = Math.max(1, Math.ceil(cards.length / gPer));
+          if(gPage >= pages) gPage = pages - 1;
+          cards.forEach(function(c, i){ c.style.display = (i >= gPage*gPer && i < (gPage+1)*gPer) ? "" : "none"; });
+          var lbl = document.getElementById("garment-page");
+          if(lbl) lbl.textContent = "Page " + (gPage+1) + " of " + pages + " · " + cards.length + " posts";
+        }
+        globalThis.__paginateGarments = function(){ gPage = 0; paginateGarments(); };
+        var gp = document.getElementById("garment-prev"), gn = document.getElementById("garment-next");
+        if(gp) gp.addEventListener("click", function(){ if(gPage>0){ gPage--; paginateGarments(); } });
+        if(gn) gn.addEventListener("click", function(){ gPage++; paginateGarments(); });
+        paginateGarments();
         render();
       }
     })();
