@@ -78,11 +78,7 @@
     <div class="span-12" style="margin:6px 0"><button class="chip trend-range" data-days="1">1 day</button>
       <button class="chip trend-range" data-days="7">7 days</button>
       <button class="chip trend-range active" data-days="30">30 days</button>
-      <button class="chip trend-range" data-days="365">1 year</button>
-      <span style="margin-left:12px"></span>
-      <button class="chip chart-type active" data-chart="bars">Side bars</button>
-      <button class="chip chart-type" data-chart="columns">Columns</button>
-      <button class="chip chart-type" data-chart="list">Ranked list</button></div>
+      <button class="chip trend-range" data-days="365">1 year</button></div>
     <div class="chart-wrap" id="trend-charts" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px">
       <div><p style="margin:0 0 10px;font-weight:700">Trending garments</p>
       {% set mx = trends.category | map(attribute='avg_likes') | max %}
