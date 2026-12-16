@@ -499,8 +499,12 @@
         document.querySelectorAll(".garment").forEach(function(card){
           card.addEventListener("click", function(ev){
             var i = current.findIndex(function(p){ return p.url === card.dataset.url; });
-            if(i < 0){ i = ALL.findIndex(function(p){ return p.url === card.dataset.url; });
-              if(i >= 0){ current = ALL.slice(); } }
+            if(i < 0){
+              var allEl = document.getElementById("all-posts-data");
+              var pool = allEl ? JSON.parse(allEl.textContent) : ALL;
+              i = pool.findIndex(function(p){ return p.url === card.dataset.url; });
+              if(i >= 0){ current = pool; }
+            }
             if(i >= 0){ ev.preventDefault(); openAt(i); }
           });
         });

@@ -34,6 +34,7 @@
     </div>
     <div class="span-12"><div id="tile-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px"></div></div>
     <script id="posts-data" type="application/json">{{ garments | selectattr('tagged') | list | tojson }}</script>
+    <script id="all-posts-data" type="application/json">{{ garments | tojson }}</script>
 
     <div class="span-12">
       <h2 class="section-title">Data analytics</h2>
