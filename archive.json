@@ -1,6 +1,84 @@
 {
   "days": [
     {
+      "date": "2026-12-15",
+      "posts": [
+        {
+          "brand": "Iron Heart",
+          "item": "Cuffed indigo IH-555s-21ib jeans with tan Chuck 70s \u2014 tagged look by @heindigo_black",
+          "category": "denim jeans",
+          "color": "indigo",
+          "material": "denim",
+          "likes": 620,
+          "url": "https://www.instagram.com/p/Dg9-CL4EahB/",
+          "preview": "tagged-ironheartdenim-Dg9-CL4EahB.jpg",
+          "poster": "@heindigo_black",
+          "rank": 1
+        },
+        {
+          "brand": "3sixteen",
+          "item": "Olive field jacket flat lay \u2014 tagged look by @streetnightlive",
+          "category": "jacket",
+          "color": "olive",
+          "material": "unknown",
+          "likes": 509,
+          "url": "https://www.instagram.com/p/Dg-bg6ZJYFu/",
+          "preview": "tagged-3sixteen-Dg-bg6ZJYFu.jpg",
+          "poster": "@streetnightlive",
+          "rank": 2
+        },
+        {
+          "brand": "Iron Heart",
+          "item": "Grey knit sweater, Iron Heart diamond-stitched leather waist bag, Good Art HLYWD chain \u2014 tagged look by @selfedge",
+          "category": "accessory",
+          "color": "black",
+          "material": "leather",
+          "likes": 283,
+          "url": "https://www.instagram.com/reel/Dg-1o93TtaU/",
+          "preview": "tagged-ironheartdenim-Dg-1o93TtaU.jpg",
+          "poster": "@selfedge",
+          "rank": 3
+        },
+        {
+          "brand": "Buck Mason",
+          "item": "Brown wax jacket, blue denim shirt, Buck Mason Full Saddle indigo jeans \u2014 tagged look by @jayconsult",
+          "category": "denim jeans",
+          "color": "indigo",
+          "material": "denim",
+          "likes": 267,
+          "url": "https://www.instagram.com/reel/Dg9s8rYx2Ap/",
+          "preview": "tagged-buckmason-Dg9s8rYx2Ap.jpg",
+          "poster": "@jayconsult",
+          "rank": 4
+        },
+        {
+          "brand": "Iron Heart",
+          "item": "Dark indigo IH 14oz 888 jeans with blue tee, back view \u2014 tagged look by @fadeandpatina",
+          "category": "denim jeans",
+          "color": "indigo",
+          "material": "denim",
+          "likes": 88,
+          "url": "https://www.instagram.com/p/Dg8-TUbILcb/",
+          "preview": "tagged-ironheartdenim-Dg8-TUbILcb.jpg",
+          "poster": "@fadeandpatina",
+          "rank": 5
+        },
+        {
+          "brand": "Buck Mason",
+          "item": "Buck Mason PCH Bruiser leather jacket, rugby shirt, tan chinos \u2014 tagged look by @camwears",
+          "category": "jacket",
+          "color": "brown",
+          "material": "leather",
+          "likes": 41,
+          "url": "https://www.instagram.com/reel/Dg-mJw3Rt-h/",
+          "preview": "tagged-buckmason-Dg-mJw3Rt-h.jpg",
+          "poster": "@camwears",
+          "rank": 6
+        }
+      ],
+      "total_likes": 1808
+    },
+    {
       "date": "2026-12-14",
       "posts": [
         {
@@ -479,7 +557,7 @@
           "material": "denim",
           "likes": 4300,
           "url": "https://www.instagram.com/p/Dg2a2voEYIx/",
-          "preview": "rrl-holiday-flagship.jpg",
+          "preview": "post-Dg2a2voEYIx.jpg",
           "poster": "",
           "rank": 1
         },
@@ -509,7 +587,7 @@
           "material": "denim",
           "likes": 3000,
           "url": "https://www.instagram.com/p/Dg0UNk5kY78/",
-          "preview": "rrl-studded-denim.jpg",
+          "preview": "post-Dg0UNk5kY78.jpg",
           "poster": "",
           "rank": 1
         },
@@ -623,7 +701,7 @@
           "material": "leather",
           "likes": 3800,
           "url": "https://www.instagram.com/p/DgxpYBQkRkA/",
-          "preview": "",
+          "preview": "post-DgxpYBQkRkA.jpg",
           "poster": "",
           "rank": 1
         },
@@ -635,7 +713,7 @@
           "material": "knit",
           "likes": 1600,
           "url": "https://www.instagram.com/p/Dgxo6f-mIFH/",
-          "preview": "buck-mason-knit-lookbook.jpg",
+          "preview": "post-Dgxo6f-mIFH.jpg",
           "poster": "",
           "rank": 2
         },
@@ -701,7 +779,7 @@
           "material": "twill",
           "likes": 930,
           "url": "https://www.instagram.com/p/Dgu_NKVkTlD/",
-          "preview": "",
+          "preview": "post-Dgu_NKVkTlD.jpg",
           "poster": "",
           "rank": 1
         },
@@ -791,7 +869,7 @@
           "material": "wool",
           "likes": 2500,
           "url": "https://www.instagram.com/p/DgsmfXPkSXt/",
-          "preview": "",
+          "preview": "post-DgsmfXPkSXt.jpg",
           "poster": "",
           "rank": 1
         },
@@ -971,7 +1049,7 @@
           "material": "wool",
           "likes": 1300,
           "url": "https://www.instagram.com/p/DgnLF_5EZwP/",
-          "preview": "",
+          "preview": "post-DgnLF_5EZwP.jpg",
           "poster": "",
           "rank": 1
         },
@@ -1049,7 +1127,7 @@
           "material": "leather",
           "likes": 4000,
           "url": "https://www.instagram.com/p/DgkpbFekbbM/",
-          "preview": "",
+          "preview": "post-DgkpbFekbbM.jpg",
           "poster": "",
           "rank": 1
         },
@@ -1229,7 +1307,7 @@
           "material": "leather",
           "likes": 3300,
           "url": "https://www.instagram.com/p/DgfniddkVRU/",
-          "preview": "",
+          "preview": "post-DgfniddkVRU.jpg",
           "poster": "",
           "rank": 1
         },
@@ -1373,7 +1451,7 @@
           "material": "twill",
           "likes": 2800,
           "url": "https://www.instagram.com/p/DgVVnFHka5U/",
-          "preview": "",
+          "preview": "post-DgVVnFHka5U.jpg",
           "poster": "",
           "rank": 1
         },
@@ -1415,7 +1493,7 @@
           "material": "denim",
           "likes": 3200,
           "url": "https://www.instagram.com/p/DgSgIYNERiF/",
-          "preview": "",
+          "preview": "post-DgSgIYNERiF.jpg",
           "poster": "",
           "rank": 1
         },
@@ -1499,7 +1577,7 @@
           "material": "denim",
           "likes": 3700,
           "url": "https://www.instagram.com/p/DgNkLN7EfFJ/",
-          "preview": "",
+          "preview": "post-DgNkLN7EfFJ.jpg",
           "poster": "",
           "rank": 1
         },
@@ -1583,7 +1661,7 @@
           "material": "down",
           "likes": 2700,
           "url": "https://www.instagram.com/p/DgIc0JWGO4V/",
-          "preview": "",
+          "preview": "post-DgIc0JWGO4V.jpg",
           "poster": "",
           "rank": 1
         },
@@ -1679,7 +1757,7 @@
           "material": "wool",
           "likes": 2100,
           "url": "https://www.instagram.com/p/DgDL503ERae/",
-          "preview": "",
+          "preview": "post-DgDL503ERae.jpg",
           "poster": "",
           "rank": 1
         },
@@ -1721,7 +1799,7 @@
           "material": "wool",
           "likes": 2200,
           "url": "https://www.instagram.com/p/DgAsMLVkXcZ/",
-          "preview": "",
+          "preview": "post-DgAsMLVkXcZ.jpg",
           "poster": "",
           "rank": 1
         },
@@ -1763,7 +1841,7 @@
           "material": "down",
           "likes": 1500,
           "url": "https://www.instagram.com/p/Df-GwmqESbt/",
-          "preview": "",
+          "preview": "post-Df-GwmqESbt.jpg",
           "poster": "",
           "rank": 1
         },
@@ -1817,7 +1895,7 @@
           "material": "knit",
           "likes": 1500,
           "url": "https://www.instagram.com/p/Df7mlQWEQgi/",
-          "preview": "",
+          "preview": "post-Df7mlQWEQgi.jpg",
           "poster": "",
           "rank": 1
         },
@@ -1829,7 +1907,7 @@
           "material": "leather",
           "likes": 1000,
           "url": "https://www.instagram.com/p/Df7m3vFtW3q/",
-          "preview": "",
+          "preview": "post-Df7m3vFtW3q.jpg",
           "poster": "",
           "rank": 2
         },
@@ -1871,7 +1949,7 @@
           "material": "denim",
           "likes": 3700,
           "url": "https://www.instagram.com/p/Df4t2G2kQTI/",
-          "preview": "",
+          "preview": "post-Df4t2G2kQTI.jpg",
           "poster": "",
           "rank": 1
         },
@@ -1955,7 +2033,7 @@
           "material": "tweed",
           "likes": 2900,
           "url": "https://www.instagram.com/p/Dfu9o2An8IS/",
-          "preview": "",
+          "preview": "post-Dfu9o2An8IS.jpg",
           "poster": "",
           "rank": 1
         },
@@ -1967,7 +2045,7 @@
           "material": "wool",
           "likes": 2500,
           "url": "https://www.instagram.com/p/DfuiH2Qkepd/",
-          "preview": "",
+          "preview": "post-DfuiH2Qkepd.jpg",
           "poster": "",
           "rank": 2
         }
@@ -1985,7 +2063,7 @@
           "material": "wool",
           "likes": 2500,
           "url": "https://www.instagram.com/p/DfsHDepkTzI/",
-          "preview": "",
+          "preview": "post-DfsHDepkTzI.jpg",
           "poster": "",
           "rank": 1
         }
