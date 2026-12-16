@@ -492,6 +492,34 @@
         });
         document.getElementById("period-prev").addEventListener("click", function(){ periodOffset++; render(); });
         document.getElementById("period-next").addEventListener("click", function(){ if(periodOffset>0) periodOffset--; render(); });
+        document.querySelectorAll(".garment").forEach(function(card){
+          card.addEventListener("click", function(ev){
+            var i = current.findIndex(function(p){ return p.url === card.dataset.url; });
+            if(i < 0){ i = ALL.findIndex(function(p){ return p.url === card.dataset.url; });
+              if(i >= 0){ current = ALL.slice(); } }
+            if(i >= 0){ ev.preventDefault(); openAt(i); }
+          });
+        });
+        document.querySelectorAll(".chart-type").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            document.querySelectorAll(".chart-type").forEach(function(x){ x.classList.remove("active"); });
+            btn.classList.add("active");
+            var mode = btn.dataset.chart, wrap = document.getElementById("trend-charts");
+            wrap.querySelectorAll("button.trend-card").forEach(function(row){
+              var bar = row.children[1], fill = bar.firstElementChild;
+              if(mode === "list"){ bar.style.display = "none"; row.style.gridTemplateColumns = "1fr auto"; }
+              else { bar.style.display = ""; row.style.gridTemplateColumns = "90px 1fr 95px"; }
+              if(mode === "columns"){
+                bar.style.height = "90px"; bar.style.display = "flex"; bar.style.alignItems = "flex-end";
+                fill.style.height = fill.style.width; fill.style.width = "100%";
+              } else if(mode === "bars" && fill.dataset.w){
+                bar.style.height = "18px"; bar.style.display = "";
+                fill.style.width = fill.dataset.w; fill.style.height = "100%";
+              }
+              if(!fill.dataset.w) fill.dataset.w = fill.style.width;
+            });
+          });
+        });
         render();
       }
     })();

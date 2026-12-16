@@ -75,7 +75,10 @@
       <p class="note">avg likes · {{ row.brands | join(' + ') }} · latest {{ row.latest }}</p>
     </div>
     {% endfor %}
-    <div class="chart-wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px">
+    <div class="span-12" style="margin:6px 0"><button class="chip chart-type active" data-chart="bars">Side bars</button>
+      <button class="chip chart-type" data-chart="columns">Columns</button>
+      <button class="chip chart-type" data-chart="list">Ranked list</button></div>
+    <div class="chart-wrap" id="trend-charts" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px">
       <div><p style="margin:0 0 10px;font-weight:700">Trending garments</p>
       {% set mx = trends.category | map(attribute='avg_likes') | max %}
       {% for row in trends.category[:7] %}
@@ -125,7 +128,7 @@
       {% endfor %}
     </div>
     {% for g in garments %}
-    <a class="garment" href="{{ g.url }}" target="_blank" rel="noopener"
+    <a class="garment" href="{{ g.url }}" data-url="{{ g.url }}" target="_blank" rel="noopener"
        data-category="{{ g.category }}" data-color="{{ g.color }}" data-material="{{ g.material }}">
       {% if g.preview %}<img src="{{ image_url(g.preview) }}" alt="" loading="lazy" style="width:84px;height:84px;object-fit:cover;border-radius:12px;float:left;margin:0 12px 8px 0">{% endif %}
       <p class="item" style="font-size:17px">{{ g.item }}</p>
