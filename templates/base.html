@@ -293,7 +293,7 @@
       if(dataEl){
         var ALL = JSON.parse(dataEl.textContent).filter(function(p){ return p.preview; });
         var latest = ALL.reduce(function(m,p){ return p.date > m ? p.date : m; }, "");
-        var range = 7, sortMode = "likes", current = [], idx = 0, periodOffset = 0;
+        var range = 1, sortMode = "brand", current = [], idx = 0, periodOffset = 0;
         function inRange(p){
           var d = (new Date(latest) - new Date(p.date)) / 86400000;
           return d >= periodOffset * range && d < (periodOffset + 1) * range;
