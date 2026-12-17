@@ -1,32 +1,32 @@
 {
-  "window": "2026-11-17 to 2026-12-15 \u00b7 tagged posts, all brands",
+  "window": "2026-11-17 to 2026-12-16 \u00b7 tagged posts, all brands",
   "summary": [
     {
       "brand": "Buck Mason",
-      "posts_collected": 30,
-      "total_likes": 22196,
-      "avg_likes": 740,
+      "posts_collected": 32,
+      "total_likes": 22475,
+      "avg_likes": 702,
       "median_likes": 167,
       "top_likes": 10365,
-      "avg_comments": 12
+      "avg_comments": 11.9
     },
     {
       "brand": "Iron Heart",
-      "posts_collected": 16,
-      "total_likes": 4645,
-      "avg_likes": 290,
-      "median_likes": 210,
+      "posts_collected": 18,
+      "total_likes": 4724,
+      "avg_likes": 262,
+      "median_likes": 198,
       "top_likes": 1355,
-      "avg_comments": 21
+      "avg_comments": 19.1
     },
     {
       "brand": "Double RL / RRL",
-      "posts_collected": 31,
-      "total_likes": 8022,
-      "avg_likes": 259,
+      "posts_collected": 32,
+      "total_likes": 8042,
+      "avg_likes": 251,
       "median_likes": 92,
       "top_likes": 2181,
-      "avg_comments": 7.1
+      "avg_comments": 6.8
     },
     {
       "brand": "3sixteen",
@@ -39,12 +39,12 @@
     },
     {
       "brand": "Drake's",
-      "posts_collected": 16,
-      "total_likes": 3557,
-      "avg_likes": 222,
-      "median_likes": 132,
+      "posts_collected": 17,
+      "total_likes": 3560,
+      "avg_likes": 209,
+      "median_likes": 131,
       "top_likes": 1112,
-      "avg_comments": 2.5
+      "avg_comments": 2.4
     },
     {
       "brand": "Fullcount",
@@ -188,6 +188,10 @@
       [
         "2026-12-15",
         308
+      ],
+      [
+        "2026-12-16",
+        279
       ]
     ],
     "3sixteen": [
@@ -348,6 +352,10 @@
       [
         "2026-12-14",
         144
+      ],
+      [
+        "2026-12-16",
+        20
       ]
     ],
     "Merz b. Schwanen": [
@@ -424,6 +432,10 @@
       [
         "2026-12-14",
         511
+      ],
+      [
+        "2026-12-16",
+        3
       ]
     ],
     "Iron Heart": [
@@ -466,6 +478,10 @@
       [
         "2026-12-15",
         991
+      ],
+      [
+        "2026-12-16",
+        79
       ]
     ],
     "Good Art HLYWD": [
@@ -531,5 +547,5 @@
       ]
     ]
   },
-  "total_tagged_posts": 135
+  "total_tagged_posts": 141
 }

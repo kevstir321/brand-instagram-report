@@ -2,9 +2,9 @@
   "category": [
     {
       "name": "jacket",
-      "count": 59,
-      "avg_likes": 339,
-      "total_likes": 19976,
+      "count": 62,
+      "avg_likes": 324,
+      "total_likes": 20064,
       "brands": [
         "3sixteen",
         "Buck Mason",
@@ -16,7 +16,7 @@
         "RRL",
         "Wythe New York"
       ],
-      "latest": "2026-12-15"
+      "latest": "2026-12-16"
     },
     {
       "name": "denim jeans",
@@ -123,6 +123,17 @@
       "latest": "2026-12-13"
     },
     {
+      "name": "trousers",
+      "count": 2,
+      "avg_likes": 572,
+      "total_likes": 1144,
+      "brands": [
+        "Buck Mason",
+        "RRL"
+      ],
+      "latest": "2026-12-16"
+    },
+    {
       "name": "boots",
       "count": 1,
       "avg_likes": 3300,
@@ -153,16 +164,6 @@
       "latest": "2026-11-21"
     },
     {
-      "name": "trousers",
-      "count": 1,
-      "avg_likes": 930,
-      "total_likes": 930,
-      "brands": [
-        "RRL"
-      ],
-      "latest": "2026-12-09"
-    },
-    {
       "name": "hoodie",
       "count": 1,
       "avg_likes": 44,
@@ -174,6 +175,25 @@
     }
   ],
   "color": [
+    {
+      "name": "brown",
+      "count": 24,
+      "avg_likes": 826,
+      "total_likes": 19831,
+      "brands": [
+        "3sixteen",
+        "Buck Mason",
+        "Double RL / RRL",
+        "Drake's",
+        "Fullcount",
+        "Good Art HLYWD",
+        "Iron Heart",
+        "Merz b. Schwanen",
+        "RRL",
+        "Wythe New York"
+      ],
+      "latest": "2026-12-16"
+    },
     {
       "name": "indigo",
       "count": 24,
@@ -190,29 +210,10 @@
       "latest": "2026-12-15"
     },
     {
-      "name": "brown",
-      "count": 23,
-      "avg_likes": 861,
-      "total_likes": 19811,
-      "brands": [
-        "3sixteen",
-        "Buck Mason",
-        "Double RL / RRL",
-        "Drake's",
-        "Fullcount",
-        "Good Art HLYWD",
-        "Iron Heart",
-        "Merz b. Schwanen",
-        "RRL",
-        "Wythe New York"
-      ],
-      "latest": "2026-12-15"
-    },
-    {
       "name": "black",
-      "count": 17,
-      "avg_likes": 456,
-      "total_likes": 7748,
+      "count": 18,
+      "avg_likes": 431,
+      "total_likes": 7751,
       "brands": [
         "3sixteen",
         "Buck Mason",
@@ -223,7 +224,7 @@
         "Merz b. Schwanen",
         "RRL"
       ],
-      "latest": "2026-12-15"
+      "latest": "2026-12-16"
     },
     {
       "name": "olive",
@@ -243,9 +244,9 @@
     },
     {
       "name": "tan",
-      "count": 10,
-      "avg_likes": 529,
-      "total_likes": 5286,
+      "count": 11,
+      "avg_likes": 500,
+      "total_likes": 5500,
       "brands": [
         "3sixteen",
         "Buck Mason",
@@ -254,7 +255,7 @@
         "RRL",
         "Wythe New York"
       ],
-      "latest": "2026-12-14"
+      "latest": "2026-12-16"
     },
     {
       "name": "red",
@@ -427,14 +428,24 @@
         "Good Art HLYWD"
       ],
       "latest": "2026-12-08"
+    },
+    {
+      "name": "cream",
+      "count": 1,
+      "avg_likes": 65,
+      "total_likes": 65,
+      "brands": [
+        "Buck Mason"
+      ],
+      "latest": "2026-12-16"
     }
   ],
   "material": [
     {
       "name": "denim",
-      "count": 27,
-      "avg_likes": 953,
-      "total_likes": 25722,
+      "count": 28,
+      "avg_likes": 921,
+      "total_likes": 25787,
       "brands": [
         "3sixteen",
         "Buck Mason",
@@ -443,7 +454,7 @@
         "Iron Heart",
         "RRL"
       ],
-      "latest": "2026-12-15"
+      "latest": "2026-12-16"
     },
     {
       "name": "leather",

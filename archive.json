@@ -1,6 +1,84 @@
 {
   "days": [
     {
+      "date": "2026-12-16",
+      "posts": [
+        {
+          "brand": "Buck Mason",
+          "item": "Black cashmere polo, beige Buck Mason trousers, brown suede penny loafers \u2014 tagged look by @mrlukehodges",
+          "category": "trousers",
+          "color": "tan",
+          "material": "unknown",
+          "likes": 214,
+          "url": "https://www.instagram.com/reel/DhAuLxCoGki/",
+          "preview": "tagged-buckmason-DhAuLxCoGki.jpg",
+          "poster": "@mrlukehodges",
+          "rank": 1
+        },
+        {
+          "brand": "Buck Mason",
+          "item": "Off-white Buck Mason Type One denim jacket, white wide pants, pink trainers \u2014 tagged look by @elysnapshot",
+          "category": "jacket",
+          "color": "cream",
+          "material": "denim",
+          "likes": 65,
+          "url": "https://www.instagram.com/reel/DhBUiFrBwhr/",
+          "preview": "tagged-buckmason-DhBUiFrBwhr.jpg",
+          "poster": "@elysnapshot",
+          "rank": 2
+        },
+        {
+          "brand": "Iron Heart",
+          "item": "Faded purple Iron Heart heavyweight tee with indigo 888-XHS jeans, flat lay \u2014 tagged look by @adamwelchart",
+          "category": "outfit board",
+          "color": "unknown",
+          "material": "unknown",
+          "likes": 42,
+          "url": "https://www.instagram.com/p/DhBlOu4nwuy/",
+          "preview": "tagged-ironheartdenim-DhBlOu4nwuy.jpg",
+          "poster": "@adamwelchart",
+          "rank": 3
+        },
+        {
+          "brand": "Iron Heart",
+          "item": "Flat lay: Iron Heart wabash CPO shirt, dark denim jacket and jeans, red engineer boots \u2014 tagged look by @denimdandy",
+          "category": "outfit board",
+          "color": "unknown",
+          "material": "unknown",
+          "likes": 37,
+          "url": "https://www.instagram.com/p/DhBRCMvEiD4/",
+          "preview": "tagged-ironheartdenim-DhBRCMvEiD4.jpg",
+          "poster": "@denimdandy",
+          "rank": 4
+        },
+        {
+          "brand": "Double RL / RRL",
+          "item": "Patterned fleece hooded jacket with fur trim, knit sweater, brown pants in RRL store \u2014 tagged look by @doublerl_mw",
+          "category": "jacket",
+          "color": "brown",
+          "material": "unknown",
+          "likes": 20,
+          "url": "https://www.instagram.com/p/DhAVM1LEsdy/",
+          "preview": "tagged-doublerl-DhAVM1LEsdy.jpg",
+          "poster": "@doublerl_mw",
+          "rank": 5
+        },
+        {
+          "brand": "Drake's",
+          "item": "Black waxed Drake's coverall jacket, cap and sunglasses by a Trans Am \u2014 tagged look by @lesageshop",
+          "category": "jacket",
+          "color": "black",
+          "material": "unknown",
+          "likes": 3,
+          "url": "https://www.instagram.com/p/DhAv7d_pZiz/",
+          "preview": "tagged-drakesdiary-DhAv7d_pZiz.jpg",
+          "poster": "@lesageshop",
+          "rank": 6
+        }
+      ],
+      "total_likes": 381
+    },
+    {
       "date": "2026-12-15",
       "posts": [
         {
