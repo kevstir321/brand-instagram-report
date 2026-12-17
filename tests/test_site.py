@@ -34,6 +34,13 @@ def test_page_js_runs():
                          cwd=pathlib.Path(__file__).parent.parent)
     assert "SCRIPT RAN OK" in out.stdout, out.stdout + out.stderr
 
+def test_drawer_clickables_and_reel_embed():
+    page = client.get("/").data.decode()
+    # Preview image links out, reels embed like posts, drawer stats are buttons
+    assert 'id="lightbox-img-link"' in page
+    assert r"\/(p|reel|reels)\/" in page
+    assert "data-land-type" in page
+
 def test_no_duplicate_toolbars():
     page = client.get("/").data.decode()
     assert page.count('aria-label="Post size"') == 1

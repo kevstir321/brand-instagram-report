@@ -235,7 +235,7 @@
     <button id="lb-next" aria-label="Next post" style="position:fixed;right:14px;top:50%;width:48px;height:48px;border-radius:50%;border:0;background:#fff8ec;color:#3e2a18;font-size:24px;cursor:pointer;z-index:51">›</button>
     <div class="lightbox-inner">
       <div style="padding:14px">
-        <div id="lightbox-embed"></div><img id="lightbox-img" src="" alt="Expanded post preview">
+        <div id="lightbox-embed"></div><a id="lightbox-img-link" href="#" target="_blank" rel="noopener" title="Open on Instagram"><img id="lightbox-img" src="" alt="Expanded post preview" style="cursor:pointer"></a>
         <div id="lightbox-analytics" style="background:#f7f2e7;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px"></div>
       </div>
       <div class="lightbox-body">
@@ -352,10 +352,26 @@
           document.getElementById("lightbox-title").textContent = p.item;
           document.getElementById("lightbox-meta").textContent =
             p.brand + " · " + p.poster + " · " + p.likes.toLocaleString() + " likes · " + p.date;
-          document.getElementById("lightbox-stats").textContent =
-            [p.category, p.color, p.material].filter(Boolean).join(" · ");
+          var statsEl = document.getElementById("lightbox-stats");
+          statsEl.innerHTML = "";
+          [["category", p.category], ["color", p.color], ["material", p.material]]
+            .filter(function(pair){ return pair[1]; })
+            .forEach(function(pair, i){
+              if(i) statsEl.appendChild(document.createTextNode(" · "));
+              var b = document.createElement("button");
+              b.type = "button"; b.textContent = pair[1];
+              b.title = "See " + pair[1] + " posts";
+              b.style.cssText = "border:0;background:none;padding:0;font:inherit;color:var(--rust);font-weight:700;cursor:pointer;text-decoration:underline";
+              b.addEventListener("click", function(){
+                closeLightbox();
+                var chip = document.querySelector('.chip[data-filter-type="' + pair[0] + '"][data-filter-value="' + pair[1] + '"]');
+                if(chip){ chip.click(); chip.scrollIntoView({behavior:"smooth", block:"center"}); }
+              });
+              statsEl.appendChild(b);
+            });
           document.getElementById("lightbox-count").textContent = (idx+1) + " / " + current.length + " — arrows, swipe, or ← → keys";
           document.getElementById("lightbox-link").href = p.url;
+          document.getElementById("lightbox-img-link").href = p.url;
           // Analytics for this post vs all tagged posts
           var brandPosts = ALL.filter(function(x){ return x.brand === p.brand; });
           var brandAvg = brandPosts.reduce(function(a,x){ return a + x.likes; }, 0) / brandPosts.length;
@@ -376,13 +392,30 @@
             "<div><b>" + (p.top_comments ? p.top_comments.length : 0) + "</b> comments shown</div></div>";
           var share = function(n){ return Math.round(100 * n / ALL.length); };
           var combo = ALL.filter(function(x){ return x.category === p.category && x.color === p.color; }).length;
+          var plural = function(word){ return /s$/.test(word) ? word : word + "s"; };
+          var landBtn = function(type, value, label){
+            return "<button type='button' data-land-type='" + type + "' data-land-value='" + value +
+              "' title='See these posts' style='border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line)'>" + label + "</button>";
+          };
           document.getElementById("lightbox-trend").innerHTML =
             "<h4 style='margin:0 0 8px;letter-spacing:.1em;font-size:13px;color:var(--rust)'>WHERE THIS LANDS</h4>" +
             "<div style='font-size:14px;display:grid;gap:6px'>" +
-            "<div><b>" + share(catPosts.length) + "%</b> of tagged posts are " + p.category + "s</div>" +
-            "<div><b>" + share(ALL.filter(function(x){ return x.color === p.color; }).length) + "%</b> are " + p.color + "</div>" +
-            "<div><b>" + share(combo) + "%</b> are " + p.color + " " + p.category + "s (" + combo + " posts)</div>" +
-            "<div><b>" + share(brandPosts.length) + "%</b> are " + p.brand + "</div></div>";
+            landBtn("category", p.category, "<b>" + share(catPosts.length) + "%</b> of tagged posts are " + plural(p.category)) +
+            landBtn("color", p.color, "<b>" + share(ALL.filter(function(x){ return x.color === p.color; }).length) + "%</b> are " + p.color) +
+            landBtn("category", p.category, "<b>" + share(combo) + "%</b> are " + p.color + " " + plural(p.category) + " (" + combo + (combo === 1 ? " post" : " posts") + ")") +
+            landBtn("brand", p.brand, "<b>" + share(brandPosts.length) + "%</b> are " + p.brand) + "</div>";
+          document.querySelectorAll("#lightbox-trend [data-land-type]").forEach(function(b){
+            b.addEventListener("click", function(){
+              closeLightbox();
+              if(b.dataset.landType === "brand"){
+                var kpi = document.querySelector('.kpi.brand-kpi[data-brand="' + b.dataset.landValue + '"]');
+                if(kpi) kpi.click();
+              } else {
+                var chip = document.querySelector('.chip[data-filter-type="' + b.dataset.landType + '"][data-filter-value="' + b.dataset.landValue + '"]');
+                if(chip){ chip.click(); chip.scrollIntoView({behavior:"smooth", block:"center"}); }
+              }
+            });
+          });
           var cbox = document.getElementById("lightbox-comments");
           if(p.top_comments && p.top_comments.length){
             cbox.innerHTML = "<h4 style='margin:0 0 8px;letter-spacing:.1em;font-size:13px;color:var(--rust)'>COMMENTS (" + p.top_comments.length + ")</h4><div style='max-height:320px;overflow-y:auto;padding-right:8px'>" + p.top_comments.map(function(c){
@@ -398,10 +431,11 @@
           } else {
             cbox.innerHTML = "<p style='color:var(--muted);font-size:14px'>💬 Comments inside the Instagram panel — scroll it.</p>";
           }
-          var code = (p.url.match(/\/p\/([A-Za-z0-9_-]+)/) || [])[1];
+          var match = p.url.match(/\/(p|reel|reels)\/([A-Za-z0-9_-]+)/) || [];
+          var code = match[2];
           if(code){
             var frame = document.createElement("iframe");
-            frame.src = "https://www.instagram.com/p/" + code + "/embed/";
+            frame.src = "https://www.instagram.com/" + (match[1] === "p" ? "p" : "reel") + "/" + code + "/embed/";
             frame.title = "Instagram post"; frame.loading = "lazy";
             frame.setAttribute("scrolling","no");
             frame.style.cssText = "width:100%;height:780px;border:0;display:block;background:#fff";
