@@ -1,81 +1,93 @@
 {
   "title": "Buck Mason vs RRL \u2014 Instagram Daily Report",
   "window": {
-    "label": "Tagged posts \u00b7 Dec 16 (thin coverage: DripDrop/Apify quota exhausted and Instagram connector unlinked; public/social search, collected Dec 17)",
-    "updated": "2026-12-17"
+    "label": "Tagged posts \u00b7 Dec 17 (thin coverage: DripDrop/Apify quota exhausted and Instagram connector unlinked; public/social search, collected Dec 18)",
+    "updated": "2026-12-18"
   },
   "posts": [
     {
       "rank": 1,
       "in_window": true,
       "brand": "Buck Mason",
-      "handle": "@mrlukehodges",
-      "title": "Black cashmere polo, beige Buck Mason trousers, brown suede penny loafers \u2014 tagged look by @mrlukehodges",
-      "likes": 214,
-      "comments": 21,
-      "posted_at": "2026-12-16",
-      "url": "https://www.instagram.com/reel/DhAuLxCoGki/",
-      "preview": "tagged-buckmason-DhAuLxCoGki.jpg"
+      "handle": "@slmanofficial",
+      "title": "Houndstooth overcoat, blazer, denim shirt and Buck Mason Full Saddle selvedge jeans, street interview \u2014 tagged look by @slmanofficial",
+      "likes": 4000,
+      "comments": 93,
+      "posted_at": "2026-12-17",
+      "url": "https://www.instagram.com/reel/DhDwmM2o5CU/",
+      "preview": "tagged-buckmason-DhDwmM2o5CU.jpg"
     },
     {
       "rank": 2,
       "in_window": true,
-      "brand": "Buck Mason",
-      "handle": "@elysnapshot",
-      "title": "Off-white Buck Mason Type One denim jacket, white wide pants, pink trainers \u2014 tagged look by @elysnapshot",
-      "likes": 65,
-      "comments": 0,
-      "posted_at": "2026-12-16",
-      "url": "https://www.instagram.com/reel/DhBUiFrBwhr/",
-      "preview": "tagged-buckmason-DhBUiFrBwhr.jpg"
+      "brand": "Iron Heart",
+      "handle": "@rugged.dan",
+      "title": "Flat lay: Iron Heart denim trucker, 777 jeans and purple plaid flannel with work boots \u2014 tagged look by @rugged.dan",
+      "likes": 320,
+      "comments": 71,
+      "posted_at": "2026-12-17",
+      "url": "https://www.instagram.com/p/DhCZ57tlFkf/",
+      "preview": "tagged-ironheartdenim-DhCZ57tlFkf.jpg"
     },
     {
       "rank": 3,
       "in_window": true,
       "brand": "Iron Heart",
-      "handle": "@adamwelchart",
-      "title": "Faded purple Iron Heart heavyweight tee with indigo 888-XHS jeans, flat lay \u2014 tagged look by @adamwelchart",
-      "likes": 42,
+      "handle": "@denimdawg_",
+      "title": "Faded dark indigo Iron Heart jeans after 7 months daily wear \u2014 tagged look by @denimdawg_",
+      "likes": 220,
       "comments": 4,
-      "posted_at": "2026-12-16",
-      "url": "https://www.instagram.com/p/DhBlOu4nwuy/",
-      "preview": "tagged-ironheartdenim-DhBlOu4nwuy.jpg"
+      "posted_at": "2026-12-17",
+      "url": "https://www.instagram.com/p/DhDO7VvDQE6/",
+      "preview": "tagged-ironheartdenim-DhDO7VvDQE6.jpg"
     },
     {
       "rank": 4,
       "in_window": true,
-      "brand": "Iron Heart",
-      "handle": "@denimdandy",
-      "title": "Flat lay: Iron Heart wabash CPO shirt, dark denim jacket and jeans, red engineer boots \u2014 tagged look by @denimdandy",
-      "likes": 37,
-      "comments": 4,
-      "posted_at": "2026-12-16",
-      "url": "https://www.instagram.com/p/DhBRCMvEiD4/",
-      "preview": "tagged-ironheartdenim-DhBRCMvEiD4.jpg"
+      "brand": "Double RL / RRL",
+      "handle": "@rrlsenior",
+      "title": "RRL cap, brown shearling leather jacket, striped scarf, plaid flannel and jeans \u2014 tagged look by @rrlsenior",
+      "likes": 160,
+      "comments": 0,
+      "posted_at": "2026-12-17",
+      "url": "https://www.instagram.com/p/DhDHL09Tffd/",
+      "preview": "tagged-doublerl-DhDHL09Tffd.jpg"
     },
     {
       "rank": 5,
       "in_window": true,
-      "brand": "Double RL / RRL",
-      "handle": "@doublerl_mw",
-      "title": "Patterned fleece hooded jacket with fur trim, knit sweater, brown pants in RRL store \u2014 tagged look by @doublerl_mw",
-      "likes": 20,
+      "brand": "Buck Mason",
+      "handle": "@jaylanevans",
+      "title": "Green zip jacket over Buck Mason thermal and slub cotton sweater, check scarf, black pleated trousers \u2014 tagged look by @jaylanevans",
+      "likes": 120,
       "comments": 0,
-      "posted_at": "2026-12-16",
-      "url": "https://www.instagram.com/p/DhAVM1LEsdy/",
-      "preview": "tagged-doublerl-DhAVM1LEsdy.jpg"
+      "posted_at": "2026-12-17",
+      "url": "https://www.instagram.com/reel/DhEWfbdNcqs/",
+      "preview": "tagged-buckmason-DhEWfbdNcqs.jpg"
     },
     {
       "rank": 6,
       "in_window": true,
-      "brand": "Drake's",
-      "handle": "@lesageshop",
-      "title": "Black waxed Drake's coverall jacket, cap and sunglasses by a Trans Am \u2014 tagged look by @lesageshop",
-      "likes": 3,
-      "comments": 0,
-      "posted_at": "2026-12-16",
-      "url": "https://www.instagram.com/p/DhAv7d_pZiz/",
-      "preview": "tagged-drakesdiary-DhAv7d_pZiz.jpg"
+      "brand": "Fullcount",
+      "handle": "@binario09store",
+      "title": "Folded ecru Fullcount denim jeans, product shot \u2014 tagged look by @binario09store",
+      "likes": 15,
+      "comments": 1,
+      "posted_at": "2026-12-17",
+      "url": "https://www.instagram.com/p/DhC_7zask-P/",
+      "preview": "tagged-fullcountofficial-DhC_7zask-P.jpg"
+    },
+    {
+      "rank": 7,
+      "in_window": true,
+      "brand": "Fullcount",
+      "handle": "@stillbest2nd",
+      "title": "Dark indigo Fullcount denim trucker jacket laid flat \u2014 tagged look by @stillbest2nd",
+      "likes": 11,
+      "comments": 1,
+      "posted_at": "2026-12-17",
+      "url": "https://www.instagram.com/p/DhChb5Pn-7C/",
+      "preview": "tagged-fullcountofficial-DhChb5Pn-7C.jpg"
     }
   ]
 }
