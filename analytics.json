@@ -1,32 +1,32 @@
 {
-  "window": "2026-11-17 to 2026-12-17 \u00b7 tagged posts, all brands",
+  "window": "2026-11-17 to 2026-12-19 \u00b7 tagged posts, all brands",
   "summary": [
     {
       "brand": "Buck Mason",
-      "posts_collected": 34,
-      "total_likes": 26595,
-      "avg_likes": 782,
-      "median_likes": 167,
+      "posts_collected": 37,
+      "total_likes": 26866,
+      "avg_likes": 726,
+      "median_likes": 164,
       "top_likes": 10365,
-      "avg_comments": 13.9
+      "avg_comments": 13.3
     },
     {
       "brand": "Iron Heart",
-      "posts_collected": 20,
-      "total_likes": 5264,
-      "avg_likes": 263,
-      "median_likes": 210,
+      "posts_collected": 27,
+      "total_likes": 7238,
+      "avg_likes": 268,
+      "median_likes": 195,
       "top_likes": 1355,
-      "avg_comments": 20.9
+      "avg_comments": 19.5
     },
     {
       "brand": "Double RL / RRL",
-      "posts_collected": 33,
-      "total_likes": 8202,
-      "avg_likes": 249,
+      "posts_collected": 36,
+      "total_likes": 8724,
+      "avg_likes": 242,
       "median_likes": 92,
       "top_likes": 2181,
-      "avg_comments": 6.6
+      "avg_comments": 6.8
     },
     {
       "brand": "3sixteen",
@@ -47,6 +47,15 @@
       "avg_comments": 2.4
     },
     {
+      "brand": "Fullcount",
+      "posts_collected": 16,
+      "total_likes": 2353,
+      "avg_likes": 147,
+      "median_likes": 83,
+      "top_likes": 633,
+      "avg_comments": 10.6
+    },
+    {
       "brand": "Merz b. Schwanen",
       "posts_collected": 10,
       "total_likes": 1384,
@@ -54,15 +63,6 @@
       "median_likes": 30,
       "top_likes": 859,
       "avg_comments": 5.5
-    },
-    {
-      "brand": "Fullcount",
-      "posts_collected": 13,
-      "total_likes": 1758,
-      "avg_likes": 135,
-      "median_likes": 68,
-      "top_likes": 633,
-      "avg_comments": 12.5
     },
     {
       "brand": "Good Art HLYWD",
@@ -196,6 +196,14 @@
       [
         "2026-12-17",
         4120
+      ],
+      [
+        "2026-12-18",
+        68
+      ],
+      [
+        "2026-12-19",
+        203
       ]
     ],
     "3sixteen": [
@@ -364,6 +372,10 @@
       [
         "2026-12-17",
         160
+      ],
+      [
+        "2026-12-18",
+        522
       ]
     ],
     "Merz b. Schwanen": [
@@ -494,6 +506,14 @@
       [
         "2026-12-17",
         540
+      ],
+      [
+        "2026-12-18",
+        1528
+      ],
+      [
+        "2026-12-19",
+        446
       ]
     ],
     "Good Art HLYWD": [
@@ -546,6 +566,14 @@
       [
         "2026-12-17",
         26
+      ],
+      [
+        "2026-12-18",
+        303
+      ],
+      [
+        "2026-12-19",
+        292
       ]
     ],
     "Wythe New York": [
@@ -563,5 +591,5 @@
       ]
     ]
   },
-  "total_tagged_posts": 148
+  "total_tagged_posts": 164
 }
