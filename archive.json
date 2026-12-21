@@ -1,6 +1,132 @@
 {
   "days": [
     {
+      "date": "2026-12-20",
+      "posts": [
+        {
+          "brand": "Merz b. Schwanen",
+          "item": "Wintery Sundays curated winter style carousel, multi-brand \u2014 tagged look by @attiresaint",
+          "category": "outfit board",
+          "color": "unknown",
+          "material": "unknown",
+          "likes": 2798,
+          "url": "https://www.instagram.com/p/DhLXrrSEehl/",
+          "preview": "tagged-merzbschwanen-DhLXrrSEehl.jpg",
+          "poster": "@attiresaint",
+          "rank": 1
+        },
+        {
+          "brand": "Iron Heart",
+          "item": "10+ year old Iron Heart 21oz 634s jeans, heavy fade check at Self Edge SF \u2014 tagged look by @selfedge",
+          "category": "denim jeans",
+          "color": "indigo",
+          "material": "denim",
+          "likes": 1749,
+          "url": "https://www.instagram.com/reel/DhLtlTszNA_/",
+          "preview": "tagged-ironheartdenim-DhLtlTszNA_.jpg",
+          "poster": "@selfedge",
+          "rank": 2
+        },
+        {
+          "brand": "Buck Mason",
+          "item": "Standard winter outfit: Buck Mason deck jacket and belt with sweater and jeans \u2014 tagged look by @michaeltjacob",
+          "category": "jacket",
+          "color": "tan",
+          "material": "unknown",
+          "likes": 1417,
+          "url": "https://www.instagram.com/reel/DhMDEE1PpaT/",
+          "preview": "tagged-buckmason-DhMDEE1PpaT.jpg",
+          "poster": "@michaeltjacob",
+          "rank": 3
+        },
+        {
+          "brand": "Buck Mason",
+          "item": "Monday Outfit Inspo winter style carousel, multi-brand \u2014 tagged look by @outfitnarrative",
+          "category": "outfit board",
+          "color": "unknown",
+          "material": "unknown",
+          "likes": 885,
+          "url": "https://www.instagram.com/p/DhM4TjHCGMv/",
+          "preview": "tagged-buckmason-DhM4TjHCGMv.jpg",
+          "poster": "@outfitnarrative",
+          "rank": 4
+        },
+        {
+          "brand": "Fullcount",
+          "item": "Reconstructing Fullcount selvedge jeans from Japan, fit modification process \u2014 tagged look by @indigospecialties",
+          "category": "denim jeans",
+          "color": "indigo",
+          "material": "denim",
+          "likes": 517,
+          "url": "https://www.instagram.com/reel/DhLgQXbz0Ye/",
+          "preview": "tagged-fullcountofficial-DhLgQXbz0Ye.jpg",
+          "poster": "@indigospecialties",
+          "rank": 5
+        },
+        {
+          "brand": "Double RL / RRL",
+          "item": "RRL Surrey shearling-collar leather-yoke puffer over Matlock overshirt, grey denim western shirt, distressed black bootcut jeans \u2014 tagged look by @rrlsenior",
+          "category": "jacket",
+          "color": "olive",
+          "material": "unknown",
+          "likes": 200,
+          "url": "https://www.instagram.com/p/DhMDewvzPD4/",
+          "preview": "tagged-doublerl-DhMDewvzPD4.jpg",
+          "poster": "@rrlsenior",
+          "rank": 6
+        },
+        {
+          "brand": "3sixteen",
+          "item": "Plaid wool jacket, denim jeans and loafers fit check (also tagged Wythe New York) \u2014 tagged look by @amekajihead",
+          "category": "jacket",
+          "color": "plaid",
+          "material": "wool",
+          "likes": 182,
+          "url": "https://www.instagram.com/p/DhF3YVlnsZc/",
+          "preview": "tagged-3sixteen-DhF3YVlnsZc.jpg",
+          "poster": "@amekajihead",
+          "rank": 7
+        },
+        {
+          "brand": "Double RL / RRL",
+          "item": "RRL leather-yoke western ski jacket over cable-knit zip cardigan \u2014 tagged look by @rrlsenior",
+          "category": "jacket",
+          "color": "brown",
+          "material": "unknown",
+          "likes": 180,
+          "url": "https://www.instagram.com/p/DhK7CH1zXUP/",
+          "preview": "tagged-doublerl-DhK7CH1zXUP.jpg",
+          "poster": "@rrlsenior",
+          "rank": 8
+        },
+        {
+          "brand": "Buck Mason",
+          "item": "Five fall/winter work fits recap, multi-brand incl. Buck Mason \u2014 tagged look by @camwears",
+          "category": "outfit board",
+          "color": "unknown",
+          "material": "unknown",
+          "likes": 37,
+          "url": "https://www.instagram.com/reel/DhLZvbTRXda/",
+          "preview": "tagged-buckmason-DhLZvbTRXda.jpg",
+          "poster": "@camwears",
+          "rank": 9
+        },
+        {
+          "brand": "Double RL / RRL",
+          "item": "RRL salt-and-pepper corduroy peacoat, Black Watch tartan lining, product showcase \u2014 tagged look by @brainchildiess",
+          "category": "coat",
+          "color": "brown",
+          "material": "cotton",
+          "likes": 26,
+          "url": "https://www.instagram.com/p/DhLHyLMmOeD/",
+          "preview": "tagged-doublerl-DhLHyLMmOeD.jpg",
+          "poster": "@brainchildiess",
+          "rank": 10
+        }
+      ],
+      "total_likes": 7991
+    },
+    {
       "date": "2026-12-19",
       "posts": [
         {
@@ -16,6 +142,18 @@
           "rank": 1
         },
         {
+          "brand": "Merz b. Schwanen",
+          "item": "Merz b. Schwanen merino wool sweater under military-inspired coat with denim \u2014 tagged look by @theurbanhippieswe",
+          "category": "sweater",
+          "color": "burgundy",
+          "material": "wool",
+          "likes": 240,
+          "url": "https://www.instagram.com/p/DhIhNe7iK3D/",
+          "preview": "tagged-merzbschwanen-DhIhNe7iK3D.jpg",
+          "poster": "@theurbanhippieswe",
+          "rank": 2
+        },
+        {
           "brand": "Buck Mason",
           "item": "Brown herringbone tweed suit over burgundy crewneck sweater in a boutique \u2014 tagged look by @ryanisanisland",
           "category": "suit",
@@ -25,7 +163,7 @@
           "url": "https://www.instagram.com/reel/DhI8pVdTtDQ/",
           "preview": "tagged-buckmason-DhI8pVdTtDQ.jpg",
           "poster": "@ryanisanisland",
-          "rank": 2
+          "rank": 3
         },
         {
           "brand": "Iron Heart",
@@ -37,7 +175,7 @@
           "url": "https://www.instagram.com/p/DhIMiR1n2ux/",
           "preview": "tagged-ironheartdenim-DhIMiR1n2ux.jpg",
           "poster": "@j3companyid",
-          "rank": 3
+          "rank": 4
         },
         {
           "brand": "Iron Heart",
@@ -49,7 +187,7 @@
           "url": "https://www.instagram.com/reel/DhIeURitUXp/",
           "preview": "tagged-ironheartdenim-DhIeURitUXp.jpg",
           "poster": "@swissjeansfreak",
-          "rank": 4
+          "rank": 5
         },
         {
           "brand": "Iron Heart",
@@ -61,7 +199,7 @@
           "url": "https://www.instagram.com/p/DhII8BOmCxV/",
           "preview": "tagged-ironheartdenim-DhII8BOmCxV.jpg",
           "poster": "@kedai_secondhead",
-          "rank": 5
+          "rank": 6
         },
         {
           "brand": "Iron Heart",
@@ -73,7 +211,7 @@
           "url": "https://www.instagram.com/p/DhIPu5IE45V/",
           "preview": "tagged-ironheartdenim-DhIPu5IE45V.jpg",
           "poster": "@selectedcurations",
-          "rank": 6
+          "rank": 7
         },
         {
           "brand": "Fullcount",
@@ -85,7 +223,7 @@
           "url": "https://www.instagram.com/p/DhHssjsE_UT/",
           "preview": "tagged-fullcountofficial-DhHssjsE_UT.jpg",
           "poster": "@loomosaka",
-          "rank": 7
+          "rank": 8
         },
         {
           "brand": "Buck Mason",
@@ -97,7 +235,7 @@
           "url": "https://www.instagram.com/p/DhJjjd9GLvw/",
           "preview": "tagged-buckmason-DhJjjd9GLvw.jpg",
           "poster": "@forge_andfield",
-          "rank": 8
+          "rank": 9
         },
         {
           "brand": "Iron Heart",
@@ -109,10 +247,10 @@
           "url": "https://www.instagram.com/reel/DhHxcUFTFgQ/",
           "preview": "tagged-ironheartdenim-DhHxcUFTFgQ.jpg",
           "poster": "@aditya.sumardana",
-          "rank": 9
+          "rank": 10
         }
       ],
-      "total_likes": 941
+      "total_likes": 1181
     },
     {
       "date": "2026-12-18",
