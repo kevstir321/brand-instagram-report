@@ -1,6 +1,768 @@
 {
   "days": [
     {
+      "date": "2026-12-25",
+      "posts": [
+        {
+          "brand": "Iron Heart",
+          "item": "Tan jacket, dark jeans, cap and boots in woods \u2014 tagged look by @rugged.dan",
+          "category": "jacket",
+          "color": "tan",
+          "material": "unknown",
+          "likes": 12,
+          "url": "https://www.instagram.com/p/DhXI4sIIAul/",
+          "preview": "tagged-ironheartdenim-DhXI4sIIAul.jpg",
+          "poster": "@rugged.dan",
+          "rank": 1
+        },
+        {
+          "brand": "Buck Mason",
+          "item": "Angel-wings installation at night, jeans \u2014 tagged look by @_clean.octopus",
+          "category": "scene",
+          "color": "scene",
+          "material": "unknown",
+          "likes": 4,
+          "url": "https://www.instagram.com/p/DhW-3V7pNHB/",
+          "preview": "tagged-buckmason-DhW-3V7pNHB.jpg",
+          "poster": "@_clean.octopus",
+          "rank": 2
+        },
+        {
+          "brand": "Merz b. Schwanen",
+          "item": "Snowy mountain scene, no garment \u2014 tagged look by @daringboy_raj_302",
+          "category": "scene",
+          "color": "scene",
+          "material": "unknown",
+          "likes": 3,
+          "url": "https://www.instagram.com/p/DhXFnfcpSe6/",
+          "preview": "tagged-merzbschwanen-DhXFnfcpSe6.jpg",
+          "poster": "@daringboy_raj_302",
+          "rank": 3
+        },
+        {
+          "brand": "Double RL / RRL",
+          "item": "Tan tee, camo shorts, cap and black boots \u2014 tagged look by @licrui_",
+          "category": "t-shirt",
+          "color": "tan",
+          "material": "unknown",
+          "likes": 2,
+          "url": "https://www.instagram.com/p/DhXCwaWk5xh/",
+          "preview": "tagged-doublerl-DhXCwaWk5xh.jpg",
+          "poster": "@licrui_",
+          "rank": 4
+        },
+        {
+          "brand": "Drake's",
+          "item": "Brown long coat over green sweater and grey trousers \u2014 tagged look by @iwao_and_co",
+          "category": "coat",
+          "color": "brown",
+          "material": "unknown",
+          "likes": 1,
+          "url": "https://www.instagram.com/p/DhW_K_YGOKe/",
+          "preview": "tagged-drakesdiary-DhW_K_YGOKe.jpg",
+          "poster": "@iwao_and_co",
+          "rank": 5
+        },
+        {
+          "brand": "Fullcount",
+          "item": "Black jacket and dark jeans outdoors \u2014 tagged look by @thms.tsn",
+          "category": "jacket",
+          "color": "black",
+          "material": "unknown",
+          "likes": 0,
+          "url": "https://www.instagram.com/p/DhXHIaqkn_s/",
+          "preview": "tagged-fullcountofficial-DhXHIaqkn_s.jpg",
+          "poster": "@thms.tsn",
+          "rank": 6
+        },
+        {
+          "brand": "Buck Mason",
+          "item": "Dark shirt and tie with dark Buck Mason jeans \u2014 tagged look by @presenttensestyle",
+          "category": "shirt",
+          "color": "black",
+          "material": "unknown",
+          "likes": 0,
+          "url": "https://www.instagram.com/reel/DhY0N4UCm44/",
+          "preview": "tagged-buckmason-DhY0N4UCm44.jpg",
+          "poster": "@presenttensestyle",
+          "rank": 7
+        },
+        {
+          "brand": "Iron Heart",
+          "item": "Grey-blue N1 deck jacket over denim shirt, wide-brim hat \u2014 tagged look by @canuckfades",
+          "category": "jacket",
+          "color": "grey",
+          "material": "unknown",
+          "likes": 0,
+          "url": "https://www.instagram.com/p/DhY0ZvtEfco/",
+          "preview": "tagged-ironheartdenim-DhY0ZvtEfco.jpg",
+          "poster": "@canuckfades",
+          "rank": 8
+        },
+        {
+          "brand": "Iron Heart",
+          "item": "Indigo raw denim jeans, back pockets \u2014 tagged look by @strongdenim",
+          "category": "jeans",
+          "color": "indigo",
+          "material": "denim",
+          "likes": 0,
+          "url": "https://www.instagram.com/reel/DhZdpz-TfoS/",
+          "preview": "tagged-ironheartdenim-DhZdpz-TfoS.jpg",
+          "poster": "@strongdenim",
+          "rank": 9
+        }
+      ],
+      "total_likes": 22
+    },
+    {
+      "date": "2026-12-24",
+      "posts": [
+        {
+          "brand": "Iron Heart",
+          "item": "Flat-lay outfit board: olive jacket, jeans and boots \u2014 tagged look by @rugged.dan",
+          "category": "outfit board",
+          "color": "scene",
+          "material": "unknown",
+          "likes": 258,
+          "url": "https://www.instagram.com/p/DhUeYwujYx6/",
+          "preview": "tagged-ironheartdenim-DhUeYwujYx6.jpg",
+          "poster": "@rugged.dan",
+          "rank": 1
+        },
+        {
+          "brand": "Iron Heart",
+          "item": "Blue beanie and tan jacket close-up \u2014 tagged look by @workwear.brian",
+          "category": "jacket",
+          "color": "tan",
+          "material": "unknown",
+          "likes": 231,
+          "url": "https://www.instagram.com/p/DhUhSj6u0Df/",
+          "preview": "tagged-ironheartdenim-DhUhSj6u0Df.jpg",
+          "poster": "@workwear.brian",
+          "rank": 2
+        },
+        {
+          "brand": "Double RL / RRL",
+          "item": "Olive field jacket, beanie and dark jeans outdoors \u2014 tagged look by @yongkabu",
+          "category": "jacket",
+          "color": "olive",
+          "material": "unknown",
+          "likes": 183,
+          "url": "https://www.instagram.com/p/DhUdkpVmBRu/",
+          "preview": "tagged-doublerl-DhUdkpVmBRu.jpg",
+          "poster": "@yongkabu",
+          "rank": 3
+        },
+        {
+          "brand": "Buck Mason",
+          "item": "Navy coat over striped sweater and jeans \u2014 tagged look by @jayconsult",
+          "category": "coat",
+          "color": "navy",
+          "material": "unknown",
+          "likes": 159,
+          "url": "https://www.instagram.com/p/DhU8JDuN4d_/",
+          "preview": "tagged-buckmason-DhU8JDuN4d_.jpg",
+          "poster": "@jayconsult",
+          "rank": 4
+        },
+        {
+          "brand": "Fullcount",
+          "item": "Navy and brown puffer jacket with jeans \u2014 tagged look by @rlacksdnd",
+          "category": "jacket",
+          "color": "navy",
+          "material": "unknown",
+          "likes": 99,
+          "url": "https://www.instagram.com/p/DhU3-ynnytW/",
+          "preview": "tagged-fullcountofficial-DhU3-ynnytW.jpg",
+          "poster": "@rlacksdnd",
+          "rank": 5
+        },
+        {
+          "brand": "3sixteen",
+          "item": "Black long coat and scarf, Christmas outfits reel \u2014 tagged look by @jelly_killa",
+          "category": "coat",
+          "color": "black",
+          "material": "unknown",
+          "likes": 78,
+          "url": "https://www.instagram.com/p/DhUbRjKPUAl/",
+          "preview": "tagged-3sixteen-DhUbRjKPUAl.jpg",
+          "poster": "@jelly_killa",
+          "rank": 6
+        },
+        {
+          "brand": "Double RL / RRL",
+          "item": "Black jacket, cream tee and dark jeans indoors \u2014 tagged look by @chriscdanielss",
+          "category": "jacket",
+          "color": "black",
+          "material": "unknown",
+          "likes": 74,
+          "url": "https://www.instagram.com/p/DhUdDeruZpu/",
+          "preview": "tagged-doublerl-DhUdDeruZpu.jpg",
+          "poster": "@chriscdanielss",
+          "rank": 7
+        },
+        {
+          "brand": "Fullcount",
+          "item": "Group in brown tweed jackets, ties and caps \u2014 tagged look by @aaronhu722",
+          "category": "jacket",
+          "color": "brown",
+          "material": "tweed",
+          "likes": 73,
+          "url": "https://www.instagram.com/p/DhVFJP-I5Jx/",
+          "preview": "tagged-fullcountofficial-DhVFJP-I5Jx.jpg",
+          "poster": "@aaronhu722",
+          "rank": 8
+        },
+        {
+          "brand": "Fullcount",
+          "item": "Grey long coat over cream sweater, cap \u2014 tagged look by @mosick_j",
+          "category": "coat",
+          "color": "grey",
+          "material": "unknown",
+          "likes": 60,
+          "url": "https://www.instagram.com/p/DhU0-fJGD_X/",
+          "preview": "tagged-fullcountofficial-DhU0-fJGD_X.jpg",
+          "poster": "@mosick_j",
+          "rank": 9
+        },
+        {
+          "brand": "Drake's",
+          "item": "Black tuxedos with bow ties at event backdrop \u2014 tagged look by @kasjmier_en_vertier",
+          "category": "blazer",
+          "color": "black",
+          "material": "unknown",
+          "likes": 45,
+          "url": "https://www.instagram.com/p/DhUzcE9Rqy7/",
+          "preview": "tagged-drakesdiary-DhUzcE9Rqy7.jpg",
+          "poster": "@kasjmier_en_vertier",
+          "rank": 10
+        },
+        {
+          "brand": "Double RL / RRL",
+          "item": "No preview available \u2014 tagged look by @stylist_minimal_k",
+          "category": "scene",
+          "color": "scene",
+          "material": "unknown",
+          "likes": 13,
+          "url": "https://www.instagram.com/p/DhVHdyLH_Qt/",
+          "preview": "",
+          "poster": "@stylist_minimal_k",
+          "rank": 11
+        },
+        {
+          "brand": "Drake's",
+          "item": "Denim jacket and black trousers in store \u2014 tagged look by @jason214555",
+          "category": "denim jacket",
+          "color": "indigo",
+          "material": "denim",
+          "likes": 13,
+          "url": "https://www.instagram.com/p/DhVF8UvmP94/",
+          "preview": "tagged-drakesdiary-DhVF8UvmP94.jpg",
+          "poster": "@jason214555",
+          "rank": 12
+        },
+        {
+          "brand": "Double RL / RRL",
+          "item": "Brown plaid shirt, flat cap and grey trousers \u2014 tagged look by @rrlranger",
+          "category": "shirt",
+          "color": "plaid",
+          "material": "unknown",
+          "likes": 11,
+          "url": "https://www.instagram.com/p/DhUeS2tkYIe/",
+          "preview": "tagged-doublerl-DhUeS2tkYIe.jpg",
+          "poster": "@rrlranger",
+          "rank": 13
+        },
+        {
+          "brand": "Merz b. Schwanen",
+          "item": "Plaid jacket over green tee with cream trousers \u2014 tagged look by @archiejakarta",
+          "category": "jacket",
+          "color": "plaid",
+          "material": "unknown",
+          "likes": 8,
+          "url": "https://www.instagram.com/p/DhU6iqcOf7-/",
+          "preview": "tagged-merzbschwanen-DhU6iqcOf7-.jpg",
+          "poster": "@archiejakarta",
+          "rank": 14
+        },
+        {
+          "brand": "Iron Heart",
+          "item": "Tumbler with stickers, no garment \u2014 tagged look by @juandaariffin",
+          "category": "scene",
+          "color": "scene",
+          "material": "unknown",
+          "likes": 6,
+          "url": "https://www.instagram.com/p/DhUrD5Et_vE/",
+          "preview": "tagged-ironheartdenim-DhUrD5Et_vE.jpg",
+          "poster": "@juandaariffin",
+          "rank": 15
+        }
+      ],
+      "total_likes": 1311
+    },
+    {
+      "date": "2026-12-23",
+      "posts": [
+        {
+          "brand": "Iron Heart",
+          "item": "Denim shirt, black puffer vest and camo trousers \u2014 tagged look by @workwear.brian",
+          "category": "vest",
+          "color": "camo",
+          "material": "unknown",
+          "likes": 178,
+          "url": "https://www.instagram.com/p/DhR3ogFFzN8/",
+          "preview": "tagged-ironheartdenim-DhR3ogFFzN8.jpg",
+          "poster": "@workwear.brian",
+          "rank": 1
+        },
+        {
+          "brand": "Iron Heart",
+          "item": "Olive jacket and dark jeans by red house \u2014 tagged look by @m.moczi",
+          "category": "jacket",
+          "color": "olive",
+          "material": "unknown",
+          "likes": 156,
+          "url": "https://www.instagram.com/p/DhSKEqhAvhH/",
+          "preview": "tagged-ironheartdenim-DhSKEqhAvhH.jpg",
+          "poster": "@m.moczi",
+          "rank": 2
+        },
+        {
+          "brand": "Double RL / RRL",
+          "item": "Cowboy hat, denim western shirt and jeans with RRL guitar strap \u2014 tagged look by @glamarism0908",
+          "category": "denim jeans",
+          "color": "indigo",
+          "material": "denim",
+          "likes": 149,
+          "url": "https://www.instagram.com/p/DhST6CInbcA/",
+          "preview": "tagged-doublerl-DhST6CInbcA.jpg",
+          "poster": "@glamarism0908",
+          "rank": 3
+        },
+        {
+          "brand": "Fullcount",
+          "item": "Olive jacket, cap and dark jeans \u2014 tagged look by @avantage444",
+          "category": "jacket",
+          "color": "olive",
+          "material": "unknown",
+          "likes": 83,
+          "url": "https://www.instagram.com/p/DhR_GEBHxTC/",
+          "preview": "tagged-fullcountofficial-DhR_GEBHxTC.jpg",
+          "poster": "@avantage444",
+          "rank": 4
+        },
+        {
+          "brand": "Double RL / RRL",
+          "item": "Red sweater over collared shirt playing bass \u2014 tagged look by @jeong_sae_chi_",
+          "category": "sweater",
+          "color": "red",
+          "material": "knit",
+          "likes": 55,
+          "url": "https://www.instagram.com/p/DhSQTgHBN-C/",
+          "preview": "tagged-doublerl-DhSQTgHBN-C.jpg",
+          "poster": "@jeong_sae_chi_",
+          "rank": 5
+        },
+        {
+          "brand": "Fullcount",
+          "item": "Black jacket and light-wash jeans in cafe \u2014 tagged look by @sunzzyn",
+          "category": "denim jeans",
+          "color": "indigo",
+          "material": "denim",
+          "likes": 46,
+          "url": "https://www.instagram.com/p/DhSFH2ymM24/",
+          "preview": "tagged-fullcountofficial-DhSFH2ymM24.jpg",
+          "poster": "@sunzzyn",
+          "rank": 6
+        },
+        {
+          "brand": "Drake's",
+          "item": "Navy blazer with floral scarf \u2014 tagged look by @ng_daniel_",
+          "category": "blazer",
+          "color": "navy",
+          "material": "unknown",
+          "likes": 39,
+          "url": "https://www.instagram.com/p/DhR3t6hm6XT/",
+          "preview": "tagged-drakesdiary-DhR3t6hm6XT.jpg",
+          "poster": "@ng_daniel_",
+          "rank": 7
+        },
+        {
+          "brand": "Double RL / RRL",
+          "item": "Black-and-cream patterned bowls held over dark jeans \u2014 tagged look by @codex_l8l",
+          "category": "scene",
+          "color": "scene",
+          "material": "unknown",
+          "likes": 38,
+          "url": "https://www.instagram.com/p/DhR677wSSTU/",
+          "preview": "tagged-doublerl-DhR677wSSTU.jpg",
+          "poster": "@codex_l8l",
+          "rank": 8
+        },
+        {
+          "brand": "Merz b. Schwanen",
+          "item": "Light grey zip jacket over white tee \u2014 tagged look by @archiejakarta",
+          "category": "jacket",
+          "color": "grey",
+          "material": "unknown",
+          "likes": 25,
+          "url": "https://www.instagram.com/p/DhSDG4BI240/",
+          "preview": "tagged-merzbschwanen-DhSDG4BI240.jpg",
+          "poster": "@archiejakarta",
+          "rank": 9
+        },
+        {
+          "brand": "Double RL / RRL",
+          "item": "Brown plaid jacket, cap and tan trousers \u2014 tagged look by @ids_ato_shi",
+          "category": "jacket",
+          "color": "plaid",
+          "material": "unknown",
+          "likes": 24,
+          "url": "https://www.instagram.com/p/DhSUEEeD2_m/",
+          "preview": "tagged-doublerl-DhSUEEeD2_m.jpg",
+          "poster": "@ids_ato_shi",
+          "rank": 10
+        },
+        {
+          "brand": "Fullcount",
+          "item": "Top-down olive coat and trousers \u2014 tagged look by @lill__uzii",
+          "category": "coat",
+          "color": "olive",
+          "material": "unknown",
+          "likes": 19,
+          "url": "https://www.instagram.com/p/DhSIBSbFoUf/",
+          "preview": "tagged-fullcountofficial-DhSIBSbFoUf.jpg",
+          "poster": "@lill__uzii",
+          "rank": 11
+        },
+        {
+          "brand": "Drake's",
+          "item": "Store interior with Christmas tree and clothing racks \u2014 tagged look by @retrogutta",
+          "category": "scene",
+          "color": "scene",
+          "material": "unknown",
+          "likes": 18,
+          "url": "https://www.instagram.com/p/DhSH2mRntdk/",
+          "preview": "tagged-drakesdiary-DhSH2mRntdk.jpg",
+          "poster": "@retrogutta",
+          "rank": 12
+        },
+        {
+          "brand": "Iron Heart",
+          "item": "Dark denim jacket and jeans in snow \u2014 tagged look by @indigo.and.heritage",
+          "category": "denim jacket",
+          "color": "indigo",
+          "material": "denim",
+          "likes": 14,
+          "url": "https://www.instagram.com/p/DhSVmtzGzf8/",
+          "preview": "tagged-ironheartdenim-DhSVmtzGzf8.jpg",
+          "poster": "@indigo.and.heritage",
+          "rank": 13
+        },
+        {
+          "brand": "Fullcount",
+          "item": "Black zip top and black wide trousers, mirror selfie \u2014 tagged look by @derekeed",
+          "category": "trousers",
+          "color": "black",
+          "material": "unknown",
+          "likes": 11,
+          "url": "https://www.instagram.com/p/DhSUdh-NBA0/",
+          "preview": "tagged-fullcountofficial-DhSUdh-NBA0.jpg",
+          "poster": "@derekeed",
+          "rank": 14
+        },
+        {
+          "brand": "Drake's",
+          "item": "Navy cardigan and khaki trousers outdoors \u2014 tagged look by @trivictor_st",
+          "category": "sweater",
+          "color": "navy",
+          "material": "knit",
+          "likes": 7,
+          "url": "https://www.instagram.com/p/DhSJil8Bjv1/",
+          "preview": "tagged-drakesdiary-DhSJil8Bjv1.jpg",
+          "poster": "@trivictor_st",
+          "rank": 15
+        },
+        {
+          "brand": "Drake's",
+          "item": "Blue-grey puffer jacket over green sweater \u2014 tagged look by @modemanstore",
+          "category": "jacket",
+          "color": "blue",
+          "material": "unknown",
+          "likes": 4,
+          "url": "https://www.instagram.com/p/DhSangfEmIz/",
+          "preview": "tagged-drakesdiary-DhSangfEmIz.jpg",
+          "poster": "@modemanstore",
+          "rank": 16
+        },
+        {
+          "brand": "Buck Mason",
+          "item": "Cream Buck Mason baby tee with black wide-leg pants \u2014 tagged look by @moreisthemood",
+          "category": "t-shirt",
+          "color": "cream",
+          "material": "cotton",
+          "likes": 2,
+          "url": "https://www.instagram.com/reel/DhTWDnphbW0/",
+          "preview": "tagged-buckmason-DhTWDnphbW0.jpg",
+          "poster": "@moreisthemood",
+          "rank": 17
+        }
+      ],
+      "total_likes": 868
+    },
+    {
+      "date": "2026-12-22",
+      "posts": [
+        {
+          "brand": "Iron Heart",
+          "item": "Tan jacket over red plaid flannel, indigo jeans and red beanie \u2014 tagged look by @workwear.brian",
+          "category": "denim jeans",
+          "color": "indigo",
+          "material": "denim",
+          "likes": 263,
+          "url": "https://www.instagram.com/p/DhPStdvORKj/",
+          "preview": "tagged-ironheartdenim-DhPStdvORKj.jpg",
+          "poster": "@workwear.brian",
+          "rank": 1
+        },
+        {
+          "brand": "Fullcount",
+          "item": "Olive long coat with navy scarf and dark trousers \u2014 tagged look by @mosick_j",
+          "category": "coat",
+          "color": "olive",
+          "material": "unknown",
+          "likes": 55,
+          "url": "https://www.instagram.com/p/DhPjzf-mAg1/",
+          "preview": "tagged-fullcountofficial-DhPjzf-mAg1.jpg",
+          "poster": "@mosick_j",
+          "rank": 2
+        },
+        {
+          "brand": "Drake's",
+          "item": "Grey tweed overcoat, red shirt and cream trousers \u2014 tagged look by @bbump.kim",
+          "category": "coat",
+          "color": "grey",
+          "material": "tweed",
+          "likes": 45,
+          "url": "https://www.instagram.com/p/DhPcuNCEm2u/",
+          "preview": "tagged-drakesdiary-DhPcuNCEm2u.jpg",
+          "poster": "@bbump.kim",
+          "rank": 3
+        },
+        {
+          "brand": "3sixteen",
+          "item": "Black leather jacket with wide black trousers \u2014 tagged look by @iampedrosuazo",
+          "category": "jacket",
+          "color": "black",
+          "material": "leather",
+          "likes": 39,
+          "url": "https://www.instagram.com/p/DhPP9CDhOda/",
+          "preview": "tagged-3sixteen-DhPP9CDhOda.jpg",
+          "poster": "@iampedrosuazo",
+          "rank": 4
+        },
+        {
+          "brand": "Drake's",
+          "item": "Tan coat, pink shirt, patterned scarf and bow tie \u2014 tagged look by @bienluienapris",
+          "category": "accessory",
+          "color": "multi",
+          "material": "unknown",
+          "likes": 39,
+          "url": "https://www.instagram.com/p/DhPqeTSiir5/",
+          "preview": "tagged-drakesdiary-DhPqeTSiir5.jpg",
+          "poster": "@bienluienapris",
+          "rank": 5
+        },
+        {
+          "brand": "Double RL / RRL",
+          "item": "Brown leather jacket with tan trousers \u2014 tagged look by @shinorimon",
+          "category": "jacket",
+          "color": "brown",
+          "material": "leather",
+          "likes": 37,
+          "url": "https://www.instagram.com/p/DhPryZJk1uy/",
+          "preview": "tagged-doublerl-DhPryZJk1uy.jpg",
+          "poster": "@shinorimon",
+          "rank": 6
+        },
+        {
+          "brand": "Double RL / RRL",
+          "item": "Olive bomber jacket with olive trousers \u2014 tagged look by @road.yoon",
+          "category": "jacket",
+          "color": "olive",
+          "material": "unknown",
+          "likes": 24,
+          "url": "https://www.instagram.com/p/DhPg48_ny-B/",
+          "preview": "tagged-doublerl-DhPg48_ny-B.jpg",
+          "poster": "@road.yoon",
+          "rank": 7
+        },
+        {
+          "brand": "Drake's",
+          "item": "Photo collage / scene post \u2014 tagged look by @isaacmarleymorgan",
+          "category": "scene",
+          "color": "scene",
+          "material": "unknown",
+          "likes": 22,
+          "url": "https://www.instagram.com/p/DhPlnDTOz08/",
+          "preview": "tagged-drakesdiary-DhPlnDTOz08.jpg",
+          "poster": "@isaacmarleymorgan",
+          "rank": 8
+        },
+        {
+          "brand": "Drake's",
+          "item": "Brown jacket, scarf and indigo jeans \u2014 tagged look by @bbo9ni",
+          "category": "jacket",
+          "color": "brown",
+          "material": "unknown",
+          "likes": 13,
+          "url": "https://www.instagram.com/p/DhPrwMZkiH_/",
+          "preview": "tagged-drakesdiary-DhPrwMZkiH_.jpg",
+          "poster": "@bbo9ni",
+          "rank": 9
+        },
+        {
+          "brand": "Iron Heart",
+          "item": "Dark jacket, plaid scarf and indigo jeans \u2014 tagged look by @indigo_fade_journal",
+          "category": "denim jeans",
+          "color": "indigo",
+          "material": "denim",
+          "likes": 6,
+          "url": "https://www.instagram.com/p/DhPqEfIByGU/",
+          "preview": "tagged-ironheartdenim-DhPqEfIByGU.jpg",
+          "poster": "@indigo_fade_journal",
+          "rank": 10
+        },
+        {
+          "brand": "Fullcount",
+          "item": "Grey jacket with black jeans, store mirror selfie \u2014 tagged look by @hi891110",
+          "category": "denim jeans",
+          "color": "black",
+          "material": "denim",
+          "likes": 5,
+          "url": "https://www.instagram.com/p/DhPpteJkuYU/",
+          "preview": "tagged-fullcountofficial-DhPpteJkuYU.jpg",
+          "poster": "@hi891110",
+          "rank": 11
+        },
+        {
+          "brand": "Double RL / RRL",
+          "item": "Couple in winter jackets by a Christmas tree \u2014 tagged look by @reikayukida.0918",
+          "category": "scene",
+          "color": "scene",
+          "material": "unknown",
+          "likes": 4,
+          "url": "https://www.instagram.com/p/DhOjgMbj_Z3/",
+          "preview": "tagged-doublerl-DhOjgMbj_Z3.jpg",
+          "poster": "@reikayukida.0918",
+          "rank": 12
+        },
+        {
+          "brand": "Fullcount",
+          "item": "Black leather jacket on a hanger \u2014 tagged look by @fo_rpassion",
+          "category": "jacket",
+          "color": "black",
+          "material": "leather",
+          "likes": 3,
+          "url": "https://www.instagram.com/p/DhPo-0amNuG/",
+          "preview": "tagged-fullcountofficial-DhPo-0amNuG.jpg",
+          "poster": "@fo_rpassion",
+          "rank": 13
+        },
+        {
+          "brand": "Iron Heart",
+          "item": "Holding a green plaid ultra-heavy flannel, wearing indigo jeans \u2014 tagged look by @arboratordenimcompany",
+          "category": "shirt",
+          "color": "plaid",
+          "material": "flannel",
+          "likes": 1,
+          "url": "https://www.instagram.com/p/DhPth0ooeI2/",
+          "preview": "tagged-ironheartdenim-DhPth0ooeI2.jpg",
+          "poster": "@arboratordenimcompany",
+          "rank": 14
+        }
+      ],
+      "total_likes": 556
+    },
+    {
+      "date": "2026-12-21",
+      "posts": [
+        {
+          "brand": "Iron Heart",
+          "item": "Iron Heart 14oz selvedge 634 straight-cut jeans, indigo, cuffed to show selvedge \u2014 tagged look by @limbrodenim",
+          "category": "denim jeans",
+          "color": "indigo",
+          "material": "denim",
+          "likes": 380,
+          "url": "https://www.instagram.com/reel/DhM-kLRy8wJ/",
+          "preview": "tagged-ironheartdenim-DhM-kLRy8wJ.jpg",
+          "poster": "@limbrodenim",
+          "rank": 1
+        },
+        {
+          "brand": "Double RL / RRL",
+          "item": "2018 RRL Yukon jacquard workshirt, 2022 Chatham leather-yoke vest, 2019 Conrad wash slim jeans \u2014 tagged look by @rrlsenior",
+          "category": "workshirt",
+          "color": "red",
+          "material": "unknown",
+          "likes": 253,
+          "url": "https://www.instagram.com/p/DhOk3mXT4n7/",
+          "preview": "tagged-doublerl-DhOk3mXT4n7.jpg",
+          "poster": "@rrlsenior",
+          "rank": 2
+        },
+        {
+          "brand": "Buck Mason",
+          "item": "Amekaji outfit: dark Buck Mason sweater under mustard puffer vest with denim jacket and olive pants \u2014 tagged look by @jelly_killa",
+          "category": "sweater",
+          "color": "unknown",
+          "material": "unknown",
+          "likes": 195,
+          "url": "https://www.instagram.com/reel/DhO_AVchSav/",
+          "preview": "tagged-buckmason-DhO_AVchSav.jpg",
+          "poster": "@jelly_killa",
+          "rank": 3
+        },
+        {
+          "brand": "Iron Heart",
+          "item": "Iron Heart black denim jeans after 791 days of hard wear, heavy fades \u2014 tagged look by @denim_demon",
+          "category": "denim jeans",
+          "color": "black",
+          "material": "denim",
+          "likes": 139,
+          "url": "https://www.instagram.com/p/DhNfhzUCFJh/",
+          "preview": "tagged-ironheartdenim-DhNfhzUCFJh.jpg",
+          "poster": "@denim_demon",
+          "rank": 4
+        },
+        {
+          "brand": "Double RL / RRL",
+          "item": "Full RRL look: skull-graphic navy knit, corduroy peacoat, knit cap, cargo pants \u2014 tagged look by @ral_oji",
+          "category": "sweater",
+          "color": "navy",
+          "material": "knit",
+          "likes": 110,
+          "url": "https://www.instagram.com/p/DhNX4JlkeXo/",
+          "preview": "tagged-doublerl-DhNX4JlkeXo.jpg",
+          "poster": "@ral_oji",
+          "rank": 5
+        },
+        {
+          "brand": "Buck Mason",
+          "item": "Buck Mason white wide-leg jeans and blue denim button-down with sweater vest \u2014 tagged look by @carlenekowlessar",
+          "category": "denim jeans",
+          "color": "white",
+          "material": "denim",
+          "likes": 5,
+          "url": "https://www.instagram.com/reel/DhN_kTStqSL/",
+          "preview": "tagged-buckmason-DhN_kTStqSL.jpg",
+          "poster": "@carlenekowlessar",
+          "rank": 6
+        }
+      ],
+      "total_likes": 1082
+    },
+    {
       "date": "2026-12-20",
       "posts": [
         {
@@ -100,6 +862,30 @@
           "rank": 8
         },
         {
+          "brand": "Iron Heart",
+          "item": "Iron Heart 634S 21oz jeans, 9 months zero washes fade update \u2014 tagged look by @lexspendd",
+          "category": "denim jeans",
+          "color": "indigo",
+          "material": "denim",
+          "likes": 120,
+          "url": "https://www.instagram.com/reel/DhMZPShxbVY/",
+          "preview": "tagged-ironheartdenim-DhMZPShxbVY.jpg",
+          "poster": "@lexspendd",
+          "rank": 9
+        },
+        {
+          "brand": "Buck Mason",
+          "item": "Buck Mason store mirror-selfie denim looks and tee gift box, photo dump \u2014 tagged look by @mateotsmith",
+          "category": "outfit board",
+          "color": "unknown",
+          "material": "unknown",
+          "likes": 45,
+          "url": "https://www.instagram.com/p/DhMa9WwDVaG/",
+          "preview": "tagged-buckmason-DhMa9WwDVaG.jpg",
+          "poster": "@mateotsmith",
+          "rank": 10
+        },
+        {
           "brand": "Buck Mason",
           "item": "Five fall/winter work fits recap, multi-brand incl. Buck Mason \u2014 tagged look by @camwears",
           "category": "outfit board",
@@ -109,7 +895,7 @@
           "url": "https://www.instagram.com/reel/DhLZvbTRXda/",
           "preview": "tagged-buckmason-DhLZvbTRXda.jpg",
           "poster": "@camwears",
-          "rank": 9
+          "rank": 11
         },
         {
           "brand": "Double RL / RRL",
@@ -121,10 +907,10 @@
           "url": "https://www.instagram.com/p/DhLHyLMmOeD/",
           "preview": "tagged-doublerl-DhLHyLMmOeD.jpg",
           "poster": "@brainchildiess",
-          "rank": 10
+          "rank": 12
         }
       ],
-      "total_likes": 7991
+      "total_likes": 8156
     },
     {
       "date": "2026-12-19",
