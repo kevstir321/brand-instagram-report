@@ -183,8 +183,13 @@
       </form>
     </div>
     {% endfor %}
-    <section class="add-account">
-      <h3>Add an account</h3>
+    <section class="add-account is-collapsed" id="add-account">
+      <button type="button" class="add-account-toggle" id="add-account-toggle" aria-expanded="false" aria-controls="add-account-body">
+        <span class="add-account-plus" aria-hidden="true">+</span>
+        <span>Add an account</span>
+        <span class="add-account-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="add-account-body" id="add-account-body" hidden>
       <form class="add-form" method="post" action="{{ url_for('add_account') }}" autocomplete="off">
         <label class="field-search">Search Instagram
           <input id="ig-search" type="search" placeholder="Type a brand or @handle…" maxlength="40">
@@ -204,6 +209,7 @@
         {% endif %}
         <button type="submit">Add account</button>
       </form>
+      </div>
     </section>
 
     <footer class="span-12">

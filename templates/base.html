@@ -247,8 +247,13 @@
     .account form{margin-top:6px}
     .account .remove{padding:3px 10px;font-size:12px}
     .account input{padding:4px 10px;font-size:12px}
-    .add-account{padding:14px 16px}
-    .add-account h3{margin:0 0 10px}
+    .add-account{padding:10px 14px}
+    .add-account-toggle{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:0;padding:6px 2px;cursor:pointer;font:inherit;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);text-align:left}
+    .add-account-plus{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--rust);color:#fff8ec;font-size:20px;line-height:1;flex:0 0 28px}
+    .add-account-chevron{margin-left:auto;font-size:16px;transition:transform .2s ease}
+    .add-account:not(.is-collapsed) .add-account-chevron{transform:rotate(180deg)}
+    .add-account-body{padding-top:12px}
+    .add-account-body[hidden]{display:none!important}
     .add-form{gap:10px}
     .add-form .field-search{grid-column:span 12}
     .add-form input{padding:9px 12px;font-size:15px}
@@ -281,10 +286,9 @@
     .ig-select:hover{filter:brightness(1.08)}
     .ig-select:disabled{background:#e8dcc4;border-color:#d8c49a;color:#8a7358;cursor:default}
 
-    .deploy-pill{position:fixed;right:14px;bottom:14px;z-index:999;pointer-events:auto;display:inline-flex;align-items:center;gap:7px;border:1px solid #b98a4e;background:#3e2a18;color:#fff3df;border-radius:999px;padding:8px 14px;font:600 13px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(62,42,24,.35)}
+    .deploy-pill{position:fixed;right:14px;bottom:14px;z-index:999;pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid #b98a4e;background:#3e2a18;color:#fff3df;border-radius:50%;padding:0;cursor:pointer;box-shadow:0 6px 20px rgba(62,42,24,.35)}
     .deploy-pill:hover{background:#573d22}
-    .deploy-pill .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7fc97f}
-    .deploy-pill .rocket{width:20px;height:20px;flex:0 0 20px;fill:currentColor}
+    .deploy-pill .rocket{width:24px;height:24px;flex:0 0 24px;fill:currentColor}
     .deploy-panel[hidden]{display:none!important}
     .deploy-panel{position:fixed;right:14px;bottom:62px;z-index:999;pointer-events:auto;width:min(340px,calc(100vw - 28px));background:var(--panel,#fffaf0);color:var(--ink,#3e2a18);border:1px solid #d8bd93;border-radius:16px;box-shadow:0 18px 50px rgba(62,42,24,.35);padding:16px 18px;font:14px/1.5 system-ui,sans-serif}
     .deploy-panel h3{font-family:Georgia,serif;margin:0 0 8px;font-size:20px}
@@ -951,6 +955,8 @@
        before binding (previously getElementById returned null and clicks did nothing). */
     (function(){
       function initDeploy(){
+      var addToggle=document.getElementById("add-account-toggle"), addBody=document.getElementById("add-account-body"), addSection=document.getElementById("add-account");
+      if(addToggle&&addBody&&addSection&&!addToggle.dataset.bound){addToggle.dataset.bound="1";addToggle.addEventListener("click",function(){var open=addBody.hidden;addBody.hidden=!open;addSection.classList.toggle("is-collapsed",!open);addToggle.setAttribute("aria-expanded",open?"true":"false");if(open){var si=document.getElementById("ig-search");if(si)si.focus();}});}
       var pill=document.getElementById("deploy-pill"), panel=document.getElementById("deploy-panel");
       var facts=document.getElementById("deploy-facts"), note=document.getElementById("deploy-note");
       if(!pill||!panel||!facts||pill.dataset.bound) return; pill.dataset.bound="1";
@@ -999,7 +1005,7 @@
     })();
   </script>
 
-  <button class="deploy-pill" id="deploy-pill" type="button" title="Deployment info" aria-label="Deployment info" aria-haspopup="true" aria-expanded="false"><svg class="rocket" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2c4-1 7-1 8 0 1 1 1 4 0 8l-6 6-8-8zM7 9l-5 2v5l6 1zm8 8-1 7-5-3-1-5zM6 18l-4 4 2 2 4-4z"/></svg>Deploy<span class="dot"></span></button>
+  <button class="deploy-pill" id="deploy-pill" type="button" title="Deploy" aria-label="Deploy" aria-haspopup="true" aria-expanded="false"><svg class="rocket" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2c4-1 7-1 8 0 1 1 1 4 0 8l-6 6-8-8zM7 9l-5 2v5l6 1zm8 8-1 7-5-3-1-5zM6 18l-4 4 2 2 4-4z"/></svg></button>
   <div class="deploy-panel" id="deploy-panel" hidden role="dialog" aria-label="Deployment info">
     <h3>Deployment</h3>
     <dl id="deploy-facts"><dt>Status</dt><dd>Loading…</dd></dl>
