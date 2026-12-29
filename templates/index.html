@@ -2,8 +2,20 @@
 {% block title %}Tagged Daily Winners — Brand Instagram Report{% endblock %}
 {% block content %}
 
-    <header class="span-12">
-      <p class="eyebrow">Instagram Daily Report · Data Analytics · <a href="/archive">Archive →</a> · <a href="/review">Review garments →</a></p>
+    <header class="span-12" id="winners">
+      <nav class="top-nav" aria-label="Report sections">
+        <a class="top-nav-brand" href="#winners">Instagram Daily Report</a>
+        <button type="button" class="top-nav-toggle" id="top-nav-toggle" aria-expanded="false" aria-controls="top-nav-links" aria-label="Open menu"><span aria-hidden="true">☰</span> Menu</button>
+        <div class="top-nav-links" id="top-nav-links">
+          <a href="#winners" id="nav-winners-link">Daily winners</a>
+          <a href="#data-analytics">Data analytics</a>
+          <a href="#whats-trending">What&rsquo;s trending</a>
+          <a href="#trending-suggestions">Pieces people keep wearing</a>
+          <a href="#tracked-accounts">Tracked accounts</a>
+          <a href="/archive">Archive</a>
+          <a class="top-nav-cta" href="/review">Review garments</a>
+        </div>
+      </nav>
       <h1 id="winners-h1">Tagged Daily Winners</h1>
       <p class="lede">People wearing the brands, ranked by likes — by day, or top post per brand.</p>
       <div class="date-hero">
@@ -65,7 +77,7 @@
     <script id="posts-data" type="application/json">{{ garments | selectattr('tagged') | list | tojson }}</script>
     <script id="all-posts-data" type="application/json">{{ garments | tojson }}</script>
 
-    <div class="span-12">
+    <div class="span-12 nav-anchor" id="data-analytics">
       <h2 class="section-title">Data analytics</h2>
       <p class="section-sub">Tagged posts across all {{ analytics.summary | length }} tracked brands — {{ analytics.total_tagged_posts }} posts collected. Small samples (under ~5 posts) are early signal.</p>
     </div>
@@ -99,11 +111,11 @@
     </div>
 
 
-    <div class="span-12">
+    <div class="span-12 nav-anchor" id="whats-trending">
       <h2 class="section-title">What's trending</h2>
       <p class="section-sub">Garments identified in each post — category, color, and material — tracked over the rolling 30 days, so you can see whether it's blue jeans, red wool sweaters, or brown leather that's moving.</p>
     </div>
-    <section class="span-12 collapsible suggest-wrap" id="trending-suggestions" aria-label="Trending piece suggestions">
+    <section class="span-12 collapsible suggest-wrap nav-anchor" id="trending-suggestions" aria-label="Trending piece suggestions">
       <button type="button" class="collapse-toggle suggest-head" aria-expanded="true">
         <span>✨ Pieces people keep wearing <span class="suggest-sub">— top specific pieces, last 30 days</span></span>
         <span class="chev" aria-hidden="true">▾</span>
@@ -210,7 +222,7 @@
       <button class="chip" id="garment-next">Next ›</button>
     </div>
 
-    <div class="span-12">
+    <div class="span-12 nav-anchor" id="tracked-accounts">
       <h2 class="section-title">Tracked accounts</h2>
       <p class="section-sub">Add a brand and it joins the daily collection, ranking, and analytics from the next report.</p>
     </div>
