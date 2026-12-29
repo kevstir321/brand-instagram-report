@@ -128,6 +128,22 @@ def index():
     )
 
 
+@app.route("/review")
+def review():
+    """Confirm/deny garment identification, one post at a time.
+
+    Decisions live in the browser (localStorage) and are exported as
+    JSON for Muse to apply permanently — Render's filesystem is
+    ephemeral and the app holds no GitHub token, so nothing is
+    written server-side here.
+    """
+    garments = load_json("garments.json", {})
+    return render_template(
+        "review.html",
+        entries=garments.get("entries", []),
+        taxonomy=garments.get("taxonomy", {}),
+    )
+
 @app.route("/accounts", methods=["POST"])
 def add_account():
     if not admin_ok():
