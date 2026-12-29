@@ -10,7 +10,9 @@
       "material": "wool",
       "url": "https://www.instagram.com/p/DfsHDepkTzI/",
       "preview": "post-DfsHDepkTzI.jpg",
-      "parent_category": "jacket"
+      "parent_category": "jacket",
+      "caption": "Quilted wool plaid overshirt\n.\n#DoubleRL #RRL",
+      "product": "Quilted wool plaid overshirt"
     },
     {
       "brand": "Buck Mason",
@@ -22,7 +24,8 @@
       "material": "tweed",
       "url": "https://www.instagram.com/p/Dfu9o2An8IS/",
       "preview": "post-Dfu9o2An8IS.jpg",
-      "parent_category": "coat"
+      "parent_category": "coat",
+      "caption": "1\nChukker Club Polo Coat\nTweed Graduate Jacket\nBig Oxford\nWool Gabardine Hollywood Double Pleated Trouser\n\n2\nDonegal Tweed Balmacaan\nWoolen Cashmere Carry-On Jacket\nCalifornia Cashmere Polo\nWoolen Cashmere Carry-On Pleated Trouser\n\n3\nPacific Twill Flannel Bd Shirt\nJapanese Selvedge Full Saddle Jean\n\n4\nFox Tweed Hollywood Jacket\nCalifornia Cashmere Turtleneck\n\n5\nShaggy Alpaca Saddle Crew\nSlingshot Rib L/S Tee\nJapanese Sateen Cargo Pant\n\n6\nWoolen Cashmere Carry-On Jacket\nCalifornia Cashmere Polo\nWoolen Cashmere Carry-On Pleated Trouser\n\n7\nSlingshot Rib L/S Tee\nJapanese Sateen Cargo Pant\n\n8\nDonegal Tweed Balmacaan\nCalifornia Cashmere Polo\n\n9\nNorth Coast Camp Shirt\nSlingshot Rib L/S Tee\nPaperback Twill Full Saddle Chino\n\n10\nGabardine Deluxe Western Shirt\nWool Gabardine Hollywood Double Pleated Trouser"
     },
     {
       "brand": "RRL",
@@ -34,7 +37,9 @@
       "material": "wool",
       "url": "https://www.instagram.com/p/DfuiH2Qkepd/",
       "preview": "post-DfuiH2Qkepd.jpg",
-      "parent_category": "jacket"
+      "parent_category": "jacket",
+      "caption": "Plaid lined western ski jacket\n.\nIn stores now\n.\n#DoubleRL #RRL",
+      "product": "Plaid lined western ski jacket"
     },
     {
       "date": "2026-11-17",
@@ -132,14 +137,16 @@
           "likes": 0
         }
       ],
-      "parent_category": "knitwear"
+      "parent_category": "knitwear",
+      "caption": "Hi everybody, I hope you\u2019re well. I\u2019m indoors today\u2014the snow and rain have finally defeated me! \ud83c\udf28\ufe0f\n\nKeeping things casual, starting with the Bristol cardigan by @peregrineuk in this lovely Mowool. The colour is called Marine\u2014a super blue that works beautifully with the pale blue chambray button-down shirt by @buckmason . Underneath, I\u2019ve added a white T-shirt, again by Peregrine.\n\nI\u2019m back to my brown cord trousers by @uskees.co , paired with brown suede shoes by @sandersshoes \u2014you might have spotted the boot version in yesterday\u2019s post.\n\nFinished off with a lovely leather belt by @longevityclothing and blue glasses by @izipizi \n\nI hope you like the look. Any questions, let me know. See you later!\n\n#ootd #fitcheck #over50 #ootdfashion #menswear",
+      "product": "Bristol cardigan"
     },
     {
       "date": "2026-11-17",
       "brand": "3sixteen",
       "poster": "@overdressed_school_run",
       "item": "Flat-lay outfit \u2014 tagged look by @overdressed_school_run",
-      "category": "outfit board",
+      "category": "overcoat",
       "color": "tan",
       "material": "unknown",
       "likes": 306,
@@ -250,7 +257,8 @@
           "likes": 1
         }
       ],
-      "parent_category": "outfit board"
+      "parent_category": "coat",
+      "caption": "I\u2019d like to thank all the school-gate mums expertly dropping their kids off without so much as slowing the car down, so they\u2019re not late for Pilates, for inspiring this fit. Top work, girls.\n\nHat @cafe___mountain \nT shirt @3sixteen \nCoat @frizmworks_official \nJoggers @outstanding_company \nSocks @anonymousismshop \nFootwear @newbalance"
     },
     {
       "brand": "RRL",
@@ -262,7 +270,8 @@
       "material": "denim",
       "url": "https://www.instagram.com/p/Df4t2G2kQTI/",
       "preview": "post-Df4t2G2kQTI.jpg",
-      "parent_category": "jeans"
+      "parent_category": "jeans",
+      "caption": "Limited edition blanket lined denim\n.\n#DoubleRL #RRL"
     },
     {
       "date": "2026-11-18",
@@ -375,7 +384,8 @@
           "likes": 0
         }
       ],
-      "parent_category": "t-shirt"
+      "parent_category": "t-shirt",
+      "caption": "Slow living"
     },
     {
       "date": "2026-11-18",
@@ -413,7 +423,8 @@
           "likes": 0
         }
       ],
-      "parent_category": "jacket"
+      "parent_category": "jacket",
+      "caption": "Tokyo 2days\uff5e\n#ootd #tokyo #vintage #fyp"
     },
     {
       "date": "2026-11-18",
@@ -531,7 +542,12 @@
           "likes": 0
         }
       ],
-      "parent_category": "jacket"
+      "parent_category": "jacket",
+      "caption": "All the layers with a Wabash in the middle! \n\nSkully pea coat @bzenclothingbrand @clobbercalm.duzdenim \nDenim jacket @3sixteen \nWabash shirt @uesdenimjapan \n33oz Denim @sosobrothers \nBackpack @stubbleandco",
+      "music": {
+        "title": "Super Soca (Instrumental)",
+        "artist": "Makana"
+      }
     },
     {
       "brand": "Buck Mason",
@@ -543,19 +559,23 @@
       "material": "leather",
       "url": "https://www.instagram.com/p/Df7m3vFtW3q/",
       "preview": "post-Df7m3vFtW3q.jpg",
-      "parent_category": "jacket"
+      "parent_category": "jacket",
+      "caption": "Buck Mason x Y\u20192 \n\nMade in Osaka, Japan",
+      "product": "Wool western sweater jacket"
     },
     {
       "brand": "RRL",
-      "category": "sweater",
-      "color": "geometric",
+      "category": "western jacket",
+      "color": "black and white geometric",
       "date": "2026-11-19",
       "item": "Western sweater jacket",
       "likes": 1500,
-      "material": "knit",
+      "material": "wool",
       "url": "https://www.instagram.com/p/Df7mlQWEQgi/",
       "preview": "post-Df7mlQWEQgi.jpg",
-      "parent_category": "knitwear"
+      "parent_category": "jacket",
+      "caption": "Wool western sweater jacket\n.\nIn stores now\n.\n#DoubleRL #RRL",
+      "product": "Wool western sweater jacket"
     },
     {
       "date": "2026-11-19",
@@ -673,7 +693,8 @@
           "likes": 1
         }
       ],
-      "parent_category": "scene"
+      "parent_category": "scene",
+      "caption": "Part 2 of 5 Grocery shopping with my service dog, unedited. \nIf you\u2019re in the comments and bothered by the fact that my dog is off leash, just remember this doesn\u2019t affect you and if he is off leash there\u2019s a reason for it. Thank you!"
     },
     {
       "date": "2026-11-19",
@@ -736,7 +757,8 @@
           "likes": 0
         }
       ],
-      "parent_category": "jacket"
+      "parent_category": "jacket",
+      "caption": "banyune padang\ud83c\udf0a.\n\n#suga #BTS #\ubc29\ud0c4\uc18c\ub144\ub2e8 #bangtanoutfit #btsfashion"
     },
     {
       "brand": "RRL",
@@ -748,7 +770,9 @@
       "material": "down",
       "url": "https://www.instagram.com/p/Df-GwmqESbt/",
       "preview": "post-Df-GwmqESbt.jpg",
-      "parent_category": "jacket"
+      "parent_category": "jacket",
+      "caption": "Western ski jacket\n.\nIn stores now\n.\n#DoubleRL #RRL",
+      "product": "Western ski jacket"
     },
     {
       "date": "2026-11-20",
@@ -866,7 +890,8 @@
           "likes": 0
         }
       ],
-      "parent_category": "scene"
+      "parent_category": "scene",
+      "caption": "Part 3 of 5 Grocery Shopping with my service dog unedited. These comments are getting wild\u2026 people need to learn how to control their emotions online"
     },
     {
       "date": "2026-11-20",
@@ -979,14 +1004,15 @@
           "likes": 0
         }
       ],
-      "parent_category": "coat"
+      "parent_category": "coat",
+      "caption": "Due passi all\u2019aperto in uno dei momenti \u201cno\u201d che pi\u00f9 \u201cno\u201d non si pu\u00f2. \ud83e\udd1e\ud83c\udffb\ud83c\udf40\n.\n.\n.\n.\n.\n#blackwatch #longcoat #llbean #menswear #vintageclothes"
     },
     {
       "date": "2026-11-20",
       "brand": "3sixteen",
       "poster": "@mat_buckets",
       "item": "Olive jacket mirror selfie \u2014 tagged look by @mat_buckets",
-      "category": "jacket",
+      "category": "bomber jacket",
       "color": "olive",
       "material": "unknown",
       "likes": 182,
@@ -1097,7 +1123,8 @@
           "likes": 0
         }
       ],
-      "parent_category": "jacket"
+      "parent_category": "jacket",
+      "caption": "Few bits from the last week. Can\u2019t believe how fast Stella is growing, she\u2019s no little hairy potato no more. Think we\u2019re venturing into the early teenage stage now, wish us luck\n\nAny dog accessory brands we should know? Would love some nice design bits for her\n\nOutfit details\n@toast knit + jeans \n@veilance jacket \n@tarvasfootwear + @foretstudio shoes \n@drakesdiary cap \n\nAll change in our lounge, I\u2019ll catch you up to speed when my hips aren\u2019t hurting @pedestal @utilitydesignstore\n\n@anthnyylee came up to help with a project\n\nSassy lass is all set\n\nLove our @andtradition Rotate tables (pr item ad)\n\nNever seen a Blackpool sunset like it\n\nFinally got last Xmas\u2019 @3sixteen running jacket from laddy @willhalbert (pr item ad) thanks @andrew3sixteen\n\nThere\u2019s a vision there but it wasn\u2019t Severance"
     },
     {
       "brand": "RRL",
@@ -1109,14 +1136,16 @@
       "material": "wool",
       "url": "https://www.instagram.com/p/DgAsMLVkXcZ/",
       "preview": "post-DgAsMLVkXcZ.jpg",
-      "parent_category": "vest"
+      "parent_category": "vest",
+      "caption": "Reversible double-knit jacquard vest\n.\nIn stores now\n.\n#DoubleRL #RRL",
+      "product": "Reversible double-knit jacquard vest"
     },
     {
       "date": "2026-11-21",
       "brand": "Double RL / RRL",
       "poster": "@rlacksdnd",
       "item": "Dark jacket, beige trousers \u2014 tagged look by @rlacksdnd",
-      "category": "jacket",
+      "category": "chore coat",
       "color": "black",
       "material": "unknown",
       "likes": 119,
@@ -1162,14 +1191,15 @@
           "likes": 0
         }
       ],
-      "parent_category": "jacket"
+      "parent_category": "jacket",
+      "caption": "2026.11.21\n\njacket : #bastong\ntop : #eskcashmere \nbottom : #buzzricksons \nboots : #astorflex \nbag : #doublerl \nwatch : #omegawatch"
     },
     {
       "date": "2026-11-21",
       "brand": "3sixteen",
       "poster": "@selvedge.soc",
       "item": "Plaid shirt, back view \u2014 tagged look by @selvedge.soc",
-      "category": "shirt",
+      "category": "work shirt",
       "color": "plaid",
       "material": "unknown",
       "likes": 26,
@@ -1210,7 +1240,8 @@
           "likes": 0
         }
       ],
-      "parent_category": "shirt"
+      "parent_category": "shirt",
+      "caption": "Come set up shop with us \ud83d\udc56 \n\nThursday - Sunday every week. \n\nSee you soon! \ud83e\udee1 \n\n#SelvedgeSoc #SelvedgeDenim"
     },
     {
       "brand": "RRL",
@@ -1222,7 +1253,9 @@
       "material": "wool",
       "url": "https://www.instagram.com/p/DgDL503ERae/",
       "preview": "post-DgDL503ERae.jpg",
-      "parent_category": "jacket"
+      "parent_category": "jacket",
+      "caption": "Blanket lined western ski parka\n.\nNow available\n.\n#DoubleRL #RRL",
+      "product": "Blanket lined western ski parka"
     },
     {
       "date": "2026-11-22",
@@ -1340,7 +1373,8 @@
           "likes": 1
         }
       ],
-      "parent_category": "jacket"
+      "parent_category": "jacket",
+      "caption": "Morning everybody, I hope you\u2019re having a great Sunday. It\u2019s absolutely freezing here, so I\u2019ve brought out my @pedro_gomez_madrid down jacket. They\u2019re a heritage mountaineering & outdoor brand based in Madrid and they\u2019ve been handcrafting their designs in Spain since 1959. They have a lovely shop there too.\n\nI love the olive colour with the contrast lining. It\u2019s super warm, the hood comes off and you can zip the sleeves off to wear it as a gilet.\n\nUnderneath I\u2019ve gone with a real favourite of mine, the Bristol Crew by @peregrineuk , in a lovely soft Mowool. It goes beautifully with the pale blue chambray Oxford button-down by @buckmason . I\u2019ve popped the collar up for a bit of extra warmth today.\n\nI\u2019m back in the @americanvintage_officiel @americanvintage_men Nafow brushed jeans. I really like the relaxed fit with the @redwingheritage @redwing Moc Toe boots, and the Oro Legacy leather works nicely with the olive jacket. I\u2019ve finished off with a navy cashmere beanie by @robertmackieofscotland \n\nHope you like the look. Any questions, let me know. See you later!\n\n#ootd #fitcheck #over50 #outerwear #menswear"
     },
     {
       "date": "2026-11-22",
@@ -1433,7 +1467,8 @@
           "likes": 0
         }
       ],
-      "parent_category": "jacket"
+      "parent_category": "jacket",
+      "caption": "\uc544 \uc9c4\uc9dc \uadf8\ub9cc\ud574\ub77c. \ub098 \uac00\uc744\uc637 \uc138\ubc88 \uc785\uc5c8\ub2e4 \uc81c\ubc1c\ud83c\udf41"
     },
     {
       "date": "2026-11-23",
@@ -1551,15 +1586,16 @@
           "likes": 0
         }
       ],
-      "parent_category": "scene"
+      "parent_category": "scene",
+      "caption": "Part 5 of 5 grocery shopping with my service dog, unedited.\nA reminder for all service dog teams, all that matters is how you work with your dog. So long as you\u2019re respectful to others, it doesn\u2019t matter what it looks like or whether or not others like it. Your dog is there to help you, and you\u2019re there to help your dog."
     },
     {
       "date": "2026-11-23",
       "brand": "Double RL / RRL",
       "poster": "@daily_13ear",
       "item": "Red plaid shirt \u2014 tagged look by @daily_13ear",
-      "category": "shirt",
-      "color": "red",
+      "category": "work shirt",
+      "color": "red plaid",
       "material": "unknown",
       "likes": 73,
       "comments": 18,
@@ -1669,7 +1705,8 @@
           "likes": 0
         }
       ],
-      "parent_category": "shirt"
+      "parent_category": "shirt",
+      "caption": "#\uc77c\uc0c1 \n\n\uc548\ub155\ud558\uc138\uc694!! \ub370\uc77c\ub9ac\ubca0\uc5b4\uc785\ub2c8\ub2e4 :)\n\n\ube44\uac00 \ucd94\uc801\ucd94\uc801 \uc624\ub294 \uc624\ub298\uac19\uc740 \ub0a0\uc744\n\uc800\ub294 \uae30\ub2e4\ub824\uc654\ub294\ub370\uc694!! \uadf8  \uc774\uc720\ub294\n\uc120\ubb3c\ubc1b\uc740 \uc6b0\uc0b0\uc744 \uac1c\uc2dc\ud560 \uc218 \uc788\ub2e4\ub294\n\uac83\uc774\ub78d\ub2c8\ub2e4!\u2602\ufe0f\u2602\ufe0f\u2602\ufe0f\u2602\ufe0f\u2602\ufe0f\u2602\ufe0f\n\n\ubb3c\ub860 \ucd9c\uadfc\ud560\ub54c\ub294 \ube44\uac00 \uc640\uc11c \uc0ac\uc6a9\uc740\n\ubabb\ud588\uc9c0\ub9cc \uace7 \ud1f4\uadfc\uc744 \uae30\ub2e4\ub9ac\uace0 \uc788\ub294\n\uc774 \uc2dc\uc810\uc5d0\ub294 \ube44\uac00 \uc8fc\ub975\uc8fc\ub975 \ub0b4\ub9ac\ub2c8\n\uac1c\uc2dc\uac00 \uac00\ub2a5\ud560 \uac83\uc774\uc9c0\uc694!!! \ud83d\udd25\ud83d\udd25\n\n\ucf54\ub514\ub294 \ub808\ub4dc \uceec\ub7ec \ub9de\ucdb0\uc11c \uc6b8\ub9ac\uce58\ub97c\n\uc785\uc5b4\uc92c\uc2b5\ub2c8\ub2e4!! \uc774\uc81c\ub294 \ubaa9\uc774  \ucc28\uba74\n\ub108\ubb34 \ucd94\uc6cc\uc11c \uc2a4\uce74\ud504\ub3c4  \ub458\ub7ec\uc92c\ub294\ub370\n\uceec\ub7ec \uc870\ud569\uc774\ub098  \ub808\uc774\uc5b4\ub4dc\uac00 \ub9c8\uc74c\uc5d0\n\uaf64\ub098 \ub4e4\uc5b4\ubc84\ub9bd\ub2c8\ub2e4!\ud83d\udc4d\ud83d\udc4d\ud83d\udc4d\ud83d\udc4d\n\n\uc624\ub298\uc740 \uc120\ubb3c\ubc1b\uc740 \uc544\uc774\ud15c\uc744 \ub450 \uac1c\ub098\n\ud558\uace0 \ub098\uc654\ub294\ub370 \uc790\uc138\ud55c \uac74 \uc2a4\ud1a0\ub9ac\uc5d0\n\uc62c\ub824 \ub193\uc744\uaed8\uc694!!\ud83d\ude06\ud83d\ude06\ud83d\ude06\ud83d\ude06\ud83d\ude06\n\n#\ub370\uc77c\ub9ac\ub8e9 #ootd #\ub0a8\uc790\ucf54\ub514 #\uc544\uba54\uce74\uc9c0"
     },
     {
       "date": "2026-11-23",
@@ -1787,7 +1824,12 @@
           "likes": 2
         }
       ],
-      "parent_category": "jacket"
+      "parent_category": "jacket",
+      "caption": "Wear nice things, even when you don\u2019t have nice things to do. All the world\u2019s a stage or a catwalk or whatever.",
+      "music": {
+        "title": "Walk This Way (feat. Steven Tyler & Joe Perry)",
+        "artist": "Run-D.M.C."
+      }
     },
     {
       "brand": "Buck Mason",
@@ -1799,7 +1841,8 @@
       "material": "down",
       "url": "https://www.instagram.com/p/DgIc0JWGO4V/",
       "preview": "post-DgIc0JWGO4V.jpg",
-      "parent_category": "jacket"
+      "parent_category": "jacket",
+      "caption": "Buck Mason x Sierra Designs"
     },
     {
       "date": "2026-11-24",
@@ -1917,7 +1960,8 @@
           "likes": 1
         }
       ],
-      "parent_category": "knitwear"
+      "parent_category": "knitwear",
+      "caption": "Morning everybody, hope you\u2019re well. I\u2019m keeping it casual today with one of my favourite coats, this reversible raglan overcoat. I\u2019ve gone with the houndstooth side today. I love the mix of browns, oranges and greens.\n\nUnderneath, I\u2019ve layered the Hudson Aran by @peregrineuk over a denim Oxford button-down by @isto.pt , made in Portugal. The Hudson is a lovely cable knit in 100% British wool, and the Apple green picks up the green in the coat.\n\nI\u2019m back in my @buckmason Full-Saddle jeans, a relaxed cut in Japanese selvedge denim, and I\u2019ve finished the look with my @redwingheritage Moc Toe boots.\n\nNice and easy for today. Hope you like the look. Any questions, let me know. See you later!\n\n#ootd #fitcheck #over50 #ootdfashion #menswear"
     },
     {
       "date": "2026-11-24",
@@ -2035,7 +2079,8 @@
           "likes": 0
         }
       ],
-      "parent_category": "jacket"
+      "parent_category": "jacket",
+      "caption": "\ubc14\ubc84 \uc790\ucf13 , \uc5b4\ub5a4 \ubaa8\ub378\uc744 \uac00\uc7a5 \uc88b\uc544\ud558\uc2dc\ub098\uc694?"
     },
     {
       "date": "2026-11-24",
@@ -2058,14 +2103,15 @@
           "likes": 0
         }
       ],
-      "parent_category": "jeans"
+      "parent_category": "jeans",
+      "caption": "Haven\u2019t worn these relaxed straights for a while, as I\u2019ve been really enjoying styling and experimenting with my light and acid washed vintage Levi\u2019s lately. But if/when I do get back into relaxed fits, these will be the ones I reach for. Still quite dark, with just the slightest amount of fades starting to peek through, but I have a feeling these are at the cusp of some beautiful fading once added back into the rotation.\n\u2014\n@wildfrontiergoods belt\n@3sixteen RS-100x (33) via @blueowlworkshop \n@brianthebootmaker engineer boots (2307 last)\n@seikowatchofficial vintage 1956 Seiko Marvel J13000 17J\n@speidel1904 vintage 1970s twist-o-flex band\n\u2014\n#selvedge #selvedgedenim #rawdenim #westernwear westernstyle cowboy engineerboots vintagestyle ruggedstyle #ruggedworkwear ruggedmen ruggedwear japanesedenim \u30a8\u30f3\u30b7\u3099\u30cb\u30a2\u30d5\u3099\u30fc\u30c4 \u30af\u30ed\u30e0\u30a8\u30af\u30bb\u30eb gentlemanstyle vintageworkwear vintagedenim heritagestyle menswear"
     },
     {
       "date": "2026-11-25",
       "brand": "Buck Mason",
       "poster": "@_dansmith_",
       "item": "Dark jacket and cap \u2014 tagged look by @_dansmith_",
-      "category": "jacket",
+      "category": "work jacket",
       "color": "brown",
       "material": "unknown",
       "likes": 150,
@@ -2459,7 +2505,7 @@
       "brand": "Double RL / RRL",
       "poster": "@exhaustion_exhaustion",
       "item": "Brown coat, leather tote \u2014 tagged look by @exhaustion_exhaustion",
-      "category": "coat",
+      "category": "peacoat",
       "color": "brown",
       "material": "unknown",
       "likes": 100,
@@ -2577,7 +2623,7 @@
       "brand": "Buck Mason",
       "poster": "@ilustre_man_",
       "item": "Long olive coat \u2014 tagged look by @ilustre_man_",
-      "category": "coat",
+      "category": "overcoat",
       "color": "olive",
       "material": "unknown",
       "likes": 123,
@@ -2625,8 +2671,8 @@
       "brand": "Double RL / RRL",
       "poster": "@worn.to.death",
       "item": "Flat-lay green shirt outfit \u2014 tagged look by @worn.to.death",
-      "category": "outfit board",
-      "color": "scene",
+      "category": "western shirt",
+      "color": "olive",
       "material": "unknown",
       "likes": 131,
       "comments": 3,
@@ -2706,14 +2752,14 @@
           "likes": 0
         }
       ],
-      "parent_category": "outfit board"
+      "parent_category": "shirt"
     },
     {
       "date": "2026-11-27",
       "brand": "3sixteen",
       "poster": "@willhalbert",
       "item": "Black jacket, wet street \u2014 tagged look by @willhalbert",
-      "category": "jacket",
+      "category": "work jacket",
       "color": "black",
       "material": "unknown",
       "likes": 378,
@@ -2906,9 +2952,9 @@
       "brand": "Double RL / RRL",
       "poster": "@ids_ato_shi",
       "item": "Denim and plaid layers \u2014 tagged look by @ids_ato_shi",
-      "category": "jacket",
-      "color": "indigo",
-      "material": "denim",
+      "category": "scene",
+      "color": "multi",
+      "material": "unknown",
       "likes": 63,
       "comments": 3,
       "url": "https://www.instagram.com/p/DgR3xpQj2Qx/",
@@ -2932,7 +2978,7 @@
           "likes": 1
         }
       ],
-      "parent_category": "jacket"
+      "parent_category": "scene"
     },
     {
       "brand": "RRL",
@@ -3117,8 +3163,8 @@
       "brand": "Buck Mason",
       "poster": "@outfitnarrative",
       "item": "Brown herringbone coat \u2014 tagged look by @outfitnarrative",
-      "category": "coat",
-      "color": "brown",
+      "category": "overcoat",
+      "color": "brown herringbone",
       "material": "unknown",
       "likes": 1125,
       "comments": 21,
@@ -3298,7 +3344,7 @@
       "brand": "3sixteen",
       "poster": "@willhalbert",
       "item": "Navy knit sweater, red beanie \u2014 tagged look by @willhalbert",
-      "category": "sweater",
+      "category": "crewneck sweater",
       "color": "navy",
       "material": "knit",
       "likes": 67,
@@ -3868,7 +3914,7 @@
       "poster": "@mia__roams",
       "item": "Pants collage \u2014 tagged look by @mia__roams",
       "category": "outfit board",
-      "color": "scene",
+      "color": "unknown",
       "material": "unknown",
       "likes": 210,
       "comments": 18,
@@ -4221,7 +4267,7 @@
       "brand": "Merz b. Schwanen",
       "poster": "@feinfracht_basel",
       "item": "Red jacket in window \u2014 tagged look by @feinfracht_basel",
-      "category": "jacket",
+      "category": "bomber jacket",
       "color": "red",
       "material": "unknown",
       "likes": 31,
@@ -4254,8 +4300,8 @@
       "brand": "Drake's",
       "poster": "@outfitnarrative",
       "item": "Multi-item clothing board \u2014 tagged look by @outfitnarrative",
-      "category": "outfit board",
-      "color": "multi",
+      "category": "down puffer",
+      "color": "rust orange",
       "material": "unknown",
       "likes": 1112,
       "comments": 4,
@@ -4330,7 +4376,7 @@
           "likes": 0
         }
       ],
-      "parent_category": "outfit board"
+      "parent_category": "jacket"
     },
     {
       "date": "2026-12-04",
@@ -4455,9 +4501,9 @@
       "brand": "Good Art HLYWD",
       "poster": "@gratefuldenimhead",
       "item": "Plaid shirt with jeans \u2014 tagged look by @gratefuldenimhead",
-      "category": "shirt",
+      "category": "flannel shirt",
       "color": "plaid",
-      "material": "unknown",
+      "material": "flannel",
       "likes": 66,
       "comments": 8,
       "url": "https://www.instagram.com/p/DghsKylB28k/",
@@ -5175,7 +5221,7 @@
       "brand": "Double RL / RRL",
       "poster": "@zek.zek.san",
       "item": "Burgundy shirt \u2014 tagged look by @zek.zek.san",
-      "category": "shirt",
+      "category": "western shirt",
       "color": "burgundy",
       "material": "unknown",
       "likes": 55,
@@ -5310,9 +5356,9 @@
       "brand": "Drake's",
       "poster": "@outfitnarrative",
       "item": "Outfit board with puffer \u2014 tagged look by @outfitnarrative",
-      "category": "outfit board",
-      "color": "multi",
-      "material": "unknown",
+      "category": "down puffer",
+      "color": "navy",
+      "material": "down",
       "likes": 595,
       "comments": 4,
       "url": "https://www.instagram.com/p/DgmlIKOCHbc/",
@@ -5406,7 +5452,7 @@
           "likes": 0
         }
       ],
-      "parent_category": "outfit board"
+      "parent_category": "jacket"
     },
     {
       "date": "2026-12-06",
@@ -5727,7 +5773,7 @@
       "brand": "Drake's",
       "poster": "@mrlukehodges",
       "item": "Long grey coat, scarf \u2014 tagged look by @mrlukehodges",
-      "category": "coat",
+      "category": "overcoat",
       "color": "grey",
       "material": "unknown",
       "likes": 207,
@@ -5825,9 +5871,9 @@
       "brand": "Iron Heart",
       "poster": "@workwear.brian",
       "item": "Flat-lay plaid shirt outfit \u2014 tagged look by @workwear.brian",
-      "category": "outfit board",
-      "color": "scene",
-      "material": "unknown",
+      "category": "flannel shirt",
+      "color": "plaid",
+      "material": "flannel",
       "likes": 205,
       "comments": 43,
       "url": "https://www.instagram.com/p/DgophQ6CA3Y/",
@@ -5936,14 +5982,14 @@
           "likes": 1
         }
       ],
-      "parent_category": "outfit board"
+      "parent_category": "shirt"
     },
     {
       "date": "2026-12-07",
       "brand": "Fullcount",
       "poster": "@denimhouseidn",
       "item": "Raw denim set with tags \u2014 tagged look by @denimhouseidn",
-      "category": "outfit board",
+      "category": "trucker jacket",
       "color": "indigo",
       "material": "denim",
       "likes": 190,
@@ -5969,7 +6015,7 @@
           "likes": 0
         }
       ],
-      "parent_category": "outfit board"
+      "parent_category": "jacket"
     },
     {
       "brand": "RRL",
@@ -6247,9 +6293,9 @@
       "brand": "Wythe New York",
       "poster": "@oat_duck_view",
       "item": "Brown jacket, navy trousers \u2014 tagged look by @oat_duck_view",
-      "category": "jacket",
+      "category": "sport coat",
       "color": "brown",
-      "material": "unknown",
+      "material": "tweed",
       "likes": 35,
       "comments": 10,
       "url": "https://www.instagram.com/p/DgsKKw4ksRN/",
@@ -6428,8 +6474,8 @@
       "brand": "Drake's",
       "poster": "@thegabmilano",
       "item": "Red plaid patchwork coat \u2014 tagged look by @thegabmilano",
-      "category": "coat",
-      "color": "red",
+      "category": "chore coat",
+      "color": "red plaid patchwork",
       "material": "unknown",
       "likes": 132,
       "comments": 2,
@@ -6474,7 +6520,7 @@
           "likes": 1
         }
       ],
-      "parent_category": "coat"
+      "parent_category": "jacket"
     },
     {
       "date": "2026-12-08",
@@ -6574,8 +6620,8 @@
     },
     {
       "brand": "RRL",
-      "category": "trousers",
-      "color": "embroidered",
+      "category": "wide trousers",
+      "color": "black",
       "date": "2026-12-09",
       "item": "Embroidered halter top and trousers",
       "likes": 930,
@@ -6699,8 +6745,8 @@
       "brand": "Drake's",
       "poster": "@sundoboo_",
       "item": "Orange plaid shirt \u2014 tagged look by @sundoboo_",
-      "category": "shirt",
-      "color": "orange",
+      "category": "flannel shirt",
+      "color": "orange plaid",
       "material": "unknown",
       "likes": 131,
       "comments": 9,
@@ -7090,7 +7136,7 @@
       "brand": "Buck Mason",
       "poster": "@ijustthrowfits",
       "item": "Olive jacket mirror selfie \u2014 tagged look by @ijustthrowfits",
-      "category": "jacket",
+      "category": "bomber jacket",
       "color": "olive",
       "material": "unknown",
       "likes": 0,
@@ -7314,7 +7360,7 @@
       "brand": "Wythe New York",
       "poster": "@lewiscrutchley",
       "item": "Tan jacket, blue jeans \u2014 tagged look by @lewiscrutchley",
-      "category": "jacket",
+      "category": "chore coat",
       "color": "tan",
       "material": "unknown",
       "likes": 0,
@@ -7367,8 +7413,8 @@
       "brand": "Merz b. Schwanen",
       "poster": "@housesshop",
       "item": "Navy zip-up jacket \u2014 tagged look by @housesshop",
-      "category": "jacket",
-      "color": "navy",
+      "category": "bomber jacket",
+      "color": "black",
       "material": "unknown",
       "likes": 17,
       "comments": 0,
@@ -7384,7 +7430,7 @@
       "brand": "Drake's",
       "poster": "@modemanstore",
       "item": "Black jacket, beige trousers \u2014 tagged look by @modemanstore",
-      "category": "jacket",
+      "category": "field jacket",
       "color": "black",
       "material": "unknown",
       "likes": 22,
@@ -7519,7 +7565,7 @@
       "brand": "Good Art HLYWD",
       "poster": "@joeypyc",
       "item": "Burgundy fuzzy sweater \u2014 tagged look by @joeypyc",
-      "category": "sweater",
+      "category": "crewneck sweater",
       "color": "burgundy",
       "material": "knit",
       "likes": 196,
@@ -7552,8 +7598,8 @@
       "brand": "Fullcount",
       "poster": "@outfitnarrative",
       "item": "Priced outfit board \u2014 tagged look by @outfitnarrative",
-      "category": "outfit board",
-      "color": "multi",
+      "category": "overcoat",
+      "color": "navy",
       "material": "unknown",
       "likes": 633,
       "comments": 2,
@@ -7593,7 +7639,7 @@
           "likes": 1
         }
       ],
-      "parent_category": "outfit board"
+      "parent_category": "coat"
     },
     {
       "brand": "RRL",
@@ -7629,9 +7675,9 @@
       "brand": "Drake's",
       "poster": "@outfitnarrative",
       "item": "Priced outfit board (Drake's cap + Fullcount selvedge denim) \u2014 tagged look by @outfitnarrative",
-      "category": "outfit board",
-      "color": "multi",
-      "material": "unknown",
+      "category": "overcoat",
+      "color": "brown tweed",
+      "material": "tweed",
       "likes": 556,
       "comments": 2,
       "url": "https://www.instagram.com/p/Dg4PW-AiMp2/",
@@ -7700,7 +7746,7 @@
           "likes": 0
         }
       ],
-      "parent_category": "outfit board"
+      "parent_category": "coat"
     },
     {
       "date": "2026-12-13",
@@ -7878,7 +7924,7 @@
       "brand": "Fullcount",
       "poster": "@220pounds",
       "item": "Navy jacket with khaki trousers \u2014 tagged look by @220pounds",
-      "category": "jacket",
+      "category": "work jacket",
       "color": "navy",
       "material": "unknown",
       "likes": 62,
@@ -8179,7 +8225,7 @@
       "brand": "Drake's",
       "poster": "@nicolas_henri_schmitt",
       "item": "Long navy coat, street look \u2014 tagged look by @nicolas_henri_schmitt",
-      "category": "coat",
+      "category": "overcoat",
       "color": "navy",
       "material": "unknown",
       "likes": 19,
@@ -8290,9 +8336,9 @@
       "brand": "Double RL / RRL",
       "poster": "@parqjunghwan",
       "item": "RRL store display, dark jacket and wide-brim hat \u2014 tagged look by @parqjunghwan",
-      "category": "jacket",
-      "color": "brown",
-      "material": "unknown",
+      "category": "leather jacket",
+      "color": "black",
+      "material": "leather",
       "likes": 8,
       "comments": 0,
       "url": "https://www.instagram.com/p/Dg4mtKNznYs/",
@@ -8427,7 +8473,7 @@
       "brand": "Buck Mason",
       "poster": "@johnarthurhill",
       "item": "Black floral-embroidered jacket, red top/scarf, cream trousers \u2014 tagged look by @johnarthurhill",
-      "category": "jacket",
+      "category": "blazer",
       "color": "black",
       "material": "unknown",
       "likes": 486,
@@ -8711,9 +8757,9 @@
       "brand": "Drake's",
       "poster": "@tyler.lee.sparling",
       "item": "Brown suede-look jacket over cream sweater \u2014 tagged look by @tyler.lee.sparling",
-      "category": "jacket",
+      "category": "leather jacket",
       "color": "brown",
-      "material": "unknown",
+      "material": "suede",
       "likes": 134,
       "comments": 9,
       "url": "https://www.instagram.com/p/Dg78mBdlLeJ/",
@@ -9072,7 +9118,7 @@
       "brand": "Drake's",
       "poster": "@ryan.guinn",
       "item": "Olive jacket, indigo jeans, cap, holding camera on bench \u2014 tagged look by @ryan.guinn",
-      "category": "jacket",
+      "category": "field jacket",
       "color": "olive",
       "material": "unknown",
       "likes": 113,
@@ -9408,7 +9454,7 @@
       "poster": "@charlesjoei",
       "item": "Portrait with camera and hat, no clear garment \u2014 tagged look by @charlesjoei",
       "category": "scene",
-      "color": "black",
+      "color": "scene",
       "material": "unknown",
       "likes": 59,
       "comments": 0,
@@ -9475,8 +9521,8 @@
       "brand": "Fullcount",
       "poster": "@danmuji723",
       "item": "Orange-red jacket, patterned scarf, indigo jeans, elevator mirror \u2014 tagged look by @danmuji723",
-      "category": "jacket",
-      "color": "red",
+      "category": "sport coat",
+      "color": "orange-red",
       "material": "unknown",
       "likes": 58,
       "comments": 0,
@@ -10052,7 +10098,7 @@
       "brand": "Merz b. Schwanen",
       "poster": "@studio.uona",
       "item": "Black hooded jacket, back view (B&W) \u2014 tagged look by @studio.uona",
-      "category": "jacket",
+      "category": "parka",
       "color": "black",
       "material": "unknown",
       "likes": 11,
@@ -10092,9 +10138,9 @@
       "brand": "Wythe New York",
       "poster": "@tkn09_22",
       "item": "Brown/taupe zip jacket close-up, purple hood \u2014 tagged look by @tkn09_22",
-      "category": "jacket",
+      "category": "waxed jacket",
       "color": "brown",
-      "material": "unknown",
+      "material": "waxed canvas",
       "likes": 0,
       "comments": 0,
       "url": "https://www.instagram.com/p/Dg73vggyVTg/",
@@ -10394,7 +10440,7 @@
       "brand": "Buck Mason",
       "poster": "@mrlukehodges",
       "item": "Black cashmere polo, beige Buck Mason trousers, brown suede penny loafers \u2014 tagged look by @mrlukehodges",
-      "category": "trousers",
+      "category": "wide trousers",
       "color": "tan",
       "material": "unknown",
       "likes": 214,
@@ -10429,7 +10475,7 @@
       "poster": "@adamwelchart",
       "item": "Faded purple Iron Heart heavyweight tee with indigo 888-XHS jeans, flat lay \u2014 tagged look by @adamwelchart",
       "category": "outfit board",
-      "color": "unknown",
+      "color": "purple and indigo",
       "material": "unknown",
       "likes": 42,
       "comments": 4,
@@ -10446,8 +10492,8 @@
       "brand": "Iron Heart",
       "poster": "@denimdandy",
       "item": "Flat lay: Iron Heart wabash CPO shirt, dark denim jacket and jeans, red engineer boots \u2014 tagged look by @denimdandy",
-      "category": "outfit board",
-      "color": "unknown",
+      "category": "work shirt",
+      "color": "indigo striped",
       "material": "unknown",
       "likes": 37,
       "comments": 4,
@@ -10456,7 +10502,8 @@
       "tagged": true,
       "media_id": "17919709353511437",
       "top_comments": [],
-      "parent_category": "outfit board"
+      "parent_category": "shirt",
+      "product": "Iron Heart wabash CPO shirt"
     },
     {
       "date": "2026-12-16",
@@ -10514,17 +10561,16 @@
       "brand": "Iron Heart",
       "poster": "@rugged.dan",
       "item": "Flat lay: Iron Heart denim trucker, 777 jeans and purple plaid flannel with work boots \u2014 tagged look by @rugged.dan",
-      "category": "outfit board",
-      "color": "unknown",
-      "material": "unknown",
+      "category": "trucker jacket",
+      "color": "indigo",
+      "material": "denim",
       "likes": 320,
       "comments": 71,
       "url": "https://www.instagram.com/p/DhCZ57tlFkf/",
       "preview": "tagged-ironheartdenim-DhCZ57tlFkf.jpg",
       "tagged": true,
       "top_comments": [],
-      "parent_category": "outfit board",
-      "product": "Iron Heart 777 jeans"
+      "parent_category": "jacket"
     },
     {
       "date": "2026-12-17",
@@ -10563,8 +10609,8 @@
       "brand": "Buck Mason",
       "poster": "@jaylanevans",
       "item": "Green zip jacket over Buck Mason thermal and slub cotton sweater, check scarf, black pleated trousers \u2014 tagged look by @jaylanevans",
-      "category": "sweater",
-      "color": "white",
+      "category": "crewneck sweater",
+      "color": "cream",
       "material": "cotton",
       "likes": 120,
       "comments": 0,
@@ -10716,7 +10762,7 @@
       "brand": "Double RL / RRL",
       "poster": "@alijames_uk",
       "item": "Navy Double RL Hill Climbers skull knit sweater with aviator pants \u2014 tagged look by @alijames_uk",
-      "category": "sweater",
+      "category": "crewneck sweater",
       "color": "navy",
       "material": "knit",
       "likes": 43,
@@ -10874,7 +10920,7 @@
       "brand": "Merz b. Schwanen",
       "poster": "@theurbanhippieswe",
       "item": "Merz b. Schwanen merino wool sweater under military-inspired coat with denim \u2014 tagged look by @theurbanhippieswe",
-      "category": "sweater",
+      "category": "crewneck sweater",
       "color": "burgundy",
       "material": "wool",
       "likes": 240,
@@ -10917,8 +10963,8 @@
       "brand": "Merz b. Schwanen",
       "poster": "@attiresaint",
       "item": "Wintery Sundays curated winter style carousel, multi-brand \u2014 tagged look by @attiresaint",
-      "category": "outfit board",
-      "color": "unknown",
+      "category": "parka",
+      "color": "multi",
       "material": "unknown",
       "likes": 2798,
       "comments": 23,
@@ -10953,7 +10999,7 @@
           "likes": 1
         }
       ],
-      "parent_category": "outfit board"
+      "parent_category": "jacket"
     },
     {
       "date": "2026-12-20",
@@ -11047,9 +11093,9 @@
       "brand": "Buck Mason",
       "poster": "@outfitnarrative",
       "item": "Monday Outfit Inspo winter style carousel, multi-brand \u2014 tagged look by @outfitnarrative",
-      "category": "outfit board",
-      "color": "unknown",
-      "material": "unknown",
+      "category": "overcoat",
+      "color": "brown",
+      "material": "wool",
       "likes": 885,
       "comments": 30,
       "url": "https://www.instagram.com/p/DhM4TjHCGMv/",
@@ -11083,7 +11129,7 @@
           "likes": 1
         }
       ],
-      "parent_category": "outfit board"
+      "parent_category": "coat"
     },
     {
       "date": "2026-12-20",
@@ -11215,8 +11261,8 @@
       "brand": "3sixteen",
       "poster": "@amekajihead",
       "item": "Plaid wool jacket, denim jeans and loafers fit check (also tagged Wythe New York) \u2014 tagged look by @amekajihead",
-      "category": "jacket",
-      "color": "plaid",
+      "category": "work jacket",
+      "color": "green/brown plaid",
       "material": "wool",
       "likes": 182,
       "comments": 11,
@@ -11258,8 +11304,8 @@
       "brand": "Buck Mason",
       "poster": "@camwears",
       "item": "Five fall/winter work fits recap, multi-brand incl. Buck Mason \u2014 tagged look by @camwears",
-      "category": "outfit board",
-      "color": "unknown",
+      "category": "chore coat",
+      "color": "cream",
       "material": "unknown",
       "likes": 37,
       "comments": 3,
@@ -11279,7 +11325,7 @@
           "likes": 0
         }
       ],
-      "parent_category": "outfit board"
+      "parent_category": "jacket"
     },
     {
       "date": "2026-12-20",
@@ -11380,8 +11426,8 @@
       "brand": "Buck Mason",
       "poster": "@jelly_killa",
       "item": "Amekaji outfit: dark Buck Mason sweater under mustard puffer vest with denim jacket and olive pants \u2014 tagged look by @jelly_killa",
-      "category": "sweater",
-      "color": "unknown",
+      "category": "crewneck sweater",
+      "color": "dark",
       "material": "unknown",
       "likes": 195,
       "comments": 6,
@@ -11414,9 +11460,9 @@
       "brand": "Double RL / RRL",
       "poster": "@ral_oji",
       "item": "Full RRL look: skull-graphic navy knit, corduroy peacoat, knit cap, cargo pants \u2014 tagged look by @ral_oji",
-      "category": "sweater",
+      "category": "crewneck sweater",
       "color": "navy",
-      "material": "knit",
+      "material": "unknown",
       "likes": 110,
       "comments": 12,
       "url": "https://www.instagram.com/p/DhNX4JlkeXo/",
@@ -11424,7 +11470,7 @@
       "tagged": true,
       "media_id": "18194776447419548",
       "top_comments": [],
-      "parent_category": "knitwear"
+      "parent_category": "sweater"
     },
     {
       "date": "2026-12-21",
@@ -11576,7 +11622,7 @@
       "brand": "Drake's",
       "poster": "@bbo9ni",
       "item": "Brown jacket, scarf and indigo jeans \u2014 tagged look by @bbo9ni",
-      "category": "jacket",
+      "category": "chore coat",
       "color": "brown",
       "material": "unknown",
       "likes": 13,
@@ -11688,7 +11734,7 @@
       "brand": "Double RL / RRL",
       "poster": "@jeong_sae_chi_",
       "item": "Red sweater over collared shirt playing bass \u2014 tagged look by @jeong_sae_chi_",
-      "category": "sweater",
+      "category": "crewneck sweater",
       "color": "red",
       "material": "knit",
       "likes": 55,
@@ -11720,8 +11766,8 @@
       "brand": "Double RL / RRL",
       "poster": "@ids_ato_shi",
       "item": "Brown plaid jacket, cap and tan trousers \u2014 tagged look by @ids_ato_shi",
-      "category": "jacket",
-      "color": "plaid",
+      "category": "overshirt",
+      "color": "brown plaid",
       "material": "unknown",
       "likes": 24,
       "comments": 0,
@@ -11736,7 +11782,7 @@
       "brand": "Merz b. Schwanen",
       "poster": "@archiejakarta",
       "item": "Light grey zip jacket over white tee \u2014 tagged look by @archiejakarta",
-      "category": "jacket",
+      "category": "bomber jacket",
       "color": "grey",
       "material": "unknown",
       "likes": 25,
@@ -11832,7 +11878,7 @@
       "brand": "Iron Heart",
       "poster": "@m.moczi",
       "item": "Olive jacket and dark jeans by red house \u2014 tagged look by @m.moczi",
-      "category": "jacket",
+      "category": "field jacket",
       "color": "olive",
       "material": "unknown",
       "likes": 156,
@@ -11864,7 +11910,7 @@
       "brand": "Fullcount",
       "poster": "@avantage444",
       "item": "Olive jacket, cap and dark jeans \u2014 tagged look by @avantage444",
-      "category": "jacket",
+      "category": "deck jacket",
       "color": "olive",
       "material": "unknown",
       "likes": 83,
@@ -11896,7 +11942,7 @@
       "brand": "Fullcount",
       "poster": "@lill__uzii",
       "item": "Top-down olive coat and trousers \u2014 tagged look by @lill__uzii",
-      "category": "coat",
+      "category": "overcoat",
       "color": "olive",
       "material": "unknown",
       "likes": 19,
@@ -11944,7 +11990,7 @@
       "brand": "Buck Mason",
       "poster": "@jayconsult",
       "item": "Navy coat over striped sweater and jeans \u2014 tagged look by @jayconsult",
-      "category": "coat",
+      "category": "blazer",
       "color": "navy",
       "material": "unknown",
       "likes": 159,
@@ -11953,7 +11999,7 @@
       "preview": "tagged-buckmason-DhU8JDuN4d_.jpg",
       "tagged": true,
       "top_comments": [],
-      "parent_category": "coat"
+      "parent_category": "jacket"
     },
     {
       "date": "2026-12-24",
@@ -11976,7 +12022,7 @@
       "brand": "Double RL / RRL",
       "poster": "@chriscdanielss",
       "item": "Black jacket, cream tee and dark jeans indoors \u2014 tagged look by @chriscdanielss",
-      "category": "jacket",
+      "category": "work jacket",
       "color": "black",
       "material": "unknown",
       "likes": 74,
@@ -12008,8 +12054,8 @@
       "brand": "Double RL / RRL",
       "poster": "@rrlranger",
       "item": "Brown plaid shirt, flat cap and grey trousers \u2014 tagged look by @rrlranger",
-      "category": "shirt",
-      "color": "plaid",
+      "category": "work shirt",
+      "color": "brown plaid",
       "material": "unknown",
       "likes": 11,
       "comments": 0,
@@ -12040,7 +12086,7 @@
       "brand": "Merz b. Schwanen",
       "poster": "@archiejakarta",
       "item": "Plaid jacket over green tee with cream trousers \u2014 tagged look by @archiejakarta",
-      "category": "jacket",
+      "category": "sport coat",
       "color": "plaid",
       "material": "unknown",
       "likes": 8,
@@ -12088,8 +12134,8 @@
       "brand": "Iron Heart",
       "poster": "@rugged.dan",
       "item": "Flat-lay outfit board: olive jacket, jeans and boots \u2014 tagged look by @rugged.dan",
-      "category": "outfit board",
-      "color": "scene",
+      "category": "work jacket",
+      "color": "olive",
       "material": "unknown",
       "likes": 258,
       "comments": 49,
@@ -12097,14 +12143,14 @@
       "preview": "tagged-ironheartdenim-DhUeYwujYx6.jpg",
       "tagged": true,
       "top_comments": [],
-      "parent_category": "outfit board"
+      "parent_category": "jacket"
     },
     {
       "date": "2026-12-24",
       "brand": "Iron Heart",
       "poster": "@workwear.brian",
       "item": "Blue beanie and tan jacket close-up \u2014 tagged look by @workwear.brian",
-      "category": "jacket",
+      "category": "deck jacket",
       "color": "tan",
       "material": "unknown",
       "likes": 231,
@@ -12152,7 +12198,7 @@
       "brand": "Fullcount",
       "poster": "@aaronhu722",
       "item": "Group in brown tweed jackets, ties and caps \u2014 tagged look by @aaronhu722",
-      "category": "jacket",
+      "category": "sport coat",
       "color": "brown",
       "material": "tweed",
       "likes": 73,
@@ -12248,7 +12294,7 @@
       "brand": "Iron Heart",
       "poster": "@rugged.dan",
       "item": "Tan jacket, dark jeans, cap and boots in woods \u2014 tagged look by @rugged.dan",
-      "category": "jacket",
+      "category": "trucker jacket",
       "color": "tan",
       "material": "unknown",
       "likes": 12,
@@ -12264,9 +12310,9 @@
       "brand": "Fullcount",
       "poster": "@thms.tsn",
       "item": "Black jacket and dark jeans outdoors \u2014 tagged look by @thms.tsn",
-      "category": "jacket",
+      "category": "trucker jacket",
       "color": "black",
-      "material": "unknown",
+      "material": "denim",
       "likes": 0,
       "comments": 1,
       "url": "https://www.instagram.com/p/DhXHIaqkn_s/",
@@ -12447,7 +12493,7 @@
       "brand": "Drake's",
       "poster": "@cwalk_kr",
       "item": "Navy coat, plaid scarf and cream pants \u2014 tagged look by @cwalk_kr",
-      "category": "coat",
+      "category": "parka",
       "color": "navy",
       "material": "unknown",
       "likes": 16,
@@ -12461,14 +12507,14 @@
         "title": "Shining Road",
         "artist": "Sultan of the Disco"
       },
-      "parent_category": "coat"
+      "parent_category": "jacket"
     },
     {
       "date": "2026-12-27",
       "brand": "Fullcount",
       "poster": "@ootd_d_iary",
       "item": "Illustrated couple in cream sweaters and white pants \u2014 tagged look by @ootd_d_iary",
-      "category": "sweater",
+      "category": "crewneck sweater",
       "color": "cream",
       "material": "unknown",
       "likes": 2,
