@@ -18,6 +18,15 @@
           </label>
           <button type="button" class="day-nav-btn" id="day-next" disabled>Next day ›</button>
         </nav>
+      <div class="toolbar" role="group" aria-label="Daily winners range and sort">
+        <button class="tb-btn active" data-range="1">1 day</button>
+        <button class="tb-btn" data-range="7">7 days</button>
+        <button class="tb-btn" data-range="30">30 days</button>
+        <span style="margin-left:14px"></span>
+        <button class="tb-btn" data-sort="likes">Most likes</button>
+        <button class="tb-btn" data-sort="newest">Newest</button>
+        <button class="tb-btn active" data-sort="brand">Top per brand</button>
+      </div>
        </div>
         <div class="cal-wrap">
           <button type="button" class="cal-toggle" id="cal-toggle" aria-expanded="true" aria-controls="cal-body">📅 Calendar <span class="chev" aria-hidden="true">▾</span></button>
@@ -44,15 +53,6 @@
     <div class="span-12">
       <h2 class="section-title">Daily winners</h2>
       <p class="section-sub">Tagged posts in a tile grid. Pick a range, sort, tap a tile to expand and slide through.</p>
-      <div class="toolbar" role="group" aria-label="Range">
-        <button class="tb-btn active" data-range="1">1 day</button>
-        <button class="tb-btn" data-range="7">7 days</button>
-        <button class="tb-btn" data-range="30">30 days</button>
-        <span style="margin-left:14px"></span>
-        <button class="tb-btn" data-sort="likes">Most likes</button>
-        <button class="tb-btn" data-sort="newest">Newest</button>
-        <button class="tb-btn active" data-sort="brand">Top per brand</button>
-      </div>
       <p class="section-sub" id="grid-meta"></p>
     </div>
     <div class="span-12"><div id="tile-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px"></div></div>
@@ -92,6 +92,13 @@
       <h2 class="section-title">What's trending</h2>
       <p class="section-sub">Garments identified in each post — category, color, and material — tracked over the rolling 30 days, so you can see whether it's blue jeans, red wool sweaters, or brown leather that's moving.</p>
     </div>
+    <section class="span-12 collapsible suggest-wrap" id="trending-suggestions" aria-label="Trending piece suggestions">
+      <button type="button" class="collapse-toggle suggest-head" aria-expanded="true">
+        <span>✨ Pieces people keep wearing <span class="suggest-sub">— top specific pieces, last 30 days</span></span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="collapse-body"><div class="suggest-grid" id="suggest-grid"></div></div>
+    </section>
     {% for row in trends.category[:4] %}
     <div class="kpi trend-card" data-filter-type="category" data-filter-value="{{ row.name }}" title="See the {{ row.name }} posts">
       <p class="label">{{ row.name }} · {{ row.count }} post{{ 's' if row.count != 1 }}</p>
