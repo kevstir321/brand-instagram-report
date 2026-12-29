@@ -2,9 +2,9 @@
   "category": [
     {
       "name": "jacket",
-      "count": 92,
-      "avg_likes": 254,
-      "total_likes": 23402,
+      "count": 31,
+      "avg_likes": 89,
+      "total_likes": 2750,
       "brands": [
         "3sixteen",
         "Buck Mason",
@@ -13,16 +13,15 @@
         "Fullcount",
         "Iron Heart",
         "Merz b. Schwanen",
-        "RRL",
         "Wythe New York"
       ],
-      "latest": "2026-12-26"
+      "latest": "2026-12-25"
     },
     {
       "name": "denim jeans",
-      "count": 38,
-      "avg_likes": 805,
-      "total_likes": 30577,
+      "count": 26,
+      "avg_likes": 790,
+      "total_likes": 20550,
       "brands": [
         "3sixteen",
         "Buck Mason",
@@ -31,22 +30,7 @@
         "Iron Heart",
         "RRL"
       ],
-      "latest": "2026-12-26"
-    },
-    {
-      "name": "coat",
-      "count": 26,
-      "avg_likes": 328,
-      "total_likes": 8523,
-      "brands": [
-        "3sixteen",
-        "Buck Mason",
-        "Double RL / RRL",
-        "Drake's",
-        "Fullcount",
-        "RRL"
-      ],
-      "latest": "2026-12-27"
+      "latest": "2026-12-25"
     },
     {
       "name": "scene",
@@ -80,31 +64,28 @@
       "latest": "2026-12-24"
     },
     {
-      "name": "shirt",
-      "count": 17,
-      "avg_likes": 483,
-      "total_likes": 8215,
+      "name": "overcoat",
+      "count": 13,
+      "avg_likes": 316,
+      "total_likes": 4111,
       "brands": [
         "3sixteen",
         "Buck Mason",
         "Double RL / RRL",
         "Drake's",
-        "Good Art HLYWD",
-        "Iron Heart",
-        "RRL"
+        "Fullcount"
       ],
       "latest": "2026-12-26"
     },
     {
       "name": "sweater",
-      "count": 16,
-      "avg_likes": 271,
-      "total_likes": 4332,
+      "count": 10,
+      "avg_likes": 253,
+      "total_likes": 2528,
       "brands": [
         "3sixteen",
         "Buck Mason",
         "Double RL / RRL",
-        "Drake's",
         "Fullcount",
         "Good Art HLYWD",
         "Merz b. Schwanen",
@@ -113,15 +94,121 @@
       "latest": "2026-12-27"
     },
     {
-      "name": "cardigan",
-      "count": 7,
-      "avg_likes": 361,
-      "total_likes": 2528,
+      "name": "leather jacket",
+      "count": 9,
+      "avg_likes": 347,
+      "total_likes": 3120,
+      "brands": [
+        "3sixteen",
+        "Buck Mason",
+        "Double RL / RRL",
+        "Fullcount"
+      ],
+      "latest": "2026-12-22"
+    },
+    {
+      "name": "blazer",
+      "count": 9,
+      "avg_likes": 76,
+      "total_likes": 681,
+      "brands": [
+        "3sixteen",
+        "Buck Mason",
+        "Double RL / RRL",
+        "Drake's"
+      ],
+      "latest": "2026-12-24"
+    },
+    {
+      "name": "coat",
+      "count": 9,
+      "avg_likes": 211,
+      "total_likes": 1900,
       "brands": [
         "Buck Mason",
-        "Double RL / RRL"
+        "Double RL / RRL",
+        "Drake's",
+        "Fullcount"
       ],
-      "latest": "2026-12-18"
+      "latest": "2026-12-27"
+    },
+    {
+      "name": "selvedge jeans",
+      "count": 9,
+      "avg_likes": 738,
+      "total_likes": 6642,
+      "brands": [
+        "3sixteen",
+        "Buck Mason",
+        "Fullcount",
+        "Iron Heart"
+      ],
+      "latest": "2026-12-26"
+    },
+    {
+      "name": "denim jacket",
+      "count": 8,
+      "avg_likes": 51,
+      "total_likes": 407,
+      "brands": [
+        "Double RL / RRL",
+        "Drake's",
+        "Fullcount",
+        "Iron Heart"
+      ],
+      "latest": "2026-12-24"
+    },
+    {
+      "name": "cardigan",
+      "count": 7,
+      "avg_likes": 345,
+      "total_likes": 2412,
+      "brands": [
+        "Buck Mason",
+        "Double RL / RRL",
+        "Drake's"
+      ],
+      "latest": "2026-12-23"
+    },
+    {
+      "name": "down puffer",
+      "count": 7,
+      "avg_likes": 646,
+      "total_likes": 4522,
+      "brands": [
+        "Buck Mason",
+        "Double RL / RRL",
+        "Drake's",
+        "Fullcount",
+        "RRL"
+      ],
+      "latest": "2026-12-24"
+    },
+    {
+      "name": "shirt",
+      "count": 6,
+      "avg_likes": 60,
+      "total_likes": 362,
+      "brands": [
+        "3sixteen",
+        "Double RL / RRL",
+        "Drake's",
+        "Good Art HLYWD"
+      ],
+      "latest": "2026-12-24"
+    },
+    {
+      "name": "field jacket",
+      "count": 6,
+      "avg_likes": 156,
+      "total_likes": 938,
+      "brands": [
+        "3sixteen",
+        "Buck Mason",
+        "Double RL / RRL",
+        "Fullcount"
+      ],
+      "latest": "2026-12-26"
     },
     {
       "name": "t-shirt",
@@ -136,30 +223,53 @@
       "latest": "2026-12-25"
     },
     {
-      "name": "suit",
+      "name": "trucker jacket",
       "count": 5,
-      "avg_likes": 824,
-      "total_likes": 4120,
-      "brands": [
-        "Buck Mason",
-        "Double RL / RRL",
-        "Drake's",
-        "RRL"
-      ],
-      "latest": "2026-12-19"
-    },
-    {
-      "name": "trousers",
-      "count": 5,
-      "avg_likes": 241,
-      "total_likes": 1205,
+      "avg_likes": 825,
+      "total_likes": 4124,
       "brands": [
         "Buck Mason",
         "Fullcount",
         "Iron Heart",
         "RRL"
       ],
-      "latest": "2026-12-23"
+      "latest": "2026-12-19"
+    },
+    {
+      "name": "overshirt",
+      "count": 4,
+      "avg_likes": 736,
+      "total_likes": 2943,
+      "brands": [
+        "Double RL / RRL",
+        "Good Art HLYWD",
+        "Iron Heart",
+        "RRL"
+      ],
+      "latest": "2026-12-20"
+    },
+    {
+      "name": "shearling jacket",
+      "count": 4,
+      "avg_likes": 354,
+      "total_likes": 1416,
+      "brands": [
+        "Buck Mason",
+        "Double RL / RRL",
+        "Merz b. Schwanen"
+      ],
+      "latest": "2026-12-17"
+    },
+    {
+      "name": "flannel shirt",
+      "count": 4,
+      "avg_likes": 98,
+      "total_likes": 393,
+      "brands": [
+        "3sixteen",
+        "Iron Heart"
+      ],
+      "latest": "2026-12-22"
     },
     {
       "name": "accessory",
@@ -175,49 +285,180 @@
       "latest": "2026-12-22"
     },
     {
-      "name": "vest",
-      "count": 2,
-      "avg_likes": 1189,
-      "total_likes": 2378,
+      "name": "western jacket",
+      "count": 3,
+      "avg_likes": 908,
+      "total_likes": 2724,
       "brands": [
+        "Double RL / RRL",
         "Iron Heart",
         "RRL"
       ],
-      "latest": "2026-12-23"
+      "latest": "2026-12-26"
     },
     {
-      "name": "blazer",
-      "count": 2,
-      "avg_likes": 42,
-      "total_likes": 84,
+      "name": "work jacket",
+      "count": 3,
+      "avg_likes": 104,
+      "total_likes": 312,
       "brands": [
-        "Drake's"
-      ],
-      "latest": "2026-12-24"
-    },
-    {
-      "name": "denim jacket",
-      "count": 2,
-      "avg_likes": 14,
-      "total_likes": 27,
-      "brands": [
-        "Drake's",
+        "3sixteen",
         "Iron Heart"
       ],
-      "latest": "2026-12-24"
+      "latest": "2026-12-14"
     },
     {
-      "name": "overshirt",
-      "count": 1,
-      "avg_likes": 2500,
-      "total_likes": 2500,
+      "name": "denim shirt",
+      "count": 3,
+      "avg_likes": 310,
+      "total_likes": 931,
+      "brands": [
+        "Double RL / RRL",
+        "Iron Heart"
+      ],
+      "latest": "2026-12-26"
+    },
+    {
+      "name": "suit",
+      "count": 3,
+      "avg_likes": 107,
+      "total_likes": 320,
+      "brands": [
+        "Buck Mason",
+        "Double RL / RRL",
+        "Drake's"
+      ],
+      "latest": "2026-12-19"
+    },
+    {
+      "name": "parka",
+      "count": 2,
+      "avg_likes": 1204,
+      "total_likes": 2409,
+      "brands": [
+        "Double RL / RRL",
+        "RRL"
+      ],
+      "latest": "2026-11-22"
+    },
+    {
+      "name": "straight-leg jeans",
+      "count": 2,
+      "avg_likes": 190,
+      "total_likes": 380,
+      "brands": [
+        "3sixteen",
+        "Iron Heart"
+      ],
+      "latest": "2026-12-21"
+    },
+    {
+      "name": "western shirt",
+      "count": 2,
+      "avg_likes": 3250,
+      "total_likes": 6500,
       "brands": [
         "RRL"
       ],
-      "latest": "2026-11-13"
+      "latest": "2026-11-29"
     },
     {
-      "name": "boots",
+      "name": "crewneck sweater",
+      "count": 2,
+      "avg_likes": 891,
+      "total_likes": 1782,
+      "brands": [
+        "Buck Mason",
+        "Fullcount"
+      ],
+      "latest": "2026-12-14"
+    },
+    {
+      "name": "chore coat",
+      "count": 2,
+      "avg_likes": 56,
+      "total_likes": 113,
+      "brands": [
+        "Drake's",
+        "Merz b. Schwanen"
+      ],
+      "latest": "2026-12-16"
+    },
+    {
+      "name": "trousers",
+      "count": 2,
+      "avg_likes": 572,
+      "total_likes": 1144,
+      "brands": [
+        "Buck Mason",
+        "RRL"
+      ],
+      "latest": "2026-12-16"
+    },
+    {
+      "name": "sweatshirt",
+      "count": 2,
+      "avg_likes": 3,
+      "total_likes": 6,
+      "brands": [
+        "Buck Mason",
+        "Merz b. Schwanen"
+      ],
+      "latest": "2026-12-14"
+    },
+    {
+      "name": "deck jacket",
+      "count": 2,
+      "avg_likes": 708,
+      "total_likes": 1417,
+      "brands": [
+        "Buck Mason",
+        "Iron Heart"
+      ],
+      "latest": "2026-12-25"
+    },
+    {
+      "name": "vest",
+      "count": 1,
+      "avg_likes": 2200,
+      "total_likes": 2200,
+      "brands": [
+        "RRL"
+      ],
+      "latest": "2026-11-21"
+    },
+    {
+      "name": "waxed jacket",
+      "count": 1,
+      "avg_likes": 219,
+      "total_likes": 219,
+      "brands": [
+        "Double RL / RRL"
+      ],
+      "latest": "2026-11-24"
+    },
+    {
+      "name": "blanket coat",
+      "count": 1,
+      "avg_likes": 125,
+      "total_likes": 125,
+      "brands": [
+        "Double RL / RRL"
+      ],
+      "latest": "2026-11-29"
+    },
+    {
+      "name": "quilted jacket",
+      "count": 1,
+      "avg_likes": 3,
+      "total_likes": 3,
+      "brands": [
+        "3sixteen"
+      ],
+      "latest": "2026-12-02"
+    },
+    {
+      "name": "cowboy boots",
       "count": 1,
       "avg_likes": 3300,
       "total_likes": 3300,
@@ -225,6 +466,56 @@
         "RRL"
       ],
       "latest": "2026-12-03"
+    },
+    {
+      "name": "tuxedo",
+      "count": 1,
+      "avg_likes": 1300,
+      "total_likes": 1300,
+      "brands": [
+        "RRL"
+      ],
+      "latest": "2026-12-06"
+    },
+    {
+      "name": "sweater vest",
+      "count": 1,
+      "avg_likes": 123,
+      "total_likes": 123,
+      "brands": [
+        "Buck Mason"
+      ],
+      "latest": "2026-12-06"
+    },
+    {
+      "name": "shearling coat",
+      "count": 1,
+      "avg_likes": 261,
+      "total_likes": 261,
+      "brands": [
+        "Double RL / RRL"
+      ],
+      "latest": "2026-12-07"
+    },
+    {
+      "name": "western suit",
+      "count": 1,
+      "avg_likes": 2500,
+      "total_likes": 2500,
+      "brands": [
+        "RRL"
+      ],
+      "latest": "2026-12-08"
+    },
+    {
+      "name": "slim jeans",
+      "count": 1,
+      "avg_likes": 3000,
+      "total_likes": 3000,
+      "brands": [
+        "RRL"
+      ],
+      "latest": "2026-12-11"
     },
     {
       "name": "hoodie",
@@ -237,7 +528,47 @@
       "latest": "2026-12-14"
     },
     {
-      "name": "workshirt",
+      "name": "fleece jacket",
+      "count": 1,
+      "avg_likes": 20,
+      "total_likes": 20,
+      "brands": [
+        "Double RL / RRL"
+      ],
+      "latest": "2026-12-16"
+    },
+    {
+      "name": "carpenter pants",
+      "count": 1,
+      "avg_likes": 46,
+      "total_likes": 46,
+      "brands": [
+        "Iron Heart"
+      ],
+      "latest": "2026-12-19"
+    },
+    {
+      "name": "fatigue pants",
+      "count": 1,
+      "avg_likes": 4,
+      "total_likes": 4,
+      "brands": [
+        "Buck Mason"
+      ],
+      "latest": "2026-12-19"
+    },
+    {
+      "name": "peacoat",
+      "count": 1,
+      "avg_likes": 26,
+      "total_likes": 26,
+      "brands": [
+        "Double RL / RRL"
+      ],
+      "latest": "2026-12-20"
+    },
+    {
+      "name": "work shirt",
       "count": 1,
       "avg_likes": 253,
       "total_likes": 253,
@@ -247,14 +578,64 @@
       "latest": "2026-12-21"
     },
     {
-      "name": "jeans",
+      "name": "wide-leg jeans",
+      "count": 1,
+      "avg_likes": 5,
+      "total_likes": 5,
+      "brands": [
+        "Buck Mason"
+      ],
+      "latest": "2026-12-21"
+    },
+    {
+      "name": "bomber jacket",
+      "count": 1,
+      "avg_likes": 24,
+      "total_likes": 24,
+      "brands": [
+        "Double RL / RRL"
+      ],
+      "latest": "2026-12-22"
+    },
+    {
+      "name": "puffer vest",
+      "count": 1,
+      "avg_likes": 178,
+      "total_likes": 178,
+      "brands": [
+        "Iron Heart"
+      ],
+      "latest": "2026-12-23"
+    },
+    {
+      "name": "wide trousers",
+      "count": 1,
+      "avg_likes": 11,
+      "total_likes": 11,
+      "brands": [
+        "Fullcount"
+      ],
+      "latest": "2026-12-23"
+    },
+    {
+      "name": "dress shirt",
       "count": 1,
       "avg_likes": 0,
       "total_likes": 0,
       "brands": [
-        "Iron Heart"
+        "Buck Mason"
       ],
       "latest": "2026-12-25"
+    },
+    {
+      "name": "fleece pullover",
+      "count": 1,
+      "avg_likes": 9,
+      "total_likes": 9,
+      "brands": [
+        "Drake's"
+      ],
+      "latest": "2026-12-26"
     }
   ],
   "color": [

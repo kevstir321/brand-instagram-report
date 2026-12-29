@@ -94,8 +94,8 @@
       <button class="chip group-sort" data-sortby="count">posts</button>
       <button class="chip group-sort" data-sortby="name">A–Z</button></p>
       {% set mx = trends.category | map(attribute='avg_likes') | max %}
-      {% for row in trends.category[:7] %}
-      <button class="trend-card" data-filter-type="category" data-filter-value="{{ row.name }}" data-trend-group="category" style="display:grid;grid-template-columns:90px 1fr 95px;gap:8px;align-items:center;width:100%;border:0;background:none;cursor:pointer;font:inherit;padding:4px 0;text-align:left">
+      {% for row in trends.category[:12] %}
+      <button class="trend-card" data-filter-type="category" data-filter-value="{{ row.name }}" data-trend-group="category" style="display:grid;grid-template-columns:140px 1fr 95px;gap:8px;align-items:center;width:100%;border:0;background:none;cursor:pointer;font:inherit;padding:4px 0;text-align:left">
         <span>{{ row.name }}</span>
         <span style="background:#f3e9d7;border-radius:999px;height:18px;overflow:hidden"><span style="display:block;height:100%;width:{{ (100 * row.avg_likes / mx) | round(1) }}%;background:var(--rust);border-radius:999px"></span></span>
         <span><b>{{ row.avg_likes }}</b> · {{ row.count }}x</span>
@@ -130,7 +130,7 @@
     <div class="chip-row" id="trend-explorer">
       <span class="chip-label">Garments</span>
       <button class="chip active" data-filter-type="all" data-filter-value="">All posts</button>
-      {% for row in trends.category[:7] %}
+      {% for row in trends.category[:12] %}
       <button class="chip" data-filter-type="category" data-filter-value="{{ row.name }}">{{ row.name }} · {{ row.count }}</button>
       {% endfor %}
     </div>
