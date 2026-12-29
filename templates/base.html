@@ -568,8 +568,22 @@
           }
           return list;
         }
+        function winnersLabel(){
+          return range === 7 ? "Weekly winners" : range === 30 ? "Monthly winners" : "Daily winners";
+        }
+        function updateWinnersHeading(){
+          var label = winnersLabel();
+          var title = document.getElementById("daily-winners-title");
+          if(title) title.textContent = label;
+          var h1 = document.getElementById("winners-h1");
+          if(h1) h1.textContent = "Tagged " + label;
+          var toolbar = document.getElementById("winners-toolbar");
+          if(toolbar) toolbar.setAttribute("aria-label", label + " range and sort");
+          document.title = "Tagged " + label + " \u2014 Brand Instagram Report";
+        }
         function render(){
           current = compute();
+          updateWinnersHeading();
           var grid = document.getElementById("tile-grid");
           grid.innerHTML = "";
           var startD = parseDay(selectedDay);
@@ -828,6 +842,7 @@
         document.querySelectorAll(".brand-kpi").forEach(function(k){
           k.addEventListener("click", function(){
             range = 30; sortMode = "likes";
+            updateWinnersHeading();
             document.querySelectorAll("[data-range]").forEach(function(x){ x.classList.toggle("active", x.dataset.range === "30"); });
             var pb = document.getElementById("day-prev"), nb = document.getElementById("day-next");
             if(pb){ pb.textContent = "‹ Prev 30 days"; pb.disabled = !prevTarget(); }
