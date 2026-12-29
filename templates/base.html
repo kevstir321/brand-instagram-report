@@ -36,6 +36,16 @@
       font-size:clamp(40px,6vw,76px);line-height:1;margin:0 0 18px}
     h1 .vs{color:var(--rust);font-style:italic}
     .lede{color:var(--muted);font-size:clamp(16px,2vw,21px);max-width:820px;margin:0}
+    .date-hero{margin:26px 0 4px;background:var(--panel);border:2px solid var(--gold);border-radius:var(--radius);padding:20px 22px;box-shadow:0 14px 36px rgba(62,42,24,.10)}
+    .date-hero-label{margin:0;letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--rust);font-weight:800}
+    .big-date{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(36px,6vw,60px);line-height:1.05;margin:4px 0 6px;color:var(--text)}
+    .date-hero-sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+    .day-nav{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+    .day-nav-btn{flex:1 1 140px;min-height:54px;border:2px solid var(--rust);background:var(--rust);color:#fff8ec;border-radius:14px;font:inherit;font-size:17px;font-weight:800;cursor:pointer;padding:12px 16px}
+    .day-nav-btn:disabled{background:transparent;color:var(--muted);border-color:var(--line);cursor:default}
+    .day-select-wrap{flex:2 1 200px;display:flex}
+    .day-select-wrap select{flex:1;min-height:54px;width:100%;border:2px solid var(--line);background:#fff;color:var(--text);border-radius:14px;font:inherit;font-size:17px;font-weight:700;padding:12px 14px;cursor:pointer}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
     .rule{border:0;border-top:3px double var(--gold);margin:10px 0 0}
     .meta{display:flex;flex-wrap:wrap;gap:10px}
     .pill{border:1px solid var(--line);background:var(--panel);padding:8px 14px;border-radius:999px;color:var(--muted);font-size:14px}
@@ -300,10 +310,26 @@
       if(dataEl){
         var ALL = JSON.parse(dataEl.textContent).filter(function(p){ return p.preview; });
         var latest = ALL.reduce(function(m,p){ return p.date > m ? p.date : m; }, "");
-        var range = 1, sortMode = "brand", current = [], idx = 0, periodOffset = 0;
+        var range = 1, sortMode = "brand", current = [], idx = 0;
+        // Day browsing: every day that actually has posts, newest first.
+        // Derived from the data, so auto-publish adds new days automatically.
+        var DAYS = Array.from(new Set(ALL.map(function(p){ return p.date; })))
+          .sort().reverse();
+        var selectedDay = latest;
+        var hashDay = (location.hash || "").replace("#", "");
+        if(DAYS.indexOf(hashDay) !== -1) selectedDay = hashDay;
+        function parseDay(s){ return new Date(s + "T12:00:00"); }
+        function fmtDay(s){
+          return parseDay(s).toLocaleDateString("en-US",
+            {weekday:"long", month:"short", day:"numeric", year:"numeric"});
+        }
+        function fmtShort(s){
+          return parseDay(s).toLocaleDateString("en-US",
+            {weekday:"short", month:"short", day:"numeric"});
+        }
         function inRange(p){
-          var d = (new Date(latest) - new Date(p.date)) / 86400000;
-          return d >= periodOffset * range && d < (periodOffset + 1) * range;
+          var d = Math.round((parseDay(selectedDay) - parseDay(p.date)) / 86400000);
+          return d >= 0 && d < range;
         }
         function compute(){
           var list = ALL.filter(inRange);
@@ -324,13 +350,29 @@
           current = compute();
           var grid = document.getElementById("tile-grid");
           grid.innerHTML = "";
-          var endD = new Date(latest); endD.setDate(endD.getDate() - periodOffset * range);
-          var startD = new Date(endD); startD.setDate(startD.getDate() - (range - 1));
-          var fmt = function(d){ return d.toISOString().slice(0,10); };
+          var startD = parseDay(selectedDay);
+          startD.setDate(startD.getDate() - (range - 1));
+          var pad = function(n){ return (n < 10 ? "0" : "") + n; };
+          var startStr = startD.getFullYear() + "-" + pad(startD.getMonth() + 1) +
+            "-" + pad(startD.getDate());
+          var bigDate = document.getElementById("big-date");
+          if(bigDate){
+            bigDate.textContent = range === 1 ? fmtDay(selectedDay)
+              : fmtShort(startStr) + " – " + fmtDay(selectedDay);
+          }
           document.getElementById("grid-meta").textContent =
-            current.length + " tagged posts · " + fmt(startD) + " to " + fmt(endD) +
-            (periodOffset ? " (" + periodOffset + " period" + (periodOffset>1?"s":"") + " back)" : " (latest)");
-          document.getElementById("period-next").disabled = periodOffset === 0;
+            current.length + " tagged posts · " +
+            (range === 1 ? fmtDay(selectedDay)
+              : fmtShort(startStr) + " to " + fmtDay(selectedDay)) +
+            (selectedDay === latest && range === 1 ? " (latest day)" : "");
+          var dayIdx = DAYS.indexOf(selectedDay);
+          var prevBtn = document.getElementById("day-prev");
+          var nextBtn = document.getElementById("day-next");
+          var daySelect = document.getElementById("day-select");
+          if(prevBtn) prevBtn.disabled = dayIdx < 0 || dayIdx >= DAYS.length - 1;
+          if(nextBtn) nextBtn.disabled = dayIdx <= 0;
+          if(daySelect && daySelect.value !== selectedDay) daySelect.value = selectedDay;
+          if(history.replaceState) history.replaceState(null, "", "#" + selectedDay);
           current.forEach(function(p, i){
             var tile = document.createElement("button");
             tile.type = "button";
@@ -541,8 +583,32 @@
             });
           });
         });
-        document.getElementById("period-prev").addEventListener("click", function(){ periodOffset++; render(); });
-        document.getElementById("period-next").addEventListener("click", function(){ if(periodOffset>0) periodOffset--; render(); });
+        // Prev / Next day + jump-to-day dropdown (days derived from data)
+        var daySelectEl = document.getElementById("day-select");
+        if(daySelectEl){
+          DAYS.forEach(function(day){
+            var opt = document.createElement("option");
+            opt.value = day;
+            var n = ALL.filter(function(p){ return p.date === day; }).length;
+            opt.textContent = fmtDay(day) + " · " + n + (n === 1 ? " post" : " posts") +
+              (day === latest ? " (latest)" : "");
+            daySelectEl.appendChild(opt);
+          });
+          daySelectEl.value = selectedDay;
+          daySelectEl.addEventListener("change", function(){
+            selectedDay = daySelectEl.value; render();
+          });
+        }
+        var dayPrevEl = document.getElementById("day-prev");
+        if(dayPrevEl) dayPrevEl.addEventListener("click", function(){
+          var i = DAYS.indexOf(selectedDay);
+          if(i >= 0 && i < DAYS.length - 1){ selectedDay = DAYS[i + 1]; render(); }
+        });
+        var dayNextEl = document.getElementById("day-next");
+        if(dayNextEl) dayNextEl.addEventListener("click", function(){
+          var i = DAYS.indexOf(selectedDay);
+          if(i > 0){ selectedDay = DAYS[i - 1]; render(); }
+        });
         document.querySelectorAll(".garment").forEach(function(card){
           card.addEventListener("click", function(ev){
             var i = current.findIndex(function(p){ return p.url === card.dataset.url; });

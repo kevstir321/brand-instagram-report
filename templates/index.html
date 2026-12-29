@@ -6,11 +6,22 @@
       <p class="eyebrow">Instagram Daily Report · Data Analytics · <a href="/archive">Archive →</a></p>
       <h1>Tagged Daily Winners</h1>
       <p class="lede">People wearing the brands, ranked by likes — by day, or top post per brand.</p>
+      <div class="date-hero">
+        <p class="date-hero-label">Showing</p>
+        <p class="big-date" id="big-date">Latest day</p>
+        <p class="date-hero-sub">{{ window.get('label','Last 24 hours') }}</p>
+        <nav class="day-nav" aria-label="Browse by day">
+          <button type="button" class="day-nav-btn" id="day-prev">‹ Prev day</button>
+          <label class="day-select-wrap"><span class="sr-only">Jump to a day</span>
+            <select id="day-select" aria-label="Jump to a day"></select>
+          </label>
+          <button type="button" class="day-nav-btn" id="day-next" disabled>Next day ›</button>
+        </nav>
+      </div>
       <hr class="rule">
     </header>
 
     <div class="meta span-12">
-      <span class="pill"><strong>Window</strong> {{ window.get('label','Last 24 hours') }}</span>
       <span class="pill"><strong>Analytics</strong> {{ analytics.get('window','Rolling 30 days') }}</span>
       <span class="pill"><strong>Updated</strong> {{ window.get('updated','') }}</span>
     </div>
@@ -26,9 +37,6 @@
         <button class="tb-btn" data-sort="likes">Most likes</button>
         <button class="tb-btn" data-sort="newest">Newest</button>
         <button class="tb-btn active" data-sort="brand">Top per brand</button>
-        <span style="margin-left:14px"></span>
-        <button class="tb-btn" id="period-prev">‹ Previous</button>
-        <button class="tb-btn" id="period-next" disabled>Next ›</button>
       </div>
       <p class="section-sub" id="grid-meta"></p>
     </div>
