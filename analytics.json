@@ -1,5 +1,5 @@
 {
-  "window": "2026-11-17 to 2026-12-25 \u00b7 tagged posts, all brands",
+  "window": "2026-11-17 to 2026-12-27 \u00b7 tagged posts, all brands",
   "summary": [
     {
       "brand": "Buck Mason",
@@ -21,48 +21,48 @@
     },
     {
       "brand": "Iron Heart",
-      "posts_collected": 43,
-      "total_likes": 10751,
-      "avg_likes": 250,
-      "median_likes": 174,
+      "posts_collected": 45,
+      "total_likes": 10825,
+      "avg_likes": 241,
+      "median_likes": 156,
       "top_likes": 1749,
-      "avg_comments": 16.6
+      "avg_comments": 16.1
     },
     {
       "brand": "3sixteen",
-      "posts_collected": 17,
+      "posts_collected": 18,
       "total_likes": 3488,
-      "avg_likes": 205,
-      "median_likes": 67,
+      "avg_likes": 194,
+      "median_likes": 53.0,
       "top_likes": 1568,
-      "avg_comments": 9.2
+      "avg_comments": 8.7
     },
     {
       "brand": "Double RL / RRL",
-      "posts_collected": 53,
-      "total_likes": 10107,
-      "avg_likes": 191,
-      "median_likes": 73,
+      "posts_collected": 54,
+      "total_likes": 10111,
+      "avg_likes": 187,
+      "median_likes": 72.5,
       "top_likes": 2181,
-      "avg_comments": 6.2
+      "avg_comments": 6.1
     },
     {
       "brand": "Drake's",
-      "posts_collected": 28,
-      "total_likes": 3806,
-      "avg_likes": 136,
-      "median_likes": 42,
+      "posts_collected": 31,
+      "total_likes": 3849,
+      "avg_likes": 124,
+      "median_likes": 39,
       "top_likes": 1112,
-      "avg_comments": 1.6
+      "avg_comments": 1.5
     },
     {
       "brand": "Fullcount",
-      "posts_collected": 28,
-      "total_likes": 3324,
-      "avg_likes": 119,
-      "median_likes": 61,
+      "posts_collected": 30,
+      "total_likes": 3330,
+      "avg_likes": 111,
+      "median_likes": 59.0,
       "top_likes": 633,
-      "avg_comments": 7.5
+      "avg_comments": 7.0
     },
     {
       "brand": "Good Art HLYWD",
@@ -294,6 +294,10 @@
       [
         "2026-12-24",
         78
+      ],
+      [
+        "2026-12-26",
+        0
       ]
     ],
     "Double RL / RRL": [
@@ -432,6 +436,10 @@
       [
         "2026-12-25",
         2
+      ],
+      [
+        "2026-12-26",
+        4
       ]
     ],
     "Merz b. Schwanen": [
@@ -548,6 +556,14 @@
       [
         "2026-12-25",
         1
+      ],
+      [
+        "2026-12-26",
+        27
+      ],
+      [
+        "2026-12-27",
+        16
       ]
     ],
     "Iron Heart": [
@@ -630,6 +646,10 @@
       [
         "2026-12-25",
         12
+      ],
+      [
+        "2026-12-26",
+        74
       ]
     ],
     "Good Art HLYWD": [
@@ -710,6 +730,14 @@
       [
         "2026-12-25",
         0
+      ],
+      [
+        "2026-12-26",
+        4
+      ],
+      [
+        "2026-12-27",
+        2
       ]
     ],
     "Wythe New York": [
@@ -727,5 +755,5 @@
       ]
     ]
   },
-  "total_tagged_posts": 238
+  "total_tagged_posts": 247
 }

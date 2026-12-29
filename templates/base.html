@@ -243,6 +243,8 @@
         <h3 id="lightbox-title"></h3>
         <p class="handle" id="lightbox-meta"></p>
         <p id="lightbox-stats" style="margin:0 0 14px"></p><p id="lightbox-count" style="color:var(--muted);margin:0 0 10px"></p>
+        <div id="lightbox-music" style="margin:0 0 10px;font-size:14px"></div>
+        <div id="lightbox-caption" style="white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.55;margin:0 0 6px"></div>
         <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
         <div id="lightbox-comments"></div>
         <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
@@ -371,6 +373,14 @@
               statsEl.appendChild(b);
             });
           document.getElementById("lightbox-count").textContent = (idx+1) + " / " + current.length + " — arrows, swipe, or ← → keys";
+          var capEl = document.getElementById("lightbox-caption");
+          capEl.textContent = p.caption || "";
+          capEl.style.display = p.caption ? "" : "none";
+          var musEl = document.getElementById("lightbox-music");
+          var musText = "";
+          if(p.music){ musText = typeof p.music === "string" ? p.music : [p.music.title, p.music.artist].filter(Boolean).join(" — "); }
+          musEl.textContent = musText ? "🎵 " + musText : "";
+          musEl.style.display = musText ? "" : "none";
           document.getElementById("lightbox-link").href = p.url;
           document.getElementById("lightbox-img-link").href = p.url;
           // Analytics for this post vs all tagged posts
@@ -439,6 +449,8 @@
             frame.src = "https://www.instagram.com/" + (match[1] === "p" ? "p" : "reel") + "/" + code + "/embed/";
             frame.title = "Instagram post"; frame.loading = "lazy";
             frame.setAttribute("scrolling","no");
+            frame.setAttribute("allow","autoplay; encrypted-media; picture-in-picture");
+            frame.setAttribute("allowfullscreen","");
             frame.style.cssText = "width:100%;height:780px;border:0;display:block;background:#fff";
             img.style.display = "none";
             holder.appendChild(frame);

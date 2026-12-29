@@ -1,117 +1,35 @@
 {
   "title": "Buck Mason vs RRL \u2014 Instagram Daily Report",
   "window": {
-    "label": "Tagged posts \u00b7 Dec 25 (thin: 6 DripDrop winners, 6 of 9 brands + 3 verified public mentions; no 3sixteen/Good Art/Wythe \u2014 Instagram connector skipped, @thickestpluto not linked, collected Dec 26)",
-    "updated": "2026-12-26"
+    "label": "Tagged posts \u00b7 Dec 27 (thin: 2 DripDrop winners, 2 of 9 brands; Dec 26 also published with 7 posts, collected Dec 28)",
+    "updated": "2026-12-28"
   },
   "posts": [
     {
       "rank": 1,
       "in_window": true,
-      "brand": "Iron Heart",
-      "handle": "@rugged.dan",
-      "title": "Tan jacket, dark jeans, cap and boots in woods \u2014 tagged look by @rugged.dan",
-      "likes": 12,
-      "comments": 7,
-      "posted_at": "2026-12-25",
-      "url": "https://www.instagram.com/p/DhXI4sIIAul/",
-      "preview": "tagged-ironheartdenim-DhXI4sIIAul.jpg"
+      "brand": "Drake's",
+      "handle": "@cwalk_kr",
+      "title": "Navy coat, plaid scarf and cream pants \u2014 tagged look by @cwalk_kr",
+      "likes": 16,
+      "comments": 0,
+      "posted_at": "2026-12-27",
+      "url": "https://www.instagram.com/reel/DhcN7WOBUJO/",
+      "preview": "tagged-drakesdiary-DhcN7WOBUJO.jpg",
+      "caption": "\ud83d\udccc\ucc29\uc6a9\uc81c\ud488\uc815\ubcf4\n\uc544\uc6b0\ud130: \uce7c\ud558\ud2b8 WIP OG \uc0b0\ud0c0\ud398 \ucf54\ud2b8 (@carharttwip_kr )\n\ub2c8\ud2b8: \uc720\ub2c8\ud074\ub85c \ub7a8\uc2a4\uc6b8 \ud06c\ub8e8\ub125 \uadf8\ub9b0 (@uniqlokr )\n\ud32c\uce20: \uc2dc\uc120 \uceec\ub7ec\ub370\ub2d8 \uc610\ub85c\uc6b0 (@seasun.kr )\n\uba38\ud50c\ub7ec: \ub4dc\ub808\uc775\uc2a4 (\ube48\ud2f0\uc9c0) (\uad6c\ub9e4\ucc98 @un_union )\n\uc2e0\ubc1c: \uc5b4\uadf8 \ubbf8\ub2c8 \ud074\ub798\uc2dd (@ugg_korea )"
     },
     {
       "rank": 2,
       "in_window": true,
-      "brand": "Buck Mason",
-      "handle": "@_clean.octopus",
-      "title": "Angel-wings installation at night, jeans \u2014 tagged look by @_clean.octopus",
-      "likes": 4,
-      "comments": 0,
-      "posted_at": "2026-12-25",
-      "url": "https://www.instagram.com/p/DhW-3V7pNHB/",
-      "preview": "tagged-buckmason-DhW-3V7pNHB.jpg"
-    },
-    {
-      "rank": 3,
-      "in_window": true,
-      "brand": "Merz b. Schwanen",
-      "handle": "@daringboy_raj_302",
-      "title": "Snowy mountain scene, no garment \u2014 tagged look by @daringboy_raj_302",
-      "likes": 3,
-      "comments": 0,
-      "posted_at": "2026-12-25",
-      "url": "https://www.instagram.com/p/DhXFnfcpSe6/",
-      "preview": "tagged-merzbschwanen-DhXFnfcpSe6.jpg"
-    },
-    {
-      "rank": 4,
-      "in_window": true,
-      "brand": "Double RL / RRL",
-      "handle": "@licrui_",
-      "title": "Tan tee, camo shorts, cap and black boots \u2014 tagged look by @licrui_",
+      "brand": "Fullcount",
+      "handle": "@ootd_d_iary",
+      "title": "Illustrated couple in cream sweaters and white pants \u2014 tagged look by @ootd_d_iary",
       "likes": 2,
       "comments": 0,
-      "posted_at": "2026-12-25",
-      "url": "https://www.instagram.com/p/DhXCwaWk5xh/",
-      "preview": "tagged-doublerl-DhXCwaWk5xh.jpg"
-    },
-    {
-      "rank": 5,
-      "in_window": true,
-      "brand": "Drake's",
-      "handle": "@iwao_and_co",
-      "title": "Brown long coat over green sweater and grey trousers \u2014 tagged look by @iwao_and_co",
-      "likes": 1,
-      "comments": 0,
-      "posted_at": "2026-12-25",
-      "url": "https://www.instagram.com/p/DhW_K_YGOKe/",
-      "preview": "tagged-drakesdiary-DhW_K_YGOKe.jpg"
-    },
-    {
-      "rank": 6,
-      "in_window": true,
-      "brand": "Fullcount",
-      "handle": "@thms.tsn",
-      "title": "Black jacket and dark jeans outdoors \u2014 tagged look by @thms.tsn",
-      "likes": 0,
-      "comments": 1,
-      "posted_at": "2026-12-25",
-      "url": "https://www.instagram.com/p/DhXHIaqkn_s/",
-      "preview": "tagged-fullcountofficial-DhXHIaqkn_s.jpg"
-    },
-    {
-      "rank": 7,
-      "in_window": true,
-      "brand": "Buck Mason",
-      "handle": "@presenttensestyle",
-      "title": "Dark shirt and tie with dark Buck Mason jeans \u2014 tagged look by @presenttensestyle",
-      "likes": 0,
-      "comments": 0,
-      "posted_at": "2026-12-25",
-      "url": "https://www.instagram.com/reel/DhY0N4UCm44/",
-      "preview": "tagged-buckmason-DhY0N4UCm44.jpg"
-    },
-    {
-      "rank": 8,
-      "in_window": true,
-      "brand": "Iron Heart",
-      "handle": "@canuckfades",
-      "title": "Grey-blue N1 deck jacket over denim shirt, wide-brim hat \u2014 tagged look by @canuckfades",
-      "likes": 0,
-      "comments": 0,
-      "posted_at": "2026-12-25",
-      "url": "https://www.instagram.com/p/DhY0ZvtEfco/",
-      "preview": "tagged-ironheartdenim-DhY0ZvtEfco.jpg"
-    },
-    {
-      "rank": 9,
-      "in_window": true,
-      "brand": "Iron Heart",
-      "handle": "@strongdenim",
-      "title": "Indigo raw denim jeans, back pockets \u2014 tagged look by @strongdenim",
-      "likes": 0,
-      "comments": 0,
-      "posted_at": "2026-12-25",
-      "url": "https://www.instagram.com/reel/DhZdpz-TfoS/",
-      "preview": "tagged-ironheartdenim-DhZdpz-TfoS.jpg"
+      "posted_at": "2026-12-27",
+      "url": "https://www.instagram.com/p/DhcJZkwo73m/",
+      "preview": "tagged-fullcountofficial-DhcJZkwo73m.jpg",
+      "caption": ".\n\ud83e\udd0e\n.\n.\n.\n.\n.\n#\uc2dc\ubc00\ub7ec\ub8e9 #\uac70\uc6b8\uc0f7\n#\ubd80\ubd80\ub8e9 #\ucee4\ud50c\ub8e9 #\uaca8\uc6b8\ucee4\ud50c\ucf54\ub514"
     }
   ]
 }
