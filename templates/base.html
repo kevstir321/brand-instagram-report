@@ -58,7 +58,7 @@
       box-shadow:0 0 0 4px rgba(160,82,45,.22),0 8px 22px rgba(62,42,24,.14)}
     .day-select-wrap select option{background:#fffdf7;color:var(--text);font-weight:600}
     .cal-wrap{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
-    .cal-toggle{border:1px solid var(--line);background:#fff8ec;color:var(--text);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+    .cal-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;border:1px solid var(--line);background:#fff8ec;color:var(--text);border-radius:12px;padding:10px 14px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-align:left}
     .cal-toggle:hover{border-color:var(--rust);color:var(--rust)}
     .cal-head{display:flex;align-items:center;justify-content:space-between;max-width:420px;margin:10px auto 6px}
     .cal-title{margin:0;font-family:Georgia,serif;font-size:20px;font-weight:700}
@@ -267,7 +267,7 @@
     .account .remove{padding:3px 10px;font-size:12px}
     .account input{padding:4px 10px;font-size:12px}
     .add-account{padding:10px 14px}
-    .add-account-toggle{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:0;padding:6px 2px;cursor:pointer;font:inherit;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);text-align:left}
+    .add-account-toggle{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;border-radius:10px;background:transparent;border:0;padding:6px 2px;cursor:pointer;font:inherit;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);text-align:left}
     .add-account-plus{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--rust);color:#fff8ec;font-size:20px;line-height:1;flex:0 0 28px}
     .add-account-chevron{margin-left:auto;font-size:16px;transition:transform .2s ease}
     .add-account:not(.is-collapsed) .add-account-chevron{transform:rotate(180deg)}
@@ -349,10 +349,11 @@
     .tracked-row form{display:flex;gap:6px;margin:0}
     .tracked-row input{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;width:80px}
     .tracked-asof{font-size:12px;color:var(--muted);margin:8px 2px 4px}
-    .collapse-toggle{background:none;border:0;font:inherit;font-weight:700;cursor:pointer;padding:2px 0;color:inherit;text-align:left}
+    .collapse-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;background:none;border:0;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;padding:8px 10px;margin:0 -10px;color:inherit;text-align:left}
+    .collapse-toggle:hover{background:#f7ecd8;color:var(--rust)}
     .collapse-toggle .chev{display:inline-block;transition:transform .2s;color:var(--rust)}
     .collapse-toggle[aria-expanded="false"] .chev{transform:rotate(-90deg)}
-    .chip-row .collapse-toggle{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+    .chip-row .collapse-toggle{flex:1 0 100%;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
     @media (max-width:760px){.tracked-head{display:none}.tracked-row{grid-template-columns:38px 1fr auto;grid-template-areas:"icon main form" "icon meta meta"}.tracked-icon{grid-area:icon}.tracked-main{grid-area:main}.tracked-row form{grid-area:form}.tracked-followers{grid-area:meta}.tracked-followers::after{content:" followers"}.tracked-posts,.tracked-based{display:none}}
 </style>
 </head>
