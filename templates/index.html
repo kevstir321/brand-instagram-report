@@ -202,6 +202,12 @@
       <button class="chip" data-filter-type="material" data-filter-value="{{ row.name }}">{{ row.name }} · {{ row.count }}</button>
       {% endfor %}
     </div>
+    <div class="span-12 results-head-wrap">
+      <button type="button" class="collapse-toggle results-head" id="results-toggle" aria-expanded="true" aria-controls="garment-pager">
+        <span id="results-label">Results — all posts · {{ garments|length }} posts</span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </button>
+    </div>
     {% for g in garments %}
     <a class="garment" href="{{ g.url }}" data-url="{{ g.url }}" target="_blank" rel="noopener"
        data-category="{{ g.category }}" data-color="{{ g.color }}" data-material="{{ g.material }}" data-poster="{{ g.poster or '' }}">
@@ -216,7 +222,7 @@
       <p class="view">View post on Instagram →</p>
     </a>
     {% endfor %}
-    <div class="span-12" style="text-align:center;margin:10px 0">
+    <div class="span-12" id="garment-pager" style="text-align:center;margin:10px 0">
       <button class="chip" id="garment-prev">‹ Prev</button>
       <span id="garment-page" style="margin:0 10px;color:var(--muted)"></span>
       <button class="chip" id="garment-next">Next ›</button>

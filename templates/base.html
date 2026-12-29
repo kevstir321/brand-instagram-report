@@ -388,6 +388,9 @@
     .collapse-toggle .chev{display:inline-block;transition:transform .2s;color:var(--rust)}
     .collapse-toggle[aria-expanded="false"] .chev{transform:rotate(-90deg)}
     .chip-row .collapse-toggle{flex:1 0 100%;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+    .results-head-wrap{margin:2px 0 -2px}
+    .collapse-toggle.results-head{margin:0;padding:10px 12px;font-size:15px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+    body.results-collapsed .garment,body.results-collapsed #garment-pager{display:none!important}
     @media (max-width:760px){.tracked-head{display:none}.tracked-row{grid-template-columns:38px 1fr auto;grid-template-areas:"icon main form" "icon meta meta"}.tracked-icon{grid-area:icon}.tracked-main{grid-area:main}.tracked-row form{grid-area:form}.tracked-followers{grid-area:meta}.tracked-followers::after{content:" followers"}.tracked-posts,.tracked-based{display:none}}
 
     /* Trending-piece suggestion cards (2026-12-28) */
@@ -455,15 +458,32 @@
         var btn = document.getElementById("hide-official");
         return !!(btn && btn.getAttribute("aria-pressed") === "true");
       }
-      function filter(type, value) {
+      var resultsToggle = document.getElementById("results-toggle");
+      function setResultsCollapsed(collapsed){
+        document.body.classList.toggle("results-collapsed", collapsed);
+        if(resultsToggle) resultsToggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      }
+      if(resultsToggle) resultsToggle.addEventListener("click", function(){
+        setResultsCollapsed(!document.body.classList.contains("results-collapsed"));
+      });
+      function filter(type, value, expand) {
         var hideOff = hideOfficialOn();
+        var shown = 0;
         cards.forEach(function (card) {
           var poster = String(card.dataset.poster || "").replace(/^@/, "").toLowerCase();
           var show = (type === "all" || card.dataset[type] === value) &&
                      !(hideOff && poster && officialSet[poster]);
+          if(show) shown++;
           card.dataset.filtered = show ? "1" : "0";
           card.style.display = show ? "" : "none";
         });
+        var label = document.getElementById("results-label");
+        if(label){
+          var what = type === "all" ? "all posts" : value;
+          label.textContent = "Results — " + what + " · " + shown + " post" + (shown === 1 ? "" : "s") +
+            (hideOff ? " · official hidden" : "");
+        }
+        if(expand) setResultsCollapsed(false);
         if(globalThis.__paginateGarments) globalThis.__paginateGarments();
         chips.forEach(function (chip) {
           chip.classList.toggle("active",
@@ -472,13 +492,15 @@
       }
       chips.forEach(function (chip) {
         if(!chip.dataset.filterType) return;
-        chip.addEventListener("click", function () {
-          filter(chip.dataset.filterType, chip.dataset.filterValue);
+        chip.addEventListener("click", function (e) {
+          // Real tap on a chip reopens results; synthetic re-clicks
+          // (hide-official sync) just update the count in place.
+          filter(chip.dataset.filterType, chip.dataset.filterValue, e.isTrusted);
         });
       });
       document.querySelectorAll(".trend-card").forEach(function (card) {
         card.addEventListener("click", function () {
-          filter(card.dataset.filterType, card.dataset.filterValue);
+          filter(card.dataset.filterType, card.dataset.filterValue, true);
           document.getElementById("trend-explorer")
             .scrollIntoView({ behavior: "smooth", block: "start" });
         });
@@ -1278,6 +1300,9 @@
         btn.addEventListener("click",function(){
           var chip=document.querySelector('.chip[data-filter-type="category"][data-filter-value="'+btn.dataset.suggestCat+'"]');
           if(chip){ chip.click(); }
+          document.body.classList.remove("results-collapsed");
+          var rt=document.getElementById("results-toggle");
+          if(rt) rt.setAttribute("aria-expanded","true");
           var target=document.getElementById("trend-explorer");
           if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
         });
