@@ -185,12 +185,16 @@
     {% endfor %}
     <section class="add-account">
       <h3>Add an account</h3>
-      <form class="add-form" method="post" action="{{ url_for('add_account') }}">
+      <form class="add-form" method="post" action="{{ url_for('add_account') }}" autocomplete="off">
+        <label class="field-search">Search Instagram
+          <input id="ig-search" type="search" placeholder="Type a brand or @handle…" maxlength="40">
+        </label>
+        <div id="ig-results" class="ig-results" hidden></div>
         <label class="field-brand">Brand name
-          <input name="brand" placeholder="e.g. Todd Snyder" maxlength="60" required>
+          <input id="add-brand" name="brand" placeholder="e.g. Todd Snyder" maxlength="60" required>
         </label>
         <label class="field-handle">Instagram handle
-          <input name="handle" placeholder="@toddsnyder" maxlength="31" required>
+          <input id="add-handle" name="handle" placeholder="@toddsnyder" maxlength="31" required>
         </label>
         {% if admin_required %}
         <label class="field-token">Admin token

@@ -239,6 +239,31 @@
     body.size-l #tile-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr)) !important}
     body.size-s .garment{grid-column:span 3}
     body.size-l .garment{grid-column:span 6}
+
+    /* Compact tracked accounts + Instagram search (2026-12-28) */
+    .account{grid-column:span 2;padding:10px 12px;border-radius:12px;display:flex;flex-direction:column;gap:2px}
+    .account .brand{font-size:16px;line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .account .handle{font-size:13px;color:var(--muted);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .account form{margin-top:6px}
+    .account .remove{padding:3px 10px;font-size:12px}
+    .account input{padding:4px 10px;font-size:12px}
+    .add-account{padding:14px 16px}
+    .add-account h3{margin:0 0 10px}
+    .add-form{gap:10px}
+    .add-form .field-search{grid-column:span 12}
+    .add-form input{padding:9px 12px;font-size:15px}
+    .add-form button{padding:9px 18px}
+    .ig-results{grid-column:span 12;display:grid;gap:6px}
+    .ig-results[hidden]{display:none}
+    .ig-result{display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:1px solid var(--line);
+      border-radius:12px;padding:7px 12px;cursor:pointer;font:inherit;width:100%}
+    .ig-result:hover{border-color:var(--rust)}
+    .ig-result img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:0 0 34px;background:#f3e9d7}
+    .ig-result .ig-name{font-weight:700;font-size:14px;color:var(--text)}
+    .ig-result .ig-handle{font-size:13px;color:var(--muted)}
+    .ig-note{font-size:13px;color:var(--muted);margin:0}
+    @media (max-width:1180px){.account{grid-column:span 3}}
+    @media (max-width:640px){.account{grid-column:span 6}.add-form .field-brand,.add-form .field-handle,.add-form .field-token{grid-column:span 12}}
   </style>
 </head>
 <body>
@@ -786,6 +811,51 @@
         }
       });
     });
+
+    /* Instagram search-as-you-type for Add an account */
+    (function(){
+      var input=document.getElementById("ig-search"), box=document.getElementById("ig-results");
+      var brand=document.getElementById("add-brand"), handle=document.getElementById("add-handle");
+      if(!input||!box||!brand||!handle) return;
+      var timer=null, seq=0;
+      function fmt(n){ if(n==null) return ""; if(n>=1e6) return (n/1e6).toFixed(1)+"M followers";
+        if(n>=1e3) return (n/1e3).toFixed(1)+"K followers"; return n+" followers"; }
+      function note(msg){ box.hidden=false; box.innerHTML=""; var p=document.createElement("p");
+        p.className="ig-note"; p.textContent=msg; box.appendChild(p); }
+      input.addEventListener("input", function(){
+        var q=input.value.trim().replace(/^@/,"");
+        clearTimeout(timer);
+        if(q.length<3){ box.hidden=true; box.innerHTML=""; return; }
+        timer=setTimeout(function(){
+          var mine=++seq;
+          note("Searching Instagram…");
+          fetch("/api/instagram-search?q="+encodeURIComponent(q))
+            .then(function(r){ return r.json(); })
+            .then(function(d){
+              if(mine!==seq) return;
+              if(!d.available){ note("Instagram search unavailable right now — type the handle manually below."); return; }
+              if(!d.results.length){ note("No matching accounts — check the spelling or type the handle manually."); return; }
+              box.hidden=false; box.innerHTML="";
+              d.results.forEach(function(u){
+                var b=document.createElement("button"); b.type="button"; b.className="ig-result";
+                if(u.avatar){ var img=document.createElement("img"); img.src=u.avatar; img.alt=""; img.loading="lazy"; b.appendChild(img); }
+                var t=document.createElement("span");
+                var n=document.createElement("span"); n.className="ig-name";
+                n.textContent=u.name+(u.verified?" ✓":"");
+                var h=document.createElement("span"); h.className="ig-handle";
+                h.textContent=" @"+u.username+(u.followers!=null?" · "+fmt(u.followers):"");
+                t.appendChild(n); t.appendChild(h); b.appendChild(t);
+                b.addEventListener("click", function(){
+                  brand.value=u.name; handle.value="@"+u.username;
+                  input.value=u.name; box.hidden=true; box.innerHTML="";
+                });
+                box.appendChild(b);
+              });
+            })
+            .catch(function(){ if(mine===seq) note("Instagram search unavailable right now — type the handle manually below."); });
+        }, 350);
+      });
+    })();
   </script>
 </body>
 </html>

@@ -25,6 +25,10 @@ import json
 import os
 import re
 import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 from flask import Flask, Response, abort, jsonify, redirect, render_template, request, send_from_directory, url_for
@@ -235,6 +239,84 @@ def api_trends():
 def api_accounts():
     return jsonify(accounts=load_accounts())
 
+
+
+# --- Instagram account search (best-effort, unauthenticated) ---
+# Instagram has no free public search API. This tries Instagram's own
+# public web endpoints server-side with the public web app id; Instagram
+# may rate-limit/block datacenter IPs (Render), in which case we return
+# available=false and the page falls back to manual handle entry.
+_IG_HEADERS = {
+    "x-ig-app-id": "936619743392459",  # Instagram's public web app id
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                  "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+    "Accept": "application/json",
+}
+_ig_cache = {}   # query -> (expires_at, payload)
+_ig_hits = {}    # ip -> [timestamps] simple rate limit
+
+def _ig_get(url):
+    req = urllib.request.Request(url, headers=_IG_HEADERS)
+    with urllib.request.urlopen(req, timeout=4) as resp:
+        return json.loads(resp.read().decode("utf-8", "replace"))
+
+def _ig_user(u):
+    if not isinstance(u, dict) or not u.get("username"):
+        return None
+    return {
+        "username": u["username"],
+        "name": u.get("full_name") or u["username"],
+        "avatar": u.get("profile_pic_url") or "",
+        "followers": u.get("follower_count"),
+        "verified": bool(u.get("is_verified")),
+    }
+
+@app.route("/api/instagram-search")
+def api_instagram_search():
+    q = request.args.get("q", "").strip().lstrip("@")[:40]
+    if len(q) < 3:
+        return jsonify(available=True, results=[])
+    now = time.time()
+    ip = request.remote_addr or "?"
+    hits = [t for t in _ig_hits.get(ip, []) if now - t < 60]
+    if len(hits) >= 30:
+        return jsonify(available=False, results=[], error="rate_limited"), 429
+    hits.append(now); _ig_hits[ip] = hits
+    cached = _ig_cache.get(q.lower())
+    if cached and cached[0] > now:
+        return jsonify(cached[1])
+    results, available = [], False
+    # 1) Top search (real search-as-you-type, when Instagram allows it)
+    try:
+        data = _ig_get("https://www.instagram.com/web/search/topsearch/?"
+                       + urllib.parse.urlencode({"query": q}))
+        for row in (data.get("users") or [])[:8]:
+            user = _ig_user((row or {}).get("user") or row)
+            if user:
+                results.append(user)
+        available = True
+    except Exception:
+        pass
+    # 2) Exact-handle profile lookup fallback
+    if not results and HANDLE_RE.match(q):
+        try:
+            data = _ig_get("https://www.instagram.com/api/v1/users/web_profile_info/?"
+                           + urllib.parse.urlencode({"username": q}))
+            user = _ig_user(((data.get("data") or {}).get("user")) or {})
+            if user:
+                u = (data.get("data") or {}).get("user") or {}
+                edge = u.get("edge_followed_by") or {}
+                if isinstance(edge.get("count"), int):
+                    user["followers"] = edge["count"]
+                results = [user]
+            available = True
+        except urllib.error.HTTPError as e:
+            available = e.code == 404  # 404 = searched fine, no such handle
+        except Exception:
+            pass
+    payload = {"available": available, "results": results}
+    _ig_cache[q.lower()] = (now + 300, payload)
+    return jsonify(payload)
 
 @app.route("/healthz")
 def healthz():
