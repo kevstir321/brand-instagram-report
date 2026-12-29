@@ -38,6 +38,10 @@
   .rv-edit.open{display:block}
   .rv-edit label{display:block;font-weight:700;margin:0 0 12px}
   .rv-edit select,.rv-edit input{width:100%;min-height:52px;margin-top:5px;border:2px solid var(--gold);border-radius:12px;background:var(--cal-cell);color:var(--text);font:inherit;font-size:16px;padding:10px 14px}
+  .rv-sort{grid-column:span 12;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .rv-sort .rv-sort-label{color:var(--muted);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.09em}
+  .rv-sort-btn{min-height:48px;border-radius:999px;border:2px solid var(--line);background:var(--cal-cell);color:var(--text);font:inherit;font-size:15px;font-weight:800;cursor:pointer;padding:10px 18px}
+  .rv-sort-btn[aria-pressed="true"]{background:var(--rust);border-color:var(--rust);color:#fff8ec}
   .rv-tools{grid-column:span 12;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
   .rv-status{color:var(--muted);font-weight:700}
   .rv-done{grid-column:span 12;background:var(--panel);border:2px solid var(--olive);border-radius:var(--radius);padding:28px;text-align:center;font-size:20px}
@@ -53,10 +57,16 @@
   </button>
   <div class="rv-head-body" id="rv-head-body">
     <p class="rv-note"><a href="/">← Daily winners</a> · <a href="/archive">Archive →</a> · Is this the right piece? Confirm it, deny it, fix it — or <strong>Ignore</strong> it if the focus isn’t fashion (scene shots, people pics); ignored posts get excluded from garment/trending stats when Muse applies your export.</p>
-    <p class="rv-note">Decisions are saved <strong>in this browser only</strong>. When you’re done, tap <strong>Export decisions</strong> and send the file to Muse to make them permanent. Least-certain labels come first.</p>
+    <p class="rv-note">Decisions are saved <strong>in this browser only</strong>. When you’re done, tap <strong>Export decisions</strong> and send the file to Muse to make them permanent. Biggest posts come first — switch to <strong>Least certain</strong> below to see the shakiest labels first instead.</p>
     <p class="rv-note">Keys: <kbd>Y</kbd> confirm · <kbd>N</kbd> deny · <kbd>I</kbd> ignore · <kbd>E</kbd> edit · <kbd>S</kbd> skip · <kbd>←</kbd>/<kbd>→</kbd> back/next</p>
   </div>
 </header>
+
+<div class="rv-sort" role="group" aria-label="Review order">
+  <span class="rv-sort-label">Order</span>
+  <button type="button" class="rv-sort-btn" id="rv-sort-likes" aria-pressed="true">Most likes first</button>
+  <button type="button" class="rv-sort-btn" id="rv-sort-uncertain" aria-pressed="false">Least certain first</button>
+</div>
 
 <div id="rv-main" class="rv-card" hidden>
   <div>
@@ -119,10 +129,19 @@
     if (!e.caption) return 2;
     return 3;
   }
-  var queue = entries.slice().sort(function(a,b){
-    var t = tier(a) - tier(b); if (t) return t;
-    return String(b.date||"").localeCompare(String(a.date||""));
-  });
+  var SORT_LS = "garment-review-sort-v1";
+  var sortMode = "likes";
+  try { if (localStorage.getItem(SORT_LS) === "uncertain") sortMode = "uncertain"; } catch(e){}
+  function buildQueue(){
+    return entries.slice().sort(function(a,b){
+      var likes = Number(b.likes||0) - Number(a.likes||0);
+      var t = tier(a) - tier(b);
+      var date = String(b.date||"").localeCompare(String(a.date||""));
+      if (sortMode === "uncertain") return t || likes || date;
+      return likes || t || date;
+    });
+  }
+  var queue = buildQueue();
   var LS = "garment-review-v1";
   var decisions = {};
   try { decisions = JSON.parse(localStorage.getItem(LS) || "{}"); } catch(e){ decisions = {}; }
@@ -263,6 +282,19 @@
     else if (ev.key === "ArrowRight") { idx = Math.min(idx+1, queue.length); render(); }
     else if (ev.key === "ArrowLeft") { idx = Math.max(idx-1, 0); render(); }
   });
+  function setSort(mode){
+    sortMode = mode;
+    try { localStorage.setItem(SORT_LS, mode); } catch(e){}
+    document.getElementById("rv-sort-likes").setAttribute("aria-pressed", mode === "likes" ? "true" : "false");
+    document.getElementById("rv-sort-uncertain").setAttribute("aria-pressed", mode === "uncertain" ? "true" : "false");
+    queue = buildQueue();
+    idx = nextUnreviewed(0);
+    render();
+  }
+  document.getElementById("rv-sort-likes").addEventListener("click", function(){ setSort("likes"); });
+  document.getElementById("rv-sort-uncertain").addEventListener("click", function(){ setSort("uncertain"); });
+  document.getElementById("rv-sort-likes").setAttribute("aria-pressed", sortMode === "likes" ? "true" : "false");
+  document.getElementById("rv-sort-uncertain").setAttribute("aria-pressed", sortMode === "uncertain" ? "true" : "false");
   idx = nextUnreviewed(0);
   render();
 })();
