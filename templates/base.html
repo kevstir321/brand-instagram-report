@@ -276,14 +276,17 @@
     .ig-verified{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#0095f6;color:#fff;font-size:10px;font-weight:900;vertical-align:-2px;margin-left:4px}
     .ig-tracked{font-size:11px;font-weight:700;color:var(--rust);border:1px solid var(--gold);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px}
     .ig-ext{color:var(--muted);font-size:12px;margin-left:4px}
-    .ig-select{flex:0 0 auto;border:1px solid var(--rust);background:var(--rust);color:#fff7e8;border-radius:999px;padding:7px 13px;font:700 13px inherit;cursor:pointer}
+    .ig-select{flex:0 0 auto;width:42px;height:42px;border:1px solid var(--rust);background:var(--rust);color:#fff7e8;border-radius:50%;padding:0;font:700 24px/1 inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+    .ig-select.ig-tracked-btn{width:auto;height:34px;border-radius:999px;padding:0 12px;font-size:13px}
     .ig-select:hover{filter:brightness(1.08)}
     .ig-select:disabled{background:#e8dcc4;border-color:#d8c49a;color:#8a7358;cursor:default}
 
-    .deploy-pill{position:fixed;right:14px;bottom:14px;z-index:60;border:1px solid #b98a4e;background:#3e2a18;color:#fff3df;border-radius:999px;padding:8px 14px;font:600 13px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(62,42,24,.35)}
+    .deploy-pill{position:fixed;right:14px;bottom:14px;z-index:999;pointer-events:auto;display:inline-flex;align-items:center;gap:7px;border:1px solid #b98a4e;background:#3e2a18;color:#fff3df;border-radius:999px;padding:8px 14px;font:600 13px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(62,42,24,.35)}
     .deploy-pill:hover{background:#573d22}
-    .deploy-pill .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7fc97f;margin-right:7px}
-    .deploy-panel{position:fixed;right:14px;bottom:56px;z-index:60;width:min(340px,calc(100vw - 28px));background:var(--panel,#fffaf0);color:var(--ink,#3e2a18);border:1px solid #d8bd93;border-radius:16px;box-shadow:0 18px 50px rgba(62,42,24,.35);padding:16px 18px;font:14px/1.5 system-ui,sans-serif}
+    .deploy-pill .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7fc97f}
+    .deploy-pill .rocket{width:20px;height:20px;flex:0 0 20px;fill:currentColor}
+    .deploy-panel[hidden]{display:none!important}
+    .deploy-panel{position:fixed;right:14px;bottom:62px;z-index:999;pointer-events:auto;width:min(340px,calc(100vw - 28px));background:var(--panel,#fffaf0);color:var(--ink,#3e2a18);border:1px solid #d8bd93;border-radius:16px;box-shadow:0 18px 50px rgba(62,42,24,.35);padding:16px 18px;font:14px/1.5 system-ui,sans-serif}
     .deploy-panel h3{font-family:Georgia,serif;margin:0 0 8px;font-size:20px}
     .deploy-panel dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 10px}
     .deploy-panel dt{color:var(--muted,#8a7358);font-weight:600}
@@ -882,8 +885,8 @@
         h.textContent="@"+u.username+(u.followers!=null?" · "+fmt(u.followers):"");
         t.appendChild(n); t.appendChild(h); a.appendChild(t); wrap.appendChild(a);
         var b=document.createElement("button"); b.type="button"; b.className="ig-select";
-        if(tracked[u.username.toLowerCase()]){ b.textContent="Tracked"; b.disabled=true; }
-        else{ b.textContent="Use this";
+        if(tracked[u.username.toLowerCase()]){ b.textContent="\u2713 Tracked"; b.disabled=true; b.className="ig-select ig-tracked-btn"; }
+        else{ b.textContent="+"; b.title="Use this brand"; b.setAttribute("aria-label","Use this brand: "+(u.name||u.username)+" @"+u.username);
           b.addEventListener("click", function(){
             brand.value=u.name||u.username; handle.value="@"+u.username;
             input.value=u.name||u.username; box.hidden=true; box.innerHTML="";
@@ -943,11 +946,14 @@
       });
     })();
 
-    /* Bottom-right Deploy panel (Flippyboard-style deployment insights) */
+    /* Bottom-right Deploy panel (Flippyboard-style deployment insights).
+       NOTE: pill/panel markup sits AFTER this script, so wait for DOM ready
+       before binding (previously getElementById returned null and clicks did nothing). */
     (function(){
+      function initDeploy(){
       var pill=document.getElementById("deploy-pill"), panel=document.getElementById("deploy-panel");
       var facts=document.getElementById("deploy-facts"), note=document.getElementById("deploy-note");
-      if(!pill||!panel||!facts) return;
+      if(!pill||!panel||!facts||pill.dataset.bound) return; pill.dataset.bound="1";
       var seenCommit=null;
       function row(k,v){ if(v==null||v==="") return ""; return "<dt>"+k+"</dt><dd>"+v+"</dd>"; }
       function esc(s){ var d=document.createElement("div"); d.textContent=String(s); return d.innerHTML; }
@@ -987,10 +993,13 @@
           panel.hidden=true; pill.setAttribute("aria-expanded","false");
         }
       });
+      }
+      if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",initDeploy);
+      else initDeploy();
     })();
   </script>
 
-  <button class="deploy-pill" id="deploy-pill" type="button" aria-haspopup="true" aria-expanded="false"><span class="dot"></span>Deploy</button>
+  <button class="deploy-pill" id="deploy-pill" type="button" title="Deployment info" aria-label="Deployment info" aria-haspopup="true" aria-expanded="false"><svg class="rocket" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2c4-1 7-1 8 0 1 1 1 4 0 8l-6 6-8-8zM7 9l-5 2v5l6 1zm8 8-1 7-5-3-1-5zM6 18l-4 4 2 2 4-4z"/></svg>Deploy<span class="dot"></span></button>
   <div class="deploy-panel" id="deploy-panel" hidden role="dialog" aria-label="Deployment info">
     <h3>Deployment</h3>
     <dl id="deploy-facts"><dt>Status</dt><dd>Loading…</dd></dl>
