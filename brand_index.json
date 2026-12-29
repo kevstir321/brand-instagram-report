@@ -45,6 +45,12 @@
    "followers": 84121
   },
   {
+   "name": "BRONSON MFG. Co.",
+   "username": "bronsonmfg",
+   "verified": false,
+   "followers": 94697
+  },
+  {
    "name": "Brooks Brothers",
    "username": "brooksbrothers",
    "verified": true,
@@ -165,6 +171,12 @@
    "followers": 3109221
   },
   {
+   "name": "Jelado",
+   "username": "jelado_official",
+   "verified": false,
+   "followers": 42996
+  },
+  {
    "name": "John Smedley",
    "username": "johnsmedleyknitwear",
    "verified": true,
@@ -205,6 +217,12 @@
    "username": "misterfreedom",
    "verified": false,
    "followers": 17101
+  },
+  {
+   "name": "Momotaro Jeans",
+   "username": "momotarojeans_official",
+   "verified": true,
+   "followers": 340369
   },
   {
    "name": "nanamica ナナミカ",
@@ -249,6 +267,18 @@
    "followers": 250301
   },
   {
+   "name": "Pherrow's",
+   "username": "pherrows_official_tokyo",
+   "verified": false,
+   "followers": 22349
+  },
+  {
+   "name": "Pike Brothers",
+   "username": "pikebrotherscompany",
+   "verified": true,
+   "followers": 46107
+  },
+  {
    "name": "Polo Ralph Lauren",
    "username": "poloralphlauren",
    "verified": true,
@@ -259,6 +289,12 @@
    "username": "privatewhitevc",
    "verified": true,
    "followers": 155348
+  },
+  {
+   "name": "Pure Blue Japan",
+   "username": "pure_blue_japan",
+   "verified": false,
+   "followers": 49269
   },
   {
    "name": "Quaker Marine Supply",
@@ -291,10 +327,28 @@
    "followers": 214948
   },
   {
+   "name": "Samurai Jeans",
+   "username": "samuraijeans",
+   "verified": false,
+   "followers": 113537
+  },
+  {
    "name": "Sid Mashburn",
    "username": "sidmashburn",
    "verified": true,
    "followers": 98199
+  },
+  {
+   "name": "Stevenson Overall Co.",
+   "username": "stevensonoveralls",
+   "verified": false,
+   "followers": 18969
+  },
+  {
+   "name": "Studio D'Artisan",
+   "username": "studiodartisan",
+   "verified": false,
+   "followers": 96568
   },
   {
    "name": "Stüssy",
@@ -333,6 +387,12 @@
    "followers": 295128
   },
   {
+   "name": "Toys McCoy",
+   "username": "toys_mccoy_store",
+   "verified": false,
+   "followers": 71353
+  },
+  {
    "name": "Universal Works",
    "username": "universal_works",
    "verified": true,
@@ -343,6 +403,12 @@
    "username": "visvimwmv",
    "verified": true,
    "followers": 456032
+  },
+  {
+   "name": "Warehouse & Co.",
+   "username": "warehouse.co",
+   "verified": true,
+   "followers": 128505
   },
   {
    "name": "Wax London",
