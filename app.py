@@ -113,6 +113,7 @@ def index():
         window=report.get("window", {}),
         analytics=analytics,
         accounts=load_accounts(),
+        brand_index=load_json("brand_index.json", {}).get("brands", []),
         trends=load_json("trends.json", {"category": [], "color": [], "material": []}),
         garments=sorted(load_json("garments.json", {}).get("entries", []),
                         key=lambda e: e.get("likes", 0), reverse=True),

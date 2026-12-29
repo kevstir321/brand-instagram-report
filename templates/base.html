@@ -265,6 +265,21 @@
     @media (max-width:1180px){.account{grid-column:span 3}}
     @media (max-width:640px){.account{grid-column:span 6}.add-form .field-brand,.add-form .field-handle,.add-form .field-token{grid-column:span 12}}
 
+
+    /* Instagram-like brand search (2026-12-28): verified index, view vs use */
+    .ig-result{cursor:default;padding:6px 8px 6px 12px}
+    .ig-view{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-decoration:none;color:inherit;border-radius:8px}
+    .ig-view:hover .ig-name{color:var(--rust);text-decoration:underline}
+    .ig-avatar{width:38px;height:38px;border-radius:50%;flex:0 0 38px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#b98a4e,#8a4b2a);color:#fff7e8;font-weight:800;font-size:16px}
+    .ig-text{display:flex;flex-direction:column;min-width:0}
+    .ig-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .ig-verified{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#0095f6;color:#fff;font-size:10px;font-weight:900;vertical-align:-2px;margin-left:4px}
+    .ig-tracked{font-size:11px;font-weight:700;color:var(--rust);border:1px solid var(--gold);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+    .ig-ext{color:var(--muted);font-size:12px;margin-left:4px}
+    .ig-select{flex:0 0 auto;border:1px solid var(--rust);background:var(--rust);color:#fff7e8;border-radius:999px;padding:7px 13px;font:700 13px inherit;cursor:pointer}
+    .ig-select:hover{filter:brightness(1.08)}
+    .ig-select:disabled{background:#e8dcc4;border-color:#d8c49a;color:#8a7358;cursor:default}
+
     .deploy-pill{position:fixed;right:14px;bottom:14px;z-index:60;border:1px solid #b98a4e;background:#3e2a18;color:#fff3df;border-radius:999px;padding:8px 14px;font:600 13px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(62,42,24,.35)}
     .deploy-pill:hover{background:#573d22}
     .deploy-pill .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7fc97f;margin-right:7px}
@@ -825,47 +840,105 @@
       });
     });
 
-    /* Instagram search-as-you-type for Add an account */
+    /* Instagram-like search for Add an account.
+       Live client-side search to instagram.com is CORS-blocked and
+       Render server-side search is often 403-blocked, so primary search
+       is a verified brand index (brand_index.json, built via Muse's
+       Instagram connector). Server search remains a fallback only. */
     (function(){
       var input=document.getElementById("ig-search"), box=document.getElementById("ig-results");
       var brand=document.getElementById("add-brand"), handle=document.getElementById("add-handle");
       if(!input||!box||!brand||!handle) return;
+      var index=[];
+      try{ index=JSON.parse(document.getElementById("brand-index-data").textContent||"[]"); }catch(e){}
+      var tracked={};
+      document.querySelectorAll(".account .handle").forEach(function(el){
+        tracked[el.textContent.trim().replace(/^@/,"").toLowerCase()]=true;
+      });
       var timer=null, seq=0;
-      function fmt(n){ if(n==null) return ""; if(n>=1e6) return (n/1e6).toFixed(1)+"M followers";
-        if(n>=1e3) return (n/1e3).toFixed(1)+"K followers"; return n+" followers"; }
+      function fmt(n){ if(n==null) return ""; if(n>=1e6) return (n/1e6).toFixed(1).replace(/\.0$/,"")+"M followers";
+        if(n>=1e3) return (n/1e3).toFixed(1).replace(/\.0$/,"")+"K followers"; return n+" followers"; }
       function note(msg){ box.hidden=false; box.innerHTML=""; var p=document.createElement("p");
         p.className="ig-note"; p.textContent=msg; box.appendChild(p); }
+      function row(u){
+        var wrap=document.createElement("div"); wrap.className="ig-result";
+        var a=document.createElement("a"); a.className="ig-view";
+        a.href="https://www.instagram.com/"+encodeURIComponent(u.username)+"/";
+        a.target="_blank"; a.rel="noopener";
+        a.title="View @"+u.username+" on Instagram";
+        if(u.avatar){ var img=document.createElement("img"); img.src=u.avatar; img.alt=""; img.loading="lazy";
+          img.onerror=function(){ img.replaceWith(avatar()); }; a.appendChild(img); }
+        else a.appendChild(avatar());
+        function avatar(){ var d=document.createElement("span"); d.className="ig-avatar";
+          d.textContent=(u.name||u.username||"?").trim().charAt(0).toUpperCase(); return d; }
+        var t=document.createElement("span"); t.className="ig-text";
+        var n=document.createElement("span"); n.className="ig-name"; n.textContent=u.name||u.username;
+        if(u.verified){ var v=document.createElement("span"); v.className="ig-verified";
+          v.textContent="✓"; v.title="Verified"; n.appendChild(v); }
+        if(tracked[u.username.toLowerCase()]){ var tr=document.createElement("span");
+          tr.className="ig-tracked"; tr.textContent="Tracked"; n.appendChild(tr); }
+        var ext=document.createElement("span"); ext.className="ig-ext"; ext.textContent="↗"; n.appendChild(ext);
+        var h=document.createElement("span"); h.className="ig-handle";
+        h.textContent="@"+u.username+(u.followers!=null?" · "+fmt(u.followers):"");
+        t.appendChild(n); t.appendChild(h); a.appendChild(t); wrap.appendChild(a);
+        var b=document.createElement("button"); b.type="button"; b.className="ig-select";
+        if(tracked[u.username.toLowerCase()]){ b.textContent="Tracked"; b.disabled=true; }
+        else{ b.textContent="Use this";
+          b.addEventListener("click", function(){
+            brand.value=u.name||u.username; handle.value="@"+u.username;
+            input.value=u.name||u.username; box.hidden=true; box.innerHTML="";
+            handle.focus();
+          });
+        }
+        wrap.appendChild(b);
+        return wrap;
+      }
+      function show(list){ box.hidden=false; box.innerHTML="";
+        list.forEach(function(u){ box.appendChild(row(u)); }); }
+      function searchIndex(q){
+        var ql=q.toLowerCase();
+        return index.map(function(u){
+          var name=(u.name||"").toLowerCase(), un=u.username.toLowerCase(), score=-1;
+          if(un===ql) score=100;
+          else if(un.indexOf(ql)===0) score=80;
+          else if(name.indexOf(ql)===0) score=70;
+          else if(name.indexOf(ql)>-1||un.indexOf(ql)>-1) score=50;
+          if(score>-1&&u.verified) score+=5;
+          return {u:u,score:score};
+        }).filter(function(x){return x.score>-1;})
+          .sort(function(a,b){ return b.score-a.score||((b.u.followers||0)-(a.u.followers||0)); })
+          .slice(0,8).map(function(x){return x.u;});
+      }
       input.addEventListener("input", function(){
         var q=input.value.trim().replace(/^@/,"");
-        clearTimeout(timer);
-        if(q.length<3){ box.hidden=true; box.innerHTML=""; return; }
+        clearTimeout(timer); seq++;
+        if(q.length<2){ box.hidden=true; box.innerHTML=""; return; }
+        var hits=searchIndex(q);
+        if(hits.length){ show(hits); return; }
+        if(q.length<3){ note("No matches in the brand list — keep typing, or type the handle manually below."); return; }
+        var mine=seq;
         timer=setTimeout(function(){
-          var mine=++seq;
-          note("Searching Instagram…");
+          if(mine!==seq) return;
+          note("No matches in the brand list — checking Instagram…");
           fetch("/api/instagram-search?q="+encodeURIComponent(q))
             .then(function(r){ return r.json(); })
             .then(function(d){
               if(mine!==seq) return;
-              if(!d.available){ note("Instagram search unavailable right now — type the handle manually below."); return; }
-              if(!d.results.length){ note("No matching accounts — check the spelling or type the handle manually."); return; }
+              if(d.available&&d.results.length){ show(d.results); return; }
               box.hidden=false; box.innerHTML="";
-              d.results.forEach(function(u){
-                var b=document.createElement("button"); b.type="button"; b.className="ig-result";
-                if(u.avatar){ var img=document.createElement("img"); img.src=u.avatar; img.alt=""; img.loading="lazy"; b.appendChild(img); }
-                var t=document.createElement("span");
-                var n=document.createElement("span"); n.className="ig-name";
-                n.textContent=u.name+(u.verified?" ✓":"");
-                var h=document.createElement("span"); h.className="ig-handle";
-                h.textContent=" @"+u.username+(u.followers!=null?" · "+fmt(u.followers):"");
-                t.appendChild(n); t.appendChild(h); b.appendChild(t);
-                b.addEventListener("click", function(){
-                  brand.value=u.name; handle.value="@"+u.username;
-                  input.value=u.name; box.hidden=true; box.innerHTML="";
-                });
-                box.appendChild(b);
-              });
+              var p=document.createElement("p"); p.className="ig-note";
+              p.textContent="Not in the brand list, and Instagram search is unavailable right now — type the handle manually below";
+              if(/^[A-Za-z0-9._]{1,30}$/.test(q)){
+                p.appendChild(document.createTextNode(", or "));
+                var a=document.createElement("a");
+                a.href="https://www.instagram.com/"+encodeURIComponent(q)+"/";
+                a.target="_blank"; a.rel="noopener"; a.textContent="view @"+q+" on Instagram ↗";
+                p.appendChild(a);
+              }
+              p.appendChild(document.createTextNode("."));
+              box.appendChild(p);
             })
-            .catch(function(){ if(mine===seq) note("Instagram search unavailable right now — type the handle manually below."); });
+            .catch(function(){ if(mine===seq) note("Not in the brand list, and Instagram search is unavailable right now — type the handle manually below."); });
         }, 350);
       });
     })();
