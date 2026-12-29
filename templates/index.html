@@ -7,6 +7,7 @@
       <h1>Tagged Daily Winners</h1>
       <p class="lede">People wearing the brands, ranked by likes — by day, or top post per brand.</p>
       <div class="date-hero">
+       <div class="date-main">
         <p class="date-hero-label">Showing</p>
         <p class="big-date" id="big-date">Latest day</p>
         <p class="date-hero-sub">{{ window.get('label','Last 24 hours') }}</p>
@@ -17,6 +18,7 @@
           </label>
           <button type="button" class="day-nav-btn" id="day-next" disabled>Next day ›</button>
         </nav>
+       </div>
         <div class="cal-wrap">
           <button type="button" class="cal-toggle" id="cal-toggle" aria-expanded="true" aria-controls="cal-body">📅 Calendar <span class="chev" aria-hidden="true">▾</span></button>
           <div id="cal-body">
@@ -171,9 +173,9 @@
       <p class="item" style="font-size:17px">{{ g.item }}</p>
       <p class="meta-line">{{ g.brand }} · {{ g.date }} · {{ "{:,}".format(g.likes) }} likes</p>
       <span class="tags">
-        <span class="tag">{{ g.category }}</span>
+        {% if g.product %}<span class="tag tag-product">{{ g.product }}</span>{% endif %}
+        <span class="tag">{% if g.material and g.material != 'unknown' %}{{ g.material }} · {% endif %}{{ g.category }}</span>
         <span class="tag">{{ g.color }}</span>
-        <span class="tag">{{ g.material }}</span>
       </span>
       <p class="view">View post on Instagram →</p>
     </a>
