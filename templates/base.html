@@ -360,7 +360,10 @@
     .tracked-row input{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;width:80px}
     .tracked-asof{font-size:12px;color:var(--muted);margin:8px 2px 4px}
     .collapse-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;background:none;border:0;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;padding:8px 10px;margin:0 -10px;color:inherit;text-align:left}
-    .collapse-toggle:hover{background:#f7ecd8;color:var(--rust)}
+    .collapse-toggle:hover{background:var(--cal-range);color:var(--rust)}
+    .collapse-toggle.cell-head{margin:0 0 8px}
+    .collapse-body-contents{display:contents}
+    .collapse-body-contents[hidden]{display:none}
     .collapse-toggle .chev{display:inline-block;transition:transform .2s;color:var(--rust)}
     .collapse-toggle[aria-expanded="false"] .chev{transform:rotate(-90deg)}
     .chip-row .collapse-toggle{flex:1 0 100%;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
@@ -1038,21 +1041,30 @@
         }
       }
     })();
-      document.querySelectorAll("h2.section-title").forEach(function(h){
-      h.addEventListener("click", function(){
+      document.querySelectorAll("h2.section-title, .day h2").forEach(function(h){
+      h.setAttribute("role","button");
+      h.setAttribute("tabindex","0");
+      h.setAttribute("aria-expanded","true");
+      function toggleSection(){
         if(h.id==="daily-winners-title"){
           var hideD = !h.classList.contains("collapsed-head");
           h.classList.toggle("collapsed-head", hideD);
+          h.setAttribute("aria-expanded", hideD ? "false" : "true");
           document.querySelectorAll("[data-daily-collapse]").forEach(function(el){ el.style.display = hideD ? "none" : ""; });
           return;
         }
         var wrap = h.parentElement;
         var el = wrap.nextElementSibling, hide = !h.classList.contains("collapsed-head");
         h.classList.toggle("collapsed-head", hide);
-        while(el && !(el.querySelector && el.querySelector("h2.section-title"))){
+        h.setAttribute("aria-expanded", hide ? "false" : "true");
+        while(el && el.tagName!=="FOOTER" && !el.classList.contains("day") && !(el.querySelector && el.querySelector("h2.section-title"))){
           el.style.display = hide ? "none" : "";
           el = el.nextElementSibling;
         }
+      }
+      h.addEventListener("click", toggleSection);
+      h.addEventListener("keydown", function(e){
+        if(e.key==="Enter" || e.key===" "){ e.preventDefault(); toggleSection(); }
       });
     });
 
@@ -1261,8 +1273,13 @@
         btn.addEventListener("click",function(){
           var open=btn.getAttribute("aria-expanded")==="true";
           btn.setAttribute("aria-expanded",open?"false":"true");
-          var group=btn.closest(".trend-group")||btn.closest(".suggest-wrap");
-          if(group){ var body=group.querySelector(".collapse-body"); if(body) body.hidden=open; return; }
+          var controls=btn.getAttribute("aria-controls");
+          var body=controls?document.getElementById(controls):null;
+          if(!body){
+            var group=btn.closest(".collapsible");
+            if(group) body=group.querySelector(":scope > .collapse-body")||group.querySelector(".collapse-body");
+          }
+          if(body){ body.hidden=open; return; }
           var row=btn.closest(".chip-row");
           if(row){ row.querySelectorAll(".chip").forEach(function(c){c.hidden=open;}); }
         });
