@@ -46,6 +46,8 @@
     .date-hero-label{margin:0;letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--rust);font-weight:800}
     .big-date{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(36px,6vw,60px);line-height:1.05;margin:4px 0 6px;color:var(--text)}
     .date-hero-sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+    .date-meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 2px}
+    .date-main h2.daily-title{margin:14px 0 4px}
     .day-nav{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
     .day-nav-btn{flex:1 1 140px;min-height:54px;border:2px solid var(--rust);background:var(--rust);color:#fff8ec;border-radius:14px;font:inherit;font-size:17px;font-weight:800;cursor:pointer;padding:12px 16px}
     .day-nav-btn:disabled{background:transparent;color:var(--muted);border-color:var(--line);cursor:default}
@@ -1038,6 +1040,12 @@
     })();
       document.querySelectorAll("h2.section-title").forEach(function(h){
       h.addEventListener("click", function(){
+        if(h.id==="daily-winners-title"){
+          var hideD = !h.classList.contains("collapsed-head");
+          h.classList.toggle("collapsed-head", hideD);
+          document.querySelectorAll("[data-daily-collapse]").forEach(function(el){ el.style.display = hideD ? "none" : ""; });
+          return;
+        }
         var wrap = h.parentElement;
         var el = wrap.nextElementSibling, hide = !h.classList.contains("collapsed-head");
         h.classList.toggle("collapsed-head", hide);

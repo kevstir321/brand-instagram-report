@@ -27,6 +27,13 @@
         <button class="tb-btn" data-sort="newest">Newest</button>
         <button class="tb-btn active" data-sort="brand">Top per brand</button>
       </div>
+        <div class="meta date-meta">
+          <span class="pill"><strong>Analytics</strong> {{ analytics.get('window','Rolling 30 days') }}</span>
+          <span class="pill"><strong>Updated</strong> {{ window.get('updated','') }}</span>
+        </div>
+        <h2 class="section-title daily-title" id="daily-winners-title">Daily winners</h2>
+        <p class="section-sub">Tagged posts in a tile grid. Pick a range, sort, tap a tile to expand and slide through.</p>
+        <p class="section-sub" id="grid-meta"></p>
        </div>
         <div class="cal-wrap">
           <button type="button" class="cal-toggle" id="cal-toggle" aria-expanded="true" aria-controls="cal-body">📅 Calendar <span class="chev" aria-hidden="true">▾</span></button>
@@ -45,14 +52,7 @@
       <hr class="rule">
     </header>
 
-    <div class="meta span-12">
-      <span class="pill"><strong>Analytics</strong> {{ analytics.get('window','Rolling 30 days') }}</span>
-      <span class="pill"><strong>Updated</strong> {{ window.get('updated','') }}</span>
-    </div>
-
-    <div class="span-12">
-      <h2 class="section-title">Daily winners</h2>
-      <p class="section-sub">Tagged posts in a tile grid. Pick a range, sort, tap a tile to expand and slide through.</p>
+    <div class="span-12" data-daily-collapse>
   <div class="toolbar" role="group" aria-label="Post size">
       <span class="tb-label">Post size</span>
       <button class="tb-btn" data-size="s">Small</button>
@@ -60,9 +60,8 @@
       <button class="tb-btn" data-size="l">Large</button>
       <span class="tb-label">Tap a section title to collapse</span>
     </div>
-      <p class="section-sub" id="grid-meta"></p>
     </div>
-    <div class="span-12"><div id="tile-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px"></div></div>
+    <div class="span-12" data-daily-collapse><div id="tile-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px"></div></div>
     <script id="posts-data" type="application/json">{{ garments | selectattr('tagged') | list | tojson }}</script>
     <script id="all-posts-data" type="application/json">{{ garments | tojson }}</script>
 
