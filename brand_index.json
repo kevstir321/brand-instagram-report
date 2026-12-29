@@ -45,6 +45,12 @@
    "followers": 84121
   },
   {
+   "name": "Brooks Brothers",
+   "username": "brooksbrothers",
+   "verified": true,
+   "followers": 487441
+  },
+  {
    "name": "Buck Mason",
    "username": "buckmason",
    "verified": true,
@@ -123,6 +129,18 @@
    "followers": 1257
   },
   {
+   "name": "Gant",
+   "username": "gant",
+   "verified": true,
+   "followers": 702883
+  },
+  {
+   "name": "Gitman Vintage",
+   "username": "gitmanvintage",
+   "verified": true,
+   "followers": 72572
+  },
+  {
    "name": "Good Art HLYWD",
    "username": "goodarthlywd",
    "verified": false,
@@ -133,6 +151,12 @@
    "username": "ironheartdenim",
    "verified": true,
    "followers": 211801
+  },
+  {
+   "name": "J. Press",
+   "username": "jpress",
+   "verified": true,
+   "followers": 143958
   },
   {
    "name": "J.Crew",
@@ -165,6 +189,12 @@
    "followers": 10556608
   },
   {
+   "name": "Mercer & Sons",
+   "username": "mercershirtmakers",
+   "verified": false,
+   "followers": 6013
+  },
+  {
    "name": "Merz b. Schwanen",
    "username": "merzbschwanen",
    "verified": true,
@@ -189,6 +219,12 @@
    "followers": 80990
   },
   {
+   "name": "O'Connell's Clothing",
+   "username": "oconnellsclothing",
+   "verified": false,
+   "followers": 14088
+  },
+  {
    "name": "Oliver Spencer",
    "username": "oliverspencer",
    "verified": true,
@@ -211,6 +247,12 @@
    "username": "percival_menswear",
    "verified": true,
    "followers": 250301
+  },
+  {
+   "name": "Polo Ralph Lauren",
+   "username": "poloralphlauren",
+   "verified": true,
+   "followers": 10536205
   },
   {
    "name": "Private White V.C.",
@@ -243,6 +285,18 @@
    "followers": 105613
   },
   {
+   "name": "Rowing Blazers",
+   "username": "rowingblazers",
+   "verified": true,
+   "followers": 214948
+  },
+  {
+   "name": "Sid Mashburn",
+   "username": "sidmashburn",
+   "verified": true,
+   "followers": 98199
+  },
+  {
    "name": "Stüssy",
    "username": "stussy",
    "verified": true,
@@ -259,6 +313,12 @@
    "username": "tellason",
    "verified": false,
    "followers": 71562
+  },
+  {
+   "name": "The Andover Shop",
+   "username": "the_andover_shop",
+   "verified": false,
+   "followers": 15126
   },
   {
    "name": "The Real McCoy's",
