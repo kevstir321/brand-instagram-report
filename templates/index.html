@@ -89,7 +89,7 @@
       <button class="chip trend-range active" data-days="30">30 days</button>
       <button class="chip trend-range" data-days="365">1 year</button></div>
     <div class="chart-wrap" id="trend-charts" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px">
-      <div class="trend-group"><p style="margin:0 0 6px;font-weight:700">Trending garments</p>
+      <div class="trend-group collapsible"><p style="margin:0 0 6px;font-weight:700"><button type="button" class="collapse-toggle" aria-expanded="true">Trending garments <span class="chev" aria-hidden="true">▾</span></button></p><div class="collapse-body">
       <p style="margin:0 0 10px"><button class="chip group-sort active" data-sortby="avg">avg</button>
       <button class="chip group-sort" data-sortby="count">posts</button>
       <button class="chip group-sort" data-sortby="name">A–Z</button></p>
@@ -100,8 +100,8 @@
         <span style="background:#f3e9d7;border-radius:999px;height:18px;overflow:hidden"><span style="display:block;height:100%;width:{{ (100 * row.avg_likes / mx) | round(1) }}%;background:var(--rust);border-radius:999px"></span></span>
         <span><b>{{ row.avg_likes }}</b> · {{ row.count }}x</span>
       </button>
-      {% endfor %}</div>
-      <div class="trend-group"><p style="margin:0 0 6px;font-weight:700">Trending colors</p>
+      {% endfor %}</div></div>
+      <div class="trend-group collapsible"><p style="margin:0 0 6px;font-weight:700"><button type="button" class="collapse-toggle" aria-expanded="true">Trending colors <span class="chev" aria-hidden="true">▾</span></button></p><div class="collapse-body">
       <p style="margin:0 0 10px"><button class="chip group-sort active" data-sortby="avg">avg</button>
       <button class="chip group-sort" data-sortby="count">posts</button>
       <button class="chip group-sort" data-sortby="name">A–Z</button></p>
@@ -112,8 +112,8 @@
         <span style="background:#f3e9d7;border-radius:999px;height:18px;overflow:hidden"><span style="display:block;height:100%;width:{{ (100 * row.avg_likes / mx) | round(1) }}%;background:var(--rust);border-radius:999px"></span></span>
         <span><b>{{ row.avg_likes }}</b> · {{ row.count }}x</span>
       </button>
-      {% endfor %}</div>
-      <div class="trend-group"><p style="margin:0 0 6px;font-weight:700">Trending materials</p>
+      {% endfor %}</div></div>
+      <div class="trend-group collapsible"><p style="margin:0 0 6px;font-weight:700"><button type="button" class="collapse-toggle" aria-expanded="true">Trending materials <span class="chev" aria-hidden="true">▾</span></button></p><div class="collapse-body">
       <p style="margin:0 0 10px"><button class="chip group-sort active" data-sortby="avg">avg</button>
       <button class="chip group-sort" data-sortby="count">posts</button>
       <button class="chip group-sort" data-sortby="name">A–Z</button></p>
@@ -124,24 +124,24 @@
         <span style="background:#f3e9d7;border-radius:999px;height:18px;overflow:hidden"><span style="display:block;height:100%;width:{{ (100 * row.avg_likes / mx) | round(1) }}%;background:var(--rust);border-radius:999px"></span></span>
         <span><b>{{ row.avg_likes }}</b> · {{ row.count }}x</span>
       </button>
-      {% endfor %}</div>
+      {% endfor %}</div></div>
     </div>
 
-    <div class="chip-row" id="trend-explorer">
-      <span class="chip-label">Garments</span>
+    <div class="chip-row collapsible" id="trend-explorer">
+      <button type="button" class="collapse-toggle chip-label" aria-expanded="true">Garments <span class="chev" aria-hidden="true">▾</span></button>
       <button class="chip active" data-filter-type="all" data-filter-value="">All posts</button>
       {% for row in trends.category[:12] %}
       <button class="chip" data-filter-type="category" data-filter-value="{{ row.name }}">{{ row.name }} · {{ row.count }}</button>
       {% endfor %}
     </div>
-    <div class="chip-row">
-      <span class="chip-label">Colors</span>
+    <div class="chip-row collapsible">
+      <button type="button" class="collapse-toggle chip-label" aria-expanded="true">Colors <span class="chev" aria-hidden="true">▾</span></button>
       {% for row in trends.color[:7] %}
       <button class="chip" data-filter-type="color" data-filter-value="{{ row.name }}">{{ row.name }} · {{ row.count }}</button>
       {% endfor %}
     </div>
-    <div class="chip-row">
-      <span class="chip-label">Materials</span>
+    <div class="chip-row collapsible">
+      <button type="button" class="collapse-toggle chip-label" aria-expanded="true">Materials <span class="chev" aria-hidden="true">▾</span></button>
       {% for row in trends.material[:7] %}
       <button class="chip" data-filter-type="material" data-filter-value="{{ row.name }}">{{ row.name }} · {{ row.count }}</button>
       {% endfor %}
@@ -171,18 +171,36 @@
       <p class="section-sub">Add a brand and it joins the daily collection, ranking, and analytics from the next report.</p>
     </div>
     {% if notice %}<p class="notice">{{ notice }}</p>{% endif %}
-    {% for account in accounts %}
-    <div class="account">
-      <p class="brand">{{ account.brand }}</p>
-      <p class="handle">{{ account.handle }}</p>
-      <form method="post" action="{{ url_for('delete_account', handle=account.handle.lstrip('@')) }}">
-        {% if admin_required %}
-        <input name="token" type="password" placeholder="Admin token" aria-label="Admin token to remove {{ account.brand }}" required>
-        {% endif %}
-        <button class="remove" type="submit">Remove</button>
-      </form>
+    <div class="tracked-list span-12" id="tracked-list">
+      <div class="tracked-head" role="row">
+        <button type="button" class="tracked-sort" data-sort="name">Brand <span aria-hidden="true">↕</span></button>
+        <button type="button" class="tracked-sort" data-sort="followers">Followers <span aria-hidden="true">↓</span></button>
+        <span class="tracked-col-posts">Posts</span>
+        <button type="button" class="tracked-sort" data-sort="based">Based in <span aria-hidden="true">↕</span></button>
+        <span></span>
+      </div>
+      <div id="tracked-rows">
+      {% for account in accounts %}
+      {% set m = tracked_meta.get(account.handle.lstrip('@').lower(), {}) %}
+      <div class="tracked-row" data-name="{{ account.brand|lower }}" data-followers="{{ m.get('followers', -1) }}" data-based="{{ m.get('based_in','')|lower }}">
+        <span class="tracked-icon" style="background:{{ m.get('color','#8a5a33') }}" aria-hidden="true">{{ account.brand[:1] }}</span>
+        <span class="tracked-main">
+          <span class="tracked-brand">{{ account.brand }}{% if m.get('verified') %} <span class="ig-verified" title="Verified">✓</span>{% endif %}</span>
+          <a class="tracked-handle" href="https://www.instagram.com/{{ account.handle.lstrip('@') }}/" target="_blank" rel="noopener">{{ account.handle }} ↗</a>
+          {% if m.get('note') %}<span class="tracked-note">⚠ {{ m.note }}</span>{% endif %}
+        </span>
+        <span class="tracked-followers">{% if m.get('followers') is not none and m.get('followers') is defined %}{{ "{:,}".format(m.followers) }}{% else %}—{% endif %}</span>
+        <span class="tracked-posts">{% if m.get('posts') is defined %}{{ "{:,}".format(m.posts) }}{% else %}—{% endif %}</span>
+        <span class="tracked-based">{{ m.get('based_in','—') }}</span>
+        <form method="post" action="{{ url_for('delete_account', handle=account.handle.lstrip('@')) }}">
+          {% if admin_required %}<input name="token" type="password" placeholder="Token" aria-label="Admin token to remove {{ account.brand }}" required>{% endif %}
+          <button class="remove" type="submit">Remove</button>
+        </form>
+      </div>
+      {% endfor %}
+      </div>
+      {% if tracked_meta_as_of %}<p class="tracked-asof">Followers/posts as of {{ tracked_meta_as_of }}</p>{% endif %}
     </div>
-    {% endfor %}
     <section class="add-account is-collapsed" id="add-account">
       <button type="button" class="add-account-toggle" id="add-account-toggle" aria-expanded="false" aria-controls="add-account-body">
         <span class="add-account-plus" aria-hidden="true">+</span>

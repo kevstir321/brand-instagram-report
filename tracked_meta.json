@@ -1,0 +1,70 @@
+{
+  "as_of": "2026-12-28",
+  "source": "Instagram profile lookup via Muse connector; based_in is brand HQ/home city",
+  "accounts": {
+    "buckmason": {
+      "followers": 360534,
+      "posts": 1587,
+      "verified": true,
+      "based_in": "Los Angeles, CA",
+      "color": "#8a5a33"
+    },
+    "doublerl": {
+      "followers": 392254,
+      "posts": 1810,
+      "verified": true,
+      "based_in": "New York, NY",
+      "color": "#5b3a29"
+    },
+    "drakesdiary": {
+      "followers": 424205,
+      "posts": 7179,
+      "verified": false,
+      "based_in": "London, UK",
+      "color": "#31556e"
+    },
+    "ironheartdenim": {
+      "followers": 211803,
+      "posts": 5581,
+      "verified": true,
+      "based_in": "Hachioji, Japan",
+      "color": "#374151"
+    },
+    "fullcountofficial": {
+      "followers": 1257,
+      "posts": 119,
+      "verified": false,
+      "based_in": "Quebec City, Canada",
+      "note": "Account is a punk band, not Fullcount denim",
+      "color": "#7f1d1d"
+    },
+    "merzbschwanen": {
+      "followers": 168454,
+      "posts": 428,
+      "verified": true,
+      "based_in": "Albstadt, Germany",
+      "color": "#6b705c"
+    },
+    "3sixteen": {
+      "followers": 157926,
+      "posts": 3356,
+      "verified": true,
+      "based_in": "New York, NY",
+      "color": "#1f2937"
+    },
+    "goodarthlywd": {
+      "followers": 119788,
+      "posts": 3027,
+      "verified": false,
+      "based_in": "Los Angeles, CA",
+      "color": "#92400e"
+    },
+    "wythenewyork": {
+      "followers": 46053,
+      "posts": 659,
+      "verified": false,
+      "based_in": "New York, NY",
+      "color": "#7c5c3e"
+    }
+  }
+}

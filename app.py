@@ -113,6 +113,8 @@ def index():
         window=report.get("window", {}),
         analytics=analytics,
         accounts=load_accounts(),
+        tracked_meta=load_json("tracked_meta.json", {}).get("accounts", {}),
+        tracked_meta_as_of=load_json("tracked_meta.json", {}).get("as_of", ""),
         brand_index=load_json("brand_index.json", {}).get("brands", []),
         trends=load_json("trends.json", {"category": [], "color": [], "material": []}),
         garments=sorted(load_json("garments.json", {}).get("entries", []),

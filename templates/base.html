@@ -299,7 +299,33 @@
     .deploy-panel .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
     .deploy-panel button{border:1px solid #b98a4e;background:#fff3df;color:#3e2a18;border-radius:999px;padding:7px 12px;font:600 13px system-ui,sans-serif;cursor:pointer}
     .deploy-note{color:var(--muted,#8a7358);font-size:12.5px;margin:8px 0 0}
-  </style>
+  
+    .tracked-list{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px 14px}
+    .tracked-head,.tracked-row{display:grid;grid-template-columns:minmax(190px,1.6fr) 110px 80px minmax(130px,1fr) auto;gap:12px;align-items:center;padding:9px 2px}
+    .tracked-head{border-bottom:2px solid var(--line);font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+    .tracked-sort{background:none;border:0;font:inherit;color:inherit;cursor:pointer;text-align:left;padding:2px 0;font-weight:700}
+    .tracked-sort:hover{color:var(--rust)}
+    .tracked-row{border-bottom:1px solid var(--line)}
+    .tracked-row:last-child{border-bottom:0}
+    .tracked-row{grid-template-columns:38px minmax(160px,1.6fr) 110px 80px minmax(130px,1fr) auto}
+    .tracked-head{padding-left:50px}
+    .tracked-icon{width:38px;height:38px;border-radius:50%;color:#fff8ec;display:inline-flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:18px}
+    .tracked-main{display:flex;flex-direction:column;min-width:0}
+    .tracked-brand{font-family:Georgia,serif;font-size:17px;line-height:1.15}
+    .tracked-handle{font-size:13px;color:var(--muted);text-decoration:none}
+    .tracked-handle:hover{color:var(--rust);text-decoration:underline}
+    .tracked-note{font-size:12px;color:#9a3412}
+    .tracked-followers,.tracked-posts{font-variant-numeric:tabular-nums}
+    .tracked-based{color:var(--muted)}
+    .tracked-row form{display:flex;gap:6px;margin:0}
+    .tracked-row input{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;width:80px}
+    .tracked-asof{font-size:12px;color:var(--muted);margin:8px 2px 4px}
+    .collapse-toggle{background:none;border:0;font:inherit;font-weight:700;cursor:pointer;padding:2px 0;color:inherit;text-align:left}
+    .collapse-toggle .chev{display:inline-block;transition:transform .2s;color:var(--rust)}
+    .collapse-toggle[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+    .chip-row .collapse-toggle{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+    @media (max-width:760px){.tracked-head{display:none}.tracked-row{grid-template-columns:38px 1fr auto;grid-template-areas:"icon main form" "icon meta meta"}.tracked-icon{grid-area:icon}.tracked-main{grid-area:main}.tracked-row form{grid-area:form}.tracked-followers{grid-area:meta}.tracked-followers::after{content:" followers"}.tracked-posts,.tracked-based{display:none}}
+</style>
 </head>
 <body>
   <div class="toolbar" role="group" aria-label="Post size">
@@ -859,7 +885,7 @@
       var index=[];
       try{ index=JSON.parse(document.getElementById("brand-index-data").textContent||"[]"); }catch(e){}
       var tracked={};
-      document.querySelectorAll(".account .handle").forEach(function(el){
+      document.querySelectorAll(".tracked-handle").forEach(function(el){
         tracked[el.textContent.trim().replace(/^@/,"").toLowerCase()]=true;
       });
       var timer=null, seq=0;
@@ -947,6 +973,42 @@
             })
             .catch(function(){ if(mine===seq) note("Not in the brand list, and Instagram search is unavailable right now — type the handle manually below."); });
         }, 350);
+      });
+    })();
+
+
+    /* Tracked accounts sort + collapsible trending/filter sections */
+    (function(){
+      var rowsBox=document.getElementById("tracked-rows");
+      if(rowsBox){
+        var dir={followers:-1};
+        function sortBy(key){
+          var rows=Array.prototype.slice.call(rowsBox.children);
+          dir[key]=dir[key]===-1?1:-1; if(key==="followers"&&dir[key]===1&&!sortBy.touched){dir[key]=-1;} sortBy.touched=true;
+          rows.sort(function(a,b){
+            if(key==="followers") return dir[key]*((+a.dataset.followers)-(+b.dataset.followers));
+            return dir[key]*String(a.dataset[key]||"").localeCompare(String(b.dataset[key]||""));
+          });
+          rows.forEach(function(r){rowsBox.appendChild(r);});
+          document.querySelectorAll(".tracked-sort").forEach(function(btn){
+            var arrow=btn.querySelector("span"); if(!arrow) return;
+            arrow.textContent=btn.dataset.sort===key?(dir[key]===-1?"↓":"↑"):"↕";
+          });
+        }
+        document.querySelectorAll(".tracked-sort").forEach(function(btn){
+          btn.addEventListener("click",function(){sortBy(btn.dataset.sort);});
+        });
+        sortBy("followers");
+      }
+      document.querySelectorAll(".collapsible .collapse-toggle").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          var open=btn.getAttribute("aria-expanded")==="true";
+          btn.setAttribute("aria-expanded",open?"false":"true");
+          var group=btn.closest(".trend-group");
+          if(group){ var body=group.querySelector(".collapse-body"); if(body) body.hidden=open; return; }
+          var row=btn.closest(".chip-row");
+          if(row){ row.querySelectorAll(".chip").forEach(function(c){c.hidden=open;}); }
+        });
       });
     })();
 
