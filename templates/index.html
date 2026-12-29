@@ -17,6 +17,19 @@
           </label>
           <button type="button" class="day-nav-btn" id="day-next" disabled>Next day ›</button>
         </nav>
+        <div class="cal-wrap">
+          <button type="button" class="cal-toggle" id="cal-toggle" aria-expanded="true" aria-controls="cal-body">📅 Calendar <span class="chev" aria-hidden="true">▾</span></button>
+          <div id="cal-body">
+            <div class="cal-head">
+              <button type="button" class="cal-arrow" id="cal-prev" aria-label="Previous month">‹</button>
+              <p class="cal-title" id="cal-title"></p>
+              <button type="button" class="cal-arrow" id="cal-next" aria-label="Next month">›</button>
+            </div>
+            <div class="cal-grid cal-dow" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+            <div class="cal-grid" id="cal-grid"></div>
+            <p class="cal-legend">Highlighted = timeframe you are viewing · number = posts that day · click a day to jump to it</p>
+          </div>
+        </div>
       </div>
       <hr class="rule">
     </header>
@@ -127,6 +140,11 @@
       {% endfor %}</div></div>
     </div>
 
+    <div class="chip-row" style="align-items:center">
+      <button type="button" class="chip" id="hide-official" aria-pressed="false" title="Hide posts from official brand accounts (tracked brands + brand index); retailers and people stay">Hide official accounts</button>
+      <span id="official-meta" style="color:var(--muted);font-size:14px"></span>
+    </div>
+    <script id="official-handles" type="application/json">{{ (accounts | map(attribute='handle') | list + brand_index | map(attribute='username') | list) | tojson }}</script>
     <div class="chip-row collapsible" id="trend-explorer">
       <button type="button" class="collapse-toggle chip-label" aria-expanded="true">Garments <span class="chev" aria-hidden="true">▾</span></button>
       <button class="chip active" data-filter-type="all" data-filter-value="">All posts</button>
@@ -148,7 +166,7 @@
     </div>
     {% for g in garments %}
     <a class="garment" href="{{ g.url }}" data-url="{{ g.url }}" target="_blank" rel="noopener"
-       data-category="{{ g.category }}" data-color="{{ g.color }}" data-material="{{ g.material }}">
+       data-category="{{ g.category }}" data-color="{{ g.color }}" data-material="{{ g.material }}" data-poster="{{ g.poster or '' }}">
       {% if g.preview %}<img src="{{ image_url(g.preview) }}" alt="" loading="lazy" style="width:84px;height:84px;object-fit:cover;border-radius:12px;float:left;margin:0 12px 8px 0">{% endif %}
       <p class="item" style="font-size:17px">{{ g.item }}</p>
       <p class="meta-line">{{ g.brand }} · {{ g.date }} · {{ "{:,}".format(g.likes) }} likes</p>

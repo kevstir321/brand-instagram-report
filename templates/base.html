@@ -57,6 +57,25 @@
     .day-select-wrap select:focus{outline:none;border-color:var(--rust);
       box-shadow:0 0 0 4px rgba(160,82,45,.22),0 8px 22px rgba(62,42,24,.14)}
     .day-select-wrap select option{background:#fffdf7;color:var(--text);font-weight:600}
+    .cal-wrap{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+    .cal-toggle{border:1px solid var(--line);background:#fff8ec;color:var(--text);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+    .cal-toggle:hover{border-color:var(--rust);color:var(--rust)}
+    .cal-head{display:flex;align-items:center;justify-content:space-between;max-width:420px;margin:10px auto 6px}
+    .cal-title{margin:0;font-family:Georgia,serif;font-size:20px;font-weight:700}
+    .cal-arrow{width:38px;height:38px;border-radius:50%;border:2px solid var(--rust);background:var(--rust);color:#fff8ec;font-size:20px;font-weight:800;cursor:pointer;line-height:1}
+    .cal-arrow:disabled{background:transparent;color:var(--muted);border-color:var(--line);cursor:default}
+    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:420px;margin:0 auto}
+    .cal-dow span{text-align:center;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:2px 0}
+    .cal-day{position:relative;border:1px solid transparent;background:transparent;border-radius:10px;min-height:44px;font:inherit;color:var(--muted);cursor:default;padding:4px 0 12px}
+    .cal-day .n{display:block;font-size:15px;font-weight:600}
+    .cal-day .c{position:absolute;left:0;right:0;bottom:3px;font-size:10px;font-weight:800;color:var(--rust)}
+    .cal-day.has{color:var(--text);cursor:pointer;border-color:var(--line);background:#fffdf7}
+    .cal-day.has:hover{border-color:var(--rust)}
+    .cal-day.in-range{background:#f3e0c8;border-color:var(--gold)}
+    .cal-day.selected{background:var(--rust);color:#fff8ec;border-color:var(--rust)}
+    .cal-day.selected .c{color:#ffe2b8}
+    .cal-day.latest{box-shadow:inset 0 0 0 2px var(--gold)}
+    .cal-legend{text-align:center;color:var(--muted);font-size:12.5px;margin:8px auto 0;max-width:420px}
     .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
     .rule{border:0;border-top:3px double var(--gold);margin:10px 0 0}
     .meta{display:flex;flex-wrap:wrap;gap:10px}
@@ -290,7 +309,7 @@
     .deploy-pill:hover{background:#573d22}
     .deploy-pill .rocket{width:24px;height:24px;flex:0 0 24px;fill:currentColor}
     .deploy-panel[hidden]{display:none!important}
-    .deploy-panel{position:fixed;right:14px;bottom:62px;z-index:999;pointer-events:auto;width:min(340px,calc(100vw - 28px));background:var(--panel,#fffaf0);color:var(--ink,#3e2a18);border:1px solid #d8bd93;border-radius:16px;box-shadow:0 18px 50px rgba(62,42,24,.35);padding:16px 18px;font:14px/1.5 system-ui,sans-serif}
+    .deploy-panel{position:fixed;right:14px;bottom:62px;z-index:999;pointer-events:auto;width:min(390px,calc(100vw - 28px));max-height:calc(100vh - 90px);overflow:auto;background:var(--panel,#fffaf0);color:var(--ink,#3e2a18);border:1px solid #d8bd93;border-radius:16px;box-shadow:0 18px 50px rgba(62,42,24,.35);padding:16px 18px;font:14px/1.5 system-ui,sans-serif}
     .deploy-panel h3{font-family:Georgia,serif;margin:0 0 8px;font-size:20px}
     .deploy-panel dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 10px}
     .deploy-panel dt{color:var(--muted,#8a7358);font-weight:600}
@@ -299,6 +318,16 @@
     .deploy-panel .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
     .deploy-panel button{border:1px solid #b98a4e;background:#fff3df;color:#3e2a18;border-radius:999px;padding:7px 12px;font:600 13px system-ui,sans-serif;cursor:pointer}
     .deploy-note{color:var(--muted,#8a7358);font-size:12.5px;margin:8px 0 0}
+    .deploy-status{font-weight:800;margin:0 0 8px}
+    .deploy-status.ok{color:#4c7a3f}.deploy-status.wait{color:#9a5b2e}
+    .deploy-stages{list-style:none;margin:0 0 12px;padding:0}
+    .deploy-stages li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #eadfc8}
+    .deploy-stages .st{font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+    .deploy-stages .st.done{color:#4c7a3f}.deploy-stages .st.running{color:#9a5b2e}.deploy-stages .st.waiting{color:var(--muted,#8a7358)}
+    .deploy-history{list-style:none;margin:0 0 10px;padding:0}
+    .deploy-history li{padding:6px 0;border-bottom:1px solid #eadfc8}
+    .deploy-history .when{color:var(--muted,#8a7358);font-size:12px;display:block}
+    .deploy-panel h4{margin:12px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted,#8a7358)}
   
     .tracked-list{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px 14px}
     .tracked-head,.tracked-row{display:grid;grid-template-columns:minmax(190px,1.6fr) 110px 80px minmax(130px,1fr) auto;gap:12px;align-items:center;padding:9px 2px}
@@ -367,17 +396,32 @@
     (function () {
       var cards = Array.prototype.slice.call(document.querySelectorAll(".garment"));
       var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+      var officialSet = {};
+      try {
+        JSON.parse(document.getElementById("official-handles").textContent)
+          .forEach(function(h){ officialSet[String(h).replace(/^@/, "").toLowerCase()] = 1; });
+      } catch(e) {}
+      function hideOfficialOn(){
+        var btn = document.getElementById("hide-official");
+        return !!(btn && btn.getAttribute("aria-pressed") === "true");
+      }
       function filter(type, value) {
+        var hideOff = hideOfficialOn();
         cards.forEach(function (card) {
-          card.style.display =
-            type === "all" || card.dataset[type] === value ? "" : "none";
+          var poster = String(card.dataset.poster || "").replace(/^@/, "").toLowerCase();
+          var show = (type === "all" || card.dataset[type] === value) &&
+                     !(hideOff && poster && officialSet[poster]);
+          card.dataset.filtered = show ? "1" : "0";
+          card.style.display = show ? "" : "none";
         });
+        if(globalThis.__paginateGarments) globalThis.__paginateGarments();
         chips.forEach(function (chip) {
           chip.classList.toggle("active",
             chip.dataset.filterType === type && chip.dataset.filterValue === value);
         });
       }
       chips.forEach(function (chip) {
+        if(!chip.dataset.filterType) return;
         chip.addEventListener("click", function () {
           filter(chip.dataset.filterType, chip.dataset.filterValue);
         });
@@ -407,6 +451,18 @@
       var dataEl = document.getElementById("posts-data");
       if(dataEl){
         var ALL = JSON.parse(dataEl.textContent).filter(function(p){ return p.preview; });
+        var OFFICIAL = {};
+        try {
+          JSON.parse(document.getElementById("official-handles").textContent)
+            .forEach(function(h){ OFFICIAL[String(h).replace(/^@/, "").toLowerCase()] = 1; });
+        } catch(e) {}
+        function isOfficial(p){
+          var h = String(p.poster || "").replace(/^@/, "").toLowerCase();
+          return !!(h && OFFICIAL[h]);
+        }
+        var hideOfficial = false;
+        try { hideOfficial = localStorage.getItem("hide-official") === "1"; } catch(e) {}
+        function visible(p){ return !hideOfficial || !isOfficial(p); }
         var latest = ALL.reduce(function(m,p){ return p.date > m ? p.date : m; }, "");
         var range = 1, sortMode = "brand", current = [], idx = 0;
         // Day browsing: every day that actually has posts, newest first.
@@ -469,7 +525,7 @@
           return d >= 0 && d < range;
         }
         function compute(){
-          var list = ALL.filter(inRange);
+          var list = ALL.filter(function(p){ return inRange(p) && visible(p); });
           if(sortMode === "brand"){
             var seen = {}, tops = [];
             list.slice().sort(function(a,b){ return b.likes - a.likes; }).forEach(function(p){
@@ -501,7 +557,8 @@
             current.length + " tagged posts · " +
             (range === 1 ? fmtDay(selectedDay)
               : fmtRange(startStr, selectedDay) + " (" + range + " days)") +
-            (selectedDay === latest && range === 1 ? " (latest day)" : "");
+            (selectedDay === latest && range === 1 ? " (latest day)" : "") +
+            (hideOfficial ? " · official accounts hidden" : "");
           var prevBtn = document.getElementById("day-prev");
           var nextBtn = document.getElementById("day-next");
           var daySelect = document.getElementById("day-select");
@@ -515,6 +572,8 @@
             nextBtn.disabled = !nextTarget();
           }
           if(daySelect && daySelect.value !== selectedDay) daySelect.value = selectedDay;
+          calMonth = selectedDay.slice(0, 7);
+          renderCalendar(startStr);
           if(history.replaceState) history.replaceState(null, "", "#" + selectedDay);
           current.forEach(function(p, i){
             var tile = document.createElement("button");
@@ -528,6 +587,71 @@
               '<span style="display:block;font-size:13px;color:var(--muted)">' + p.likes.toLocaleString() + ' likes · ' + p.date.slice(5) + '</span>';
             tile.addEventListener("click", function(){ openAt(i); });
             grid.appendChild(tile);
+          });
+        }
+        var calMonth = selectedDay.slice(0, 7);
+        function renderCalendar(rangeStart){
+          var grid = document.getElementById("cal-grid");
+          if(!grid) return;
+          if(!rangeStart) rangeStart = shiftDay(selectedDay, -(range - 1));
+          var y = +calMonth.slice(0, 4), m = +calMonth.slice(5, 7) - 1;
+          document.getElementById("cal-title").textContent =
+            new Date(y, m, 1).toLocaleDateString("en-US", {month:"long", year:"numeric"});
+          var counts = {};
+          ALL.forEach(function(p){ counts[p.date] = (counts[p.date] || 0) + 1; });
+          var firstDow = new Date(y, m, 1).getDay();
+          var daysIn = new Date(y, m + 1, 0).getDate();
+          var pad = function(n){ return (n < 10 ? "0" : "") + n; };
+          grid.innerHTML = "";
+          for(var i = 0; i < firstDow; i++) grid.appendChild(document.createElement("span"));
+          for(var d = 1; d <= daysIn; d++){
+            var ds = y + "-" + pad(m + 1) + "-" + pad(d);
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "cal-day" + (counts[ds] ? " has" : "") +
+              (ds >= rangeStart && ds <= selectedDay ? " in-range" : "") +
+              (ds === selectedDay ? " selected" : "") +
+              (ds === latest ? " latest" : "");
+            btn.innerHTML = '<span class="n">' + d + '</span>' +
+              (counts[ds] ? '<span class="c">' + counts[ds] + '</span>' : '');
+            btn.title = fmtDay(ds) + (counts[ds] ? " · " + counts[ds] + " posts" : " · no posts") +
+              (ds === latest ? " (latest)" : "");
+            btn.disabled = !counts[ds];
+            (function(day){ btn.addEventListener("click", function(){
+              selectedDay = day; render();
+            }); })(ds);
+            grid.appendChild(btn);
+          }
+          var earliestMonth = DAYS.length ? DAYS[DAYS.length - 1].slice(0, 7) : calMonth;
+          var latestMonth = latest.slice(0, 7);
+          document.getElementById("cal-prev").disabled = calMonth <= earliestMonth;
+          document.getElementById("cal-next").disabled = calMonth >= latestMonth;
+        }
+        function shiftMonth(n){
+          var y = +calMonth.slice(0, 4), m = +calMonth.slice(5, 7) - 1 + n;
+          var dt = new Date(y, m, 1), pad = function(x){ return (x < 10 ? "0" : "") + x; };
+          calMonth = dt.getFullYear() + "-" + pad(dt.getMonth() + 1);
+          renderCalendar();
+        }
+        var calPrev = document.getElementById("cal-prev");
+        if(calPrev) calPrev.addEventListener("click", function(){ shiftMonth(-1); });
+        var calNext = document.getElementById("cal-next");
+        if(calNext) calNext.addEventListener("click", function(){ shiftMonth(1); });
+        var calToggle = document.getElementById("cal-toggle");
+        if(calToggle){
+          var calBody = document.getElementById("cal-body");
+          var calOpen = true;
+          try {
+            var savedCal = localStorage.getItem("calendar-open");
+            calOpen = savedCal === null ? window.innerWidth > 640 : savedCal === "1";
+          } catch(e) {}
+          calBody.hidden = !calOpen;
+          calToggle.setAttribute("aria-expanded", String(calOpen));
+          calToggle.addEventListener("click", function(){
+            calOpen = calBody.hidden;
+            calBody.hidden = !calOpen;
+            calToggle.setAttribute("aria-expanded", String(calOpen));
+            try { localStorage.setItem("calendar-open", calOpen ? "1" : "0"); } catch(e) {}
           });
         }
         function openAt(i){
@@ -679,7 +803,7 @@
             var pb = document.getElementById("day-prev"), nb = document.getElementById("day-next");
             if(pb){ pb.textContent = "‹ Prev 30 days"; pb.disabled = !prevTarget(); }
             if(nb){ nb.textContent = "Next 30 days ›"; nb.disabled = !nextTarget(); }
-            current = ALL.filter(function(p){ return p.brand === k.dataset.brand; })
+            current = ALL.filter(function(p){ return p.brand === k.dataset.brand && visible(p); })
                          .sort(function(a,b){ return b.likes - a.likes; });
             var grid = document.getElementById("tile-grid"); grid.innerHTML = "";
             document.getElementById("grid-meta").textContent = current.length + " tagged posts · " + k.dataset.brand + " (click a range to reset)";
@@ -705,7 +829,7 @@
             var cut = new Date(latest + "T12:00:00"); cut.setDate(cut.getDate() - (days - 1));
             var cutStr = cut.toISOString().slice(0,10);
             var by = {};
-            ALL.filter(function(p){ return p.date >= cutStr; }).forEach(function(p){
+            ALL.filter(function(p){ return p.date >= cutStr && visible(p); }).forEach(function(p){
               (by[p.brand] = by[p.brand] || []).push(p.likes);
             });
             var rows = Object.keys(by).map(function(b){
@@ -795,7 +919,7 @@
             var latestD = ALL.reduce(function(m,p){ return p.date > m ? p.date : m; }, "");
             var cut = new Date(latestD + "T12:00:00"); cut.setDate(cut.getDate() - (days - 1));
             var cutStr = cut.toISOString().slice(0,10);
-            var inR = ALL.filter(function(p){ return p.date >= cutStr && p.category !== "scene"; });
+            var inR = ALL.filter(function(p){ return p.date >= cutStr && p.category !== "scene" && visible(p); });
             ["category","color","material"].forEach(function(key){
               var by = {};
               inR.forEach(function(p){ (by[p[key]] = by[p[key]] || []).push(p.likes); });
@@ -858,7 +982,34 @@
           var saved = localStorage.getItem("post-size");
           if(saved) document.querySelector('[data-size="' + saved + '"]')?.click();
         }catch(e){}
+        var offBtn = document.getElementById("hide-official");
+        function syncOfficialBtn(){
+          if(!offBtn) return;
+          offBtn.setAttribute("aria-pressed", String(hideOfficial));
+          offBtn.classList.toggle("active", hideOfficial);
+          offBtn.textContent = hideOfficial ? "Official accounts hidden ✓" : "Hide official accounts";
+          var nOff = ALL.filter(isOfficial).length;
+          var meta = document.getElementById("official-meta");
+          if(meta) meta.textContent = hideOfficial
+            ? nOff + " official-account post" + (nOff === 1 ? "" : "s") + " hidden"
+            : (nOff ? nOff + " official-account post" + (nOff === 1 ? "" : "s") + " in the data" : "no official-account posts in current data");
+        }
+        if(offBtn) offBtn.addEventListener("click", function(){
+          hideOfficial = !hideOfficial;
+          try { localStorage.setItem("hide-official", hideOfficial ? "1" : "0"); } catch(e) {}
+          syncOfficialBtn();
+          render();
+          var activeChip = document.querySelector(".chip.active[data-filter-type]");
+          if(activeChip) activeChip.click();
+          var activeTrend = document.querySelector(".trend-range.active");
+          if(activeTrend) activeTrend.click();
+        });
+        syncOfficialBtn();
         render();
+        if(hideOfficial){
+          var ac = document.querySelector(".chip.active[data-filter-type]");
+          if(ac) ac.click();
+        }
       }
     })();
       document.querySelectorAll("h2.section-title").forEach(function(h){
@@ -1025,10 +1176,50 @@
       var seenCommit=null;
       function row(k,v){ if(v==null||v==="") return ""; return "<dt>"+k+"</dt><dd>"+v+"</dd>"; }
       function esc(s){ var d=document.createElement("div"); d.textContent=String(s); return d.innerHTML; }
+      function fmtWhen(s){
+        if(!s) return "";
+        var dt=new Date(s);
+        return isNaN(dt)?esc(s):dt.toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+      }
       function render(d){
         var commit=d.commit_short?('<a href="https://github.com/'+esc(d.repo_slug)+'/commit/'+esc(d.commit)+'" target="_blank" rel="noopener">'+esc(d.commit_short)+'</a>'):"local / unknown";
+        var latest=d.latest_commit||null;
+        var statusEl=document.getElementById("deploy-status");
+        var stagesEl=document.getElementById("deploy-stages");
+        var histEl=document.getElementById("deploy-history");
+        if(d.up_to_date===true){
+          statusEl.textContent="✓ Up to date — live version is latest main";
+          statusEl.className="deploy-status ok";
+        }else if(d.up_to_date===false){
+          statusEl.textContent="⏳ Newer version deploying…";
+          statusEl.className="deploy-status wait";
+        }else{
+          statusEl.textContent=latest?"Live version unknown (not on Render?)":"Could not check GitHub for latest main";
+          statusEl.className="deploy-status wait";
+        }
+        function stage(name,state,label){
+          return "<li><span>"+name+'</span><span class="st '+state+'">'+label+"</span></li>";
+        }
+        if(d.up_to_date===true){
+          stagesEl.innerHTML=stage("Push received","done","Done")+stage("Render building","done","Done")+
+            stage("Live","done","Done")+stage("Health check","done","Done");
+        }else if(d.up_to_date===false){
+          stagesEl.innerHTML=stage("Push received","done","Done")+stage("Render building","running","Running")+
+            stage("Live","waiting","Waiting")+stage("Health check","waiting","Waiting");
+        }else{
+          stagesEl.innerHTML=stage("Push received",latest?"done":"waiting",latest?"Done":"Waiting")+
+            stage("Render building","waiting","Waiting")+stage("Live","waiting","Waiting")+
+            stage("Health check","done","Done");
+        }
+        var hist=d.recent_deployments||[];
+        histEl.innerHTML=hist.length?hist.map(function(c){
+          var live=d.commit&&c.sha===d.commit;
+          return '<li><a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.short)+"</a> "+
+            esc(c.message)+(live?" <b>(live)</b>":"")+'<span class="when">'+fmtWhen(c.date)+"</span></li>";
+        }).join(""):"<li>No deployment history available right now.</li>";
         facts.innerHTML=
           row("Live version",commit+(d.branch?" · "+esc(d.branch):""))+
+          row("Latest main",latest?('<a href="'+esc(latest.url)+'" target="_blank" rel="noopener">'+esc(latest.short)+"</a> "+esc(latest.message)):"")+
           row("Service",d.service_name?esc(d.service_name)+(d.service_type?" ("+esc(d.service_type)+")":""):(d.on_render?"Render":"local"))+
           row("Instance",d.instance_id?esc(d.instance_id):"")+
           row("Latest day",d.latest_day?esc(d.latest_day):"")+
@@ -1070,7 +1261,11 @@
   <button class="deploy-pill" id="deploy-pill" type="button" title="Deploy" aria-label="Deploy" aria-haspopup="true" aria-expanded="false"><svg class="rocket" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2c4-1 7-1 8 0 1 1 1 4 0 8l-6 6-8-8zM7 9l-5 2v5l6 1zm8 8-1 7-5-3-1-5zM6 18l-4 4 2 2 4-4z"/></svg></button>
   <div class="deploy-panel" id="deploy-panel" hidden role="dialog" aria-label="Deployment info">
     <h3>Deployment</h3>
+    <p class="deploy-status" id="deploy-status">Loading…</p>
+    <ul class="deploy-stages" id="deploy-stages"></ul>
     <dl id="deploy-facts"><dt>Status</dt><dd>Loading…</dd></dl>
+    <h4>Recent deployments</h4>
+    <ul class="deploy-history" id="deploy-history"><li>Loading…</li></ul>
     <div class="row">
       <button type="button" id="deploy-check">Check for newer version</button>
       <button type="button" id="deploy-reload">Reload page</button>

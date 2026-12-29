@@ -323,6 +323,45 @@ def api_instagram_search():
     return jsonify(payload)
 
 
+_commits_cache = {}
+
+
+def _recent_commits(slug):
+    """Last 5 main commits from GitHub's public API (repo is public).
+
+    Each push to main auto-deploys on Render, so recent commits are the
+    deployment history. Unauthenticated, cached 5 minutes, short
+    timeout, graceful empty list on any failure. No secrets involved.
+    """
+    now = time.time()
+    hit = _commits_cache.get(slug)
+    if hit and now - hit[0] < 300:
+        return hit[1]
+    url = f"https://api.github.com/repos/{slug}/commits?sha=main&per_page=5"
+    req = urllib.request.Request(url, headers={
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "brand-instagram-report-deploy-panel",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=4) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except Exception:
+        return hit[1] if hit else []
+    recent = []
+    for c in data if isinstance(data, list) else []:
+        sha = c.get("sha", "")
+        info = c.get("commit", {})
+        recent.append({
+            "sha": sha,
+            "short": sha[:7],
+            "message": (info.get("message") or "").splitlines()[0][:120],
+            "date": (info.get("author") or {}).get("date"),
+            "url": c.get("html_url"),
+        })
+    _commits_cache[slug] = (now, recent)
+    return recent
+
+
 @app.route("/api/deploy-info")
 def api_deploy_info():
     """Deployment insights for the bottom-right Deploy panel.
@@ -339,7 +378,14 @@ def api_deploy_info():
     days = archive.get("days", []) if isinstance(archive, dict) else []
     window = report.get("window", {}) if isinstance(report, dict) else {}
     commit = os.environ.get("RENDER_GIT_COMMIT", "")
+    slug = os.environ.get("RENDER_GIT_REPO_SLUG") or "kevstir321/brand-instagram-report"
+    recent = _recent_commits(slug)
+    latest = recent[0] if recent else None
     return jsonify(
+        latest_commit=latest,
+        recent_deployments=recent,
+        up_to_date=(commit == latest["sha"]) if (commit and latest) else None,
+        health="ok",
         commit=commit or None,
         commit_short=commit[:7] if commit else None,
         branch=os.environ.get("RENDER_GIT_BRANCH") or None,
