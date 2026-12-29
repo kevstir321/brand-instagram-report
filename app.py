@@ -29,6 +29,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
 from flask import Flask, Response, abort, jsonify, redirect, render_template, request, send_from_directory, url_for
@@ -317,6 +318,42 @@ def api_instagram_search():
     payload = {"available": available, "results": results}
     _ig_cache[q.lower()] = (now + 300, payload)
     return jsonify(payload)
+
+
+@app.route("/api/deploy-info")
+def api_deploy_info():
+    """Deployment insights for the bottom-right Deploy panel.
+
+    Read-only and secret-free: live commit/branch/service come from
+    Render's default env vars (RENDER_GIT_COMMIT etc., see
+    render.com/docs/environment-variables) when present; locally they
+    are simply absent. There is deliberately no deploy trigger here —
+    Render manual deploys need an API key/deploy hook, which we do
+    not expose in a public endpoint. Pushing to main auto-deploys.
+    """
+    report = load_json("data.json", {"posts": [], "window": {}})
+    archive = load_json("archive.json", {"days": []})
+    days = archive.get("days", []) if isinstance(archive, dict) else []
+    window = report.get("window", {}) if isinstance(report, dict) else {}
+    commit = os.environ.get("RENDER_GIT_COMMIT", "")
+    return jsonify(
+        commit=commit or None,
+        commit_short=commit[:7] if commit else None,
+        branch=os.environ.get("RENDER_GIT_BRANCH") or None,
+        repo_slug=os.environ.get("RENDER_GIT_REPO_SLUG") or "kevstir321/brand-instagram-report",
+        service_name=os.environ.get("RENDER_SERVICE_NAME") or None,
+        service_type=os.environ.get("RENDER_SERVICE_TYPE") or None,
+        instance_id=os.environ.get("RENDER_INSTANCE_ID") or None,
+        external_url=os.environ.get("RENDER_EXTERNAL_URL") or None,
+        on_render=bool(os.environ.get("RENDER")),
+        data_window=window.get("label"),
+        data_updated=window.get("updated"),
+        latest_day=days[0].get("date") if days else None,
+        archive_days=len(days),
+        archive_posts=sum(len(d.get("posts", [])) for d in days),
+        tracked_brands=len(load_accounts()),
+        server_time=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    )
 
 @app.route("/healthz")
 def healthz():

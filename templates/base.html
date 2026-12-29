@@ -264,6 +264,19 @@
     .ig-note{font-size:13px;color:var(--muted);margin:0}
     @media (max-width:1180px){.account{grid-column:span 3}}
     @media (max-width:640px){.account{grid-column:span 6}.add-form .field-brand,.add-form .field-handle,.add-form .field-token{grid-column:span 12}}
+
+    .deploy-pill{position:fixed;right:14px;bottom:14px;z-index:60;border:1px solid #b98a4e;background:#3e2a18;color:#fff3df;border-radius:999px;padding:8px 14px;font:600 13px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(62,42,24,.35)}
+    .deploy-pill:hover{background:#573d22}
+    .deploy-pill .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7fc97f;margin-right:7px}
+    .deploy-panel{position:fixed;right:14px;bottom:56px;z-index:60;width:min(340px,calc(100vw - 28px));background:var(--panel,#fffaf0);color:var(--ink,#3e2a18);border:1px solid #d8bd93;border-radius:16px;box-shadow:0 18px 50px rgba(62,42,24,.35);padding:16px 18px;font:14px/1.5 system-ui,sans-serif}
+    .deploy-panel h3{font-family:Georgia,serif;margin:0 0 8px;font-size:20px}
+    .deploy-panel dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 10px}
+    .deploy-panel dt{color:var(--muted,#8a7358);font-weight:600}
+    .deploy-panel dd{margin:0;word-break:break-word}
+    .deploy-panel a{color:#9a5b2e;font-weight:600}
+    .deploy-panel .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .deploy-panel button{border:1px solid #b98a4e;background:#fff3df;color:#3e2a18;border-radius:999px;padding:7px 12px;font:600 13px system-ui,sans-serif;cursor:pointer}
+    .deploy-note{color:var(--muted,#8a7358);font-size:12.5px;margin:8px 0 0}
   </style>
 </head>
 <body>
@@ -856,6 +869,64 @@
         }, 350);
       });
     })();
+
+    /* Bottom-right Deploy panel (Flippyboard-style deployment insights) */
+    (function(){
+      var pill=document.getElementById("deploy-pill"), panel=document.getElementById("deploy-panel");
+      var facts=document.getElementById("deploy-facts"), note=document.getElementById("deploy-note");
+      if(!pill||!panel||!facts) return;
+      var seenCommit=null;
+      function row(k,v){ if(v==null||v==="") return ""; return "<dt>"+k+"</dt><dd>"+v+"</dd>"; }
+      function esc(s){ var d=document.createElement("div"); d.textContent=String(s); return d.innerHTML; }
+      function render(d){
+        var commit=d.commit_short?('<a href="https://github.com/'+esc(d.repo_slug)+'/commit/'+esc(d.commit)+'" target="_blank" rel="noopener">'+esc(d.commit_short)+'</a>'):"local / unknown";
+        facts.innerHTML=
+          row("Live version",commit+(d.branch?" · "+esc(d.branch):""))+
+          row("Service",d.service_name?esc(d.service_name)+(d.service_type?" ("+esc(d.service_type)+")":""):(d.on_render?"Render":"local"))+
+          row("Instance",d.instance_id?esc(d.instance_id):"")+
+          row("Latest day",d.latest_day?esc(d.latest_day):"")+
+          row("Data updated",d.data_updated?esc(d.data_updated):"")+
+          row("Archive",d.archive_days+" days · "+d.archive_posts+" posts")+
+          row("Brands tracked",d.tracked_brands)+
+          row("Server time",d.server_time?esc(d.server_time.replace("T"," ").replace("+00:00"," UTC")):"");
+        if(seenCommit&&d.commit&&d.commit!==seenCommit){
+          note.textContent="A newer version is live ("+d.commit_short+") — reload the page to use it.";
+        }
+        if(d.commit) seenCommit=d.commit;
+      }
+      function load(){
+        return fetch("/api/deploy-info",{cache:"no-store"}).then(function(r){return r.json();}).then(render)
+          .catch(function(){ facts.innerHTML=row("Status","Could not load deployment info."); });
+      }
+      pill.addEventListener("click",function(){
+        var open=panel.hidden; panel.hidden=!open; pill.setAttribute("aria-expanded",String(open));
+        if(open) load();
+      });
+      document.getElementById("deploy-check").addEventListener("click",function(){
+        var before=seenCommit;
+        load().then(function(){
+          if(before&&seenCommit===before) note.textContent="You are on the latest live version"+(seenCommit?" ("+seenCommit.slice(0,7)+")":"")+".";
+        });
+      });
+      document.getElementById("deploy-reload").addEventListener("click",function(){ location.reload(); });
+      document.addEventListener("click",function(e){
+        if(!panel.hidden&&!panel.contains(e.target)&&e.target!==pill&&!pill.contains(e.target)){
+          panel.hidden=true; pill.setAttribute("aria-expanded","false");
+        }
+      });
+    })();
   </script>
+
+  <button class="deploy-pill" id="deploy-pill" type="button" aria-haspopup="true" aria-expanded="false"><span class="dot"></span>Deploy</button>
+  <div class="deploy-panel" id="deploy-panel" hidden role="dialog" aria-label="Deployment info">
+    <h3>Deployment</h3>
+    <dl id="deploy-facts"><dt>Status</dt><dd>Loading…</dd></dl>
+    <div class="row">
+      <button type="button" id="deploy-check">Check for newer version</button>
+      <button type="button" id="deploy-reload">Reload page</button>
+    </div>
+    <p class="deploy-note" id="deploy-note">Pushing to main auto-deploys on Render. Report auto-publishes daily ~10:10am ET.</p>
+    <p class="deploy-note"><a href="https://github.com/kevstir321/brand-instagram-report/commits/main" target="_blank" rel="noopener">GitHub commits</a> · <a href="https://dashboard.render.com/" target="_blank" rel="noopener">Render dashboard</a></p>
+  </div>
 </body>
 </html>
