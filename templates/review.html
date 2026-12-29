@@ -2,24 +2,36 @@
 {% block title %}Review garments — Brand Instagram Report{% endblock %}
 {% block content %}
 <style>
-  .rv-head{grid-column:span 12}
-  .rv-progress{height:14px;background:var(--cal-range);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:14px 0 6px}
+  .rv-head{grid-column:span 12;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:0;overflow:hidden}
+  .rv-head-toggle{width:100%;display:flex;align-items:center;gap:14px;background:none;border:0;color:var(--text);font:inherit;cursor:pointer;text-align:left;padding:12px 18px}
+  .rv-head-toggle:hover{background:var(--cal-range)}
+  .rv-head-toggle h1{font-size:24px;margin:0;white-space:nowrap}
+  .rv-head-toggle .rv-count{color:var(--muted);font-weight:700;white-space:nowrap}
+  .rv-head-toggle .rv-chev{margin-left:auto;font-size:20px;color:var(--rust);transition:transform .2s}
+  .rv-head.open .rv-chev{transform:rotate(180deg)}
+  .rv-progress{flex:1;height:10px;background:var(--cal-range);border:1px solid var(--line);border-radius:999px;overflow:hidden;min-width:60px}
   .rv-progress>div{height:100%;width:0;background:var(--rust);transition:width .25s}
-  .rv-note{color:var(--muted);max-width:860px}
-  .rv-card{grid-column:span 12;background:var(--panel);border:2px solid var(--gold);border-radius:var(--radius);padding:20px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:start}
+  .rv-head-body{display:none;padding:0 18px 14px}
+  .rv-head.open .rv-head-body{display:block}
+  .rv-note{color:var(--muted);max-width:980px;margin:6px 0}
+  .rv-card{grid-column:span 12;background:var(--panel);border:2px solid var(--gold);border-radius:var(--radius);padding:18px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;align-items:stretch}
   @media(max-width:820px){.rv-card{grid-template-columns:1fr}}
-  .rv-img{width:100%;max-height:72vh;object-fit:contain;background:var(--cal-cell);border:1px solid var(--line);border-radius:16px;display:block}
+  .rv-img{width:100%;height:100%;max-height:80vh;min-height:420px;object-fit:contain;background:var(--cal-cell);border:1px solid var(--line);border-radius:16px;display:block}
   .rv-noimg{display:flex;align-items:center;justify-content:center;min-height:320px;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
   .rv-meta{color:var(--muted);margin:4px 0 12px}
-  .rv-item{font-family:Georgia,serif;font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 8px}
+  .rv-item{font-family:Georgia,serif;font-size:clamp(23px,2.8vw,32px);line-height:1.15;margin:0 0 8px}
   .rv-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
   .rv-chip{border:1px solid var(--line);background:var(--cal-cell);color:var(--text);border-radius:999px;padding:8px 14px;font-weight:700}
   .rv-chip b{color:var(--rust);text-transform:uppercase;font-size:11px;letter-spacing:.09em;margin-right:6px}
   .rv-caption{white-space:pre-wrap;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;max-height:180px;overflow:auto}
-  .rv-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+  .rv-detail{display:flex;flex-direction:column}
+  .rv-detail .rv-caption{flex:1}
+  .rv-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 8px}
+  .rv-actions.secondary{display:flex;flex-wrap:wrap}
   .rv-btn{min-height:56px;flex:1 1 140px;border-radius:14px;border:2px solid var(--rust);font:inherit;font-size:17px;font-weight:800;cursor:pointer;padding:12px 16px;background:transparent;color:var(--text)}
   .rv-btn.confirm{background:var(--olive);border-color:var(--olive);color:#fff8ec}
   .rv-btn.deny{background:var(--rust);color:#fff8ec}
+  .rv-btn.ignore{background:var(--cal-cell);border-color:var(--line);color:var(--muted)}
   .rv-btn.small{flex:0 1 auto;min-height:48px;font-size:15px}
   .rv-btn:disabled{opacity:.45;cursor:default}
   .rv-edit{display:none;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
@@ -32,13 +44,18 @@
   kbd{border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 6px;background:var(--cal-cell);font-family:inherit}
 </style>
 
-<header class="rv-head">
-  <p class="eyebrow">Instagram Daily Report · <a href="/">← Daily winners</a> · <a href="/archive">Archive →</a></p>
-  <h1>Review garments</h1>
-  <p class="lede">Is this the right piece? Confirm it, deny it, or fix it.</p>
-  <div class="rv-progress" role="progressbar" aria-label="Review progress"><div id="rv-bar"></div></div>
-  <p class="rv-note"><strong id="rv-count">0 reviewed</strong> · Decisions are saved <strong>in this browser only</strong>. When you’re done, tap <strong>Export decisions</strong> and send the file to Muse to make them permanent in the report data. Least-certain labels (scene / generic / unknown material) come first.</p>
-  <p class="rv-note">Keys: <kbd>Y</kbd> confirm · <kbd>N</kbd> deny · <kbd>E</kbd> edit · <kbd>S</kbd> skip · <kbd>←</kbd>/<kbd>→</kbd> back/next</p>
+<header class="rv-head" id="rv-head">
+  <button type="button" class="rv-head-toggle" id="rv-head-toggle" aria-expanded="false" aria-controls="rv-head-body">
+    <h1>Review garments</h1>
+    <span class="rv-count" id="rv-count">0 reviewed</span>
+    <span class="rv-progress" role="progressbar" aria-label="Review progress"><span id="rv-bar" style="display:block;height:100%;width:0;background:var(--rust);transition:width .25s"></span></span>
+    <span class="rv-chev" aria-hidden="true">▾</span>
+  </button>
+  <div class="rv-head-body" id="rv-head-body">
+    <p class="rv-note"><a href="/">← Daily winners</a> · <a href="/archive">Archive →</a> · Is this the right piece? Confirm it, deny it, fix it — or <strong>Ignore</strong> it if the focus isn’t fashion (scene shots, people pics); ignored posts get excluded from garment/trending stats when Muse applies your export.</p>
+    <p class="rv-note">Decisions are saved <strong>in this browser only</strong>. When you’re done, tap <strong>Export decisions</strong> and send the file to Muse to make them permanent. Least-certain labels come first.</p>
+    <p class="rv-note">Keys: <kbd>Y</kbd> confirm · <kbd>N</kbd> deny · <kbd>I</kbd> ignore · <kbd>E</kbd> edit · <kbd>S</kbd> skip · <kbd>←</kbd>/<kbd>→</kbd> back/next</p>
+  </div>
 </header>
 
 <div id="rv-main" class="rv-card" hidden>
@@ -46,7 +63,7 @@
     <img class="rv-img" id="rv-img" alt="Post preview">
     <div class="rv-noimg" id="rv-noimg" hidden>No preview image for this post</div>
   </div>
-  <div>
+  <div class="rv-detail">
     <p class="rv-meta" id="rv-meta"></p>
     <h2 class="rv-item" id="rv-item"></h2>
     <p class="rv-meta" id="rv-why"></p>
@@ -54,9 +71,10 @@
     <div class="rv-actions">
       <button type="button" class="rv-btn confirm" id="rv-confirm">✓ Confirm</button>
       <button type="button" class="rv-btn deny" id="rv-deny">✗ Deny</button>
+      <button type="button" class="rv-btn ignore" id="rv-ignore" title="Not fashion-focused — exclude from garment/trending stats">🚫 Ignore · not fashion</button>
       <button type="button" class="rv-btn" id="rv-edit-btn">✎ Edit</button>
     </div>
-    <div class="rv-actions">
+    <div class="rv-actions secondary">
       <button type="button" class="rv-btn small" id="rv-back">‹ Back</button>
       <button type="button" class="rv-btn small" id="rv-skip">Skip ›</button>
       <a class="rv-btn small" id="rv-ig" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none">View on Instagram ↗</a>
@@ -160,7 +178,7 @@
     else cap.hidden = true;
     document.getElementById("rv-ig").href = e.url || "#";
     document.getElementById("rv-status").textContent = d
-      ? ("Already decided: " + d.decision + (d.decision==="edit" ? " → " + [d.category,d.material,d.color,d.product].filter(Boolean).join(" · ") : "") + " — deciding again replaces it.")
+      ? ("Already decided: " + (d.decision === "ignore" ? "ignore (not fashion — excluded from trends)" : d.decision) + (d.decision==="edit" ? " → " + [d.category,d.material,d.color,d.product].filter(Boolean).join(" · ") : "") + " — deciding again replaces it.")
       : "";
     document.getElementById("rv-back").disabled = idx === 0;
     fillSelect(document.getElementById("rv-f-category"), tax.categories||[], e.category);
@@ -186,6 +204,12 @@
   }
   document.getElementById("rv-confirm").addEventListener("click", function(){ decide("confirm"); });
   document.getElementById("rv-deny").addEventListener("click", function(){ decide("deny"); });
+  document.getElementById("rv-ignore").addEventListener("click", function(){ decide("ignore"); });
+  document.getElementById("rv-head-toggle").addEventListener("click", function(){
+    var head = document.getElementById("rv-head");
+    var open = head.classList.toggle("open");
+    this.setAttribute("aria-expanded", open ? "true" : "false");
+  });
   document.getElementById("rv-skip").addEventListener("click", function(){ idx = Math.min(idx+1, queue.length); render(); });
   document.getElementById("rv-back").addEventListener("click", function(){ idx = Math.max(idx-1, 0); render(); });
   document.getElementById("rv-edit-btn").addEventListener("click", function(){
@@ -205,7 +229,9 @@
   });
   function exportPayload(){
     return {exported_at: new Date().toISOString(), total_posts: queue.length,
-            reviewed: reviewedCount(), decisions: Object.keys(decisions).map(function(k){ return decisions[k]; })};
+            reviewed: reviewedCount(),
+            ignored: Object.keys(decisions).filter(function(k){ return decisions[k].decision === "ignore"; }).length,
+            decisions: Object.keys(decisions).map(function(k){ return decisions[k]; })};
   }
   document.getElementById("rv-export").addEventListener("click", function(){
     var blob = new Blob([JSON.stringify(exportPayload(), null, 2)], {type: "application/json"});
@@ -231,6 +257,7 @@
     var k = ev.key.toLowerCase();
     if (k === "y") decide("confirm");
     else if (k === "n") decide("deny");
+    else if (k === "i") decide("ignore");
     else if (k === "e") document.getElementById("rv-edit").classList.toggle("open");
     else if (k === "s") { idx = Math.min(idx+1, queue.length); render(); }
     else if (ev.key === "ArrowRight") { idx = Math.min(idx+1, queue.length); render(); }
