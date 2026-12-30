@@ -176,7 +176,20 @@ def delete_account(handle):
 def archive():
     """Every collected day, retroactively filled from garments.json."""
     data = load_json("archive.json", {"days": []})
-    return render_template("archive.html", days=data.get("days", []),
+    days = data.get("days", []) if isinstance(data, dict) else []
+    # Newer days (Dec 26-27) were published without total_likes; the
+    # template formats it, and formatting Jinja Undefined 500s the page.
+    # Compute/default every field the template formats, defensively.
+    for day in days:
+        posts = day.get("posts", []) if isinstance(day, dict) else []
+        if not isinstance(day.get("total_likes"), (int, float)):
+            day["total_likes"] = sum(
+                p.get("likes", 0) for p in posts
+                if isinstance(p, dict) and isinstance(p.get("likes"), (int, float)))
+        for post in posts:
+            if isinstance(post, dict) and not isinstance(post.get("likes"), (int, float)):
+                post["likes"] = 0
+    return render_template("archive.html", days=days,
                            notice=request.args.get("notice", ""),
                            admin_required=bool(os.environ.get("ADMIN_TOKEN")))
 
